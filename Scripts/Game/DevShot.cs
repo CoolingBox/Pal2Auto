@@ -260,6 +260,8 @@ public static class DevShot
         int priorityHits = 0;
 
         int wins = 0;
+        int playerShieldPeak = 0;
+        int enemyShieldPeak = 0;
         float totalTime = 0f;
         int maxHand = DeckBattle.HandBase;
         int minHand = DeckBattle.HandBase;
@@ -295,6 +297,14 @@ public static class DevShot
             while (!battle.Finished)
             {
                 List<BattleEvent> stepEvents = battle.Step(0.05f);
+                if (battle.Player.Shield > playerShieldPeak)
+                {
+                    playerShieldPeak = battle.Player.Shield;
+                }
+                if (battle.Enemy.Shield > enemyShieldPeak)
+                {
+                    enemyShieldPeak = battle.Enemy.Shield;
+                }
                 if (traceStorm && stormPrinted < 5)
                 {
                     for (int e = 0; e < stepEvents.Count; e++)
@@ -336,6 +346,11 @@ public static class DevShot
         GD.Print("SIM " + character.Name + " vs " + enemy.Name + "(敌 " + enemyHp + " / 我 " + playerHp +
                  " 血)：" + rounds + " 场 " + wins + " 胜（" + Mathf.RoundToInt(100f * wins / rounds) +
                  "%），均时 " + (totalTime / rounds).ToString("0.0") + " 秒，上场数区间 " + minHand + "~" + maxHand);
+        if (playerShieldPeak > 0 || enemyShieldPeak > 0)
+        {
+            GD.Print("SHIELD 护体峰值：我方 " + playerShieldPeak + " / 敌方 " + enemyShieldPeak);
+        }
+
         if (testPriority)
         {
             GD.Print("PRIORITY 起手含先发卡 " + priorityHits + "/" + rounds +

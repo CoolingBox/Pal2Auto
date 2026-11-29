@@ -138,6 +138,20 @@ public class CardConfig : BaseConfig
     /// </summary>
     public float FatigueShift;
 
+    /// <summary>
+    /// 保留：打出后**不进弃牌堆、也不补抽** —— 牌留在槽位，按冷却反复触发。
+    /// 代价是永久占一个手牌位（5 槽里放 1 张保留卡 = 少一张轮转位）。
+    /// 适合「低数值、稳定」的引擎牌，不适合爆发牌。
+    /// </summary>
+    public bool Retain;
+
+    /// <summary>
+    /// 光环：打出后**效果永久化**（本场），牌本身消失（不进任何堆、补抽正常）。
+    /// 不占手牌位，所以是纯粹的净收益 —— 只能给高阶、低数值的卡。
+    /// 目前支持两种永久加成：`AuraDamage`（所有牌伤害 +N）、`AuraShield`（所有牌护体 +N）。
+    /// </summary>
+    public bool Aura;
+
     /// <summary>关键字（可多个）。JSON 里写 "Exhaust" 或 "Exhaust, Remove"。</summary>
     public CardKeyword Keywords = CardKeyword.None;
 

@@ -556,6 +556,14 @@ NEW = [
      "Pill,Heal", "item_pill2", "吞下去，能多撑一阵。自己的风沙晚一点到。"),
     (286, "同归帖", 0, "Attack", 6.0, {"Damage": 6, "FatigueShift": 5.0, "Scope": "Both"}, "",
      "Control,Physical", "item_talisman6", "既然要打，就早点打完。双方的风沙一起提前。"),
+    (287, "养气诀", 0, "Guard", 5.0, {"Shield": 4, "Retain": True}, "",
+     "Armor,Shield,Retain", "item_armor2", "常驻的一口气。留在手上，永不散去。"),
+    (288, "淬毒指", 0, "Poison", 6.0, {"Poison": 1, "Retain": True}, "",
+     "Poison,Retain", "item_poison2", "指上带毒，一直捏着。每转一圈就多喂一口。"),
+    (289, "战意", 0, "Support", 7.0, {"Damage": 4, "Aura": True}, "",
+     "Aura,Physical", "item_sword3", "打出去就散了，但那股劲留在血里 —— 此后每一刀都更重。"),
+    (290, "铁壁", 0, "Guard", 7.0, {"Shield": 4, "Aura": True}, "",
+     "Aura,Armor", "item_armor", "一次立起来的墙，整场都不倒。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
@@ -670,7 +678,11 @@ NEW_TIERS = {
     283: "Copper",
     284: "Copper",
     285: "Silver",
-    286: "Gold"
+    286: "Gold",
+    287: "Copper",
+    288: "Silver",
+    289: "Gold",
+    290: "Gold"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
@@ -704,7 +716,7 @@ def build_card(cid, name, master, ctype, cd, values, keywords, tags, icon, desc)
                 "IgnoreShield", "HandSelf", "HandFoe", "HandTime", "Scope",
                 "HasteCount", "HasteTime", "SlowCount", "SlowTime",
                 "FreezeCount", "FreezeTime", "ChargeCount", "MultiCount", "SpawnCardId",
-                "FatigueShift"):
+                "FatigueShift", "Retain", "Aura"):
         if key in values and values[key] not in (0, None, "None"):
             card[key] = values[key]
     if keywords:

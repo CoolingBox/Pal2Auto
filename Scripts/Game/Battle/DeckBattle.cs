@@ -158,6 +158,12 @@ public sealed class FighterState
     public float FatigueStart;
     /// <summary>这一方已经挨了几阵。</summary>
     public int FatigueTicks;
+
+    // —— 光环（本场永久加成）——
+    /// <summary>所有牌的伤害 +N（光环牌打出来时累加）。</summary>
+    public int AuraDamage;
+    /// <summary>所有牌的护体 +N。</summary>
+    public int AuraShield;
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -862,6 +868,33 @@ public sealed class DeckBattle
             ResolveCard(owner, foe, card, slot, events);
         }
 
+        if (card.Retain)
+        {
+            // 保留：不进弃牌堆、不补抽 —— 牌留在槽位，冷却重置后继续触发
+            owner.Stats.Played++;
+            if (owner.Stats.FirstPlayAt < 0f)
+            {
+                owner.Stats.FirstPlayAt = Elapsed;
+            }
+            handSlot.Countdown = handSlot.CountdownMax;
+            handSlot.RefillCooldown = 0f;
+            return;
+        }
+
+        if (card.Aura)
+        {
+            // 光环：效果永久化，牌消失但**不占位**（补抽照常）
+            owner.AuraDamage += card.Damage + card.Spell;
+            owner.AuraShield += card.Shield;
+            BattleEvent auraEvent = new BattleEvent();
+            auraEvent.Kind = BattleEventType.Play;
+            auraEvent.Side = SideOf(owner);
+            auraEvent.Slot = slot;
+            auraEvent.Card = card;
+            auraEvent.Text = "光环：" + card.Name + "（本场永续）";
+            events.Add(auraEvent);
+        }
+
         RoutePlayedCard(owner, card);
 
         owner.Stats.Played++;
@@ -882,6 +915,12 @@ public sealed class DeckBattle
     /// <summary>打完的牌去哪：消耗堆 / 永久离库 / 弃牌堆。</summary>
     private void RoutePlayedCard(FighterState owner, CardConfig card)
     {
+        if (card.Aura)
+        {
+            // 光环牌打完不回收：效果已经永久化了，牌本身离场
+            return;
+        }
+
         if (card.HasKeyword(CardKeyword.Exhaust))
         {
             owner.ExhaustPile.Add(card);
@@ -940,14 +979,14 @@ public sealed class DeckBattle
         {
             int absorbed;
             bool pierce = card.IgnoreShield || card.HasKeyword(CardKeyword.Pierce);
-            int dealt = ApplyDamage(foe, card.Damage, pierce, out absorbed);
+            int dealt = ApplyDamage(foe, card.Damage + owner.AuraDamage, pierce, out absorbed);
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
 
         if (card.Spell > 0)
         {
             int absorbed;
-            int spellDamage = ApplyDamage(foe, card.Spell, false, out absorbed);
+            int spellDamage = ApplyDamage(foe, card.Spell + owner.AuraDamage, false, out absorbed);
             AddDamageEvent(owner, foe, slot, card, spellDamage, absorbed, card.Element, events);
         }
 
@@ -956,7 +995,7 @@ public sealed class DeckBattle
             // 记"实际拿到的护体"：已经顶到上限时，写 +0 比写 +8 诚实
             int shieldBefore = owner.Shield;
             // 不封顶：护体可以一直叠，直到力歇把它打穿
-            owner.Shield += card.Shield;
+            owner.Shield += card.Shield + owner.AuraShield;
             int gained = owner.Shield - shieldBefore;
             owner.Stats.ShieldGained += gained;
 
