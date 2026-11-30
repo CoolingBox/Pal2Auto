@@ -1092,10 +1092,6 @@ public sealed class DeckBattle
             int absorbed;
             bool pierce = card.IgnoreShield || card.HasKeyword(CardKeyword.Pierce);
             int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage, pierce, out absorbed, events);
-            if (dealt > 0)
-            {
-                HookRunner.Dispatch(owner, foe, HookType.SelfHit, dealt, events);
-            }
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
 
@@ -1517,7 +1513,10 @@ public sealed class DeckBattle
         {
             if (events != null && attacker != null)
             {
-                // 受伤钩子：挨打的一方派发（反弹类效果在这里生效）
+                // 固定顺序：① 打中（施加方）→ ② 挨打（承受方）
+                // 以前是反的（applyDamage 内部先派受伤），导致「反弹」先于「命中附毒」结算，
+                // 同一个回合里两张钩子卡的先后全看调用栈，结果不稳定。
+                HookRunner.Dispatch(attacker, target, HookType.SelfHit, remaining, events);
                 HookRunner.Dispatch(target, attacker, HookType.SelfHurt, remaining, events);
             }
 

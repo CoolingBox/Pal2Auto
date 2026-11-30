@@ -23,6 +23,7 @@ public static class HookRunner
     {
         public HookRule Rule;
         public string SourceName;
+        public int SourceCardId;
         public int DispatchCount;
     }
 
@@ -46,6 +47,7 @@ public static class HookRunner
             ActiveHook hook = new ActiveHook();
             hook.Rule = rules[i];
             hook.SourceName = card.Name;
+            hook.SourceCardId = card.Id;
             owner.ActiveHooks.Add(hook);
         }
     }
@@ -68,10 +70,11 @@ public static class HookRunner
         if (owner.ActiveHooks.Count > 0 && !owner.InHook)
         {
             owner.InHook = true;
-            for (int i = 0; i < owner.ActiveHooks.Count; i++)
+            List<ActiveHook> ordered = CollectOrdered(owner, hook);
+            for (int i = 0; i < ordered.Count; i++)
             {
-                ActiveHook active = owner.ActiveHooks[i];
-                if (active.Rule.Hook != hook || active.DispatchCount >= MaxDispatchPerHook)
+                ActiveHook active = ordered[i];
+                if (active.DispatchCount >= MaxDispatchPerHook)
                 {
                     continue;
                 }
@@ -139,13 +142,10 @@ public static class HookRunner
         }
 
         owner.InHook = true;
-        for (int i = 0; i < owner.ActiveHooks.Count; i++)
+        List<ActiveHook> ordered = CollectOrdered(owner, hook);
+        for (int i = 0; i < ordered.Count; i++)
         {
-            ActiveHook active = owner.ActiveHooks[i];
-            if (active.Rule.Hook != hook)
-            {
-                continue;
-            }
+            ActiveHook active = ordered[i];
             if (active.DispatchCount >= MaxDispatchPerHook)
             {
                 continue;
@@ -155,6 +155,36 @@ public static class HookRunner
             ApplyEffect(owner, foe, active, amount, events, hook);
         }
         owner.InHook = false;
+    }
+
+    /// <summary>
+    /// 同一次派发内，多个钩子的结算顺序：**按来源卡的 id 升序**。
+    ///
+    /// 为什么不用登记顺序（打出顺序）：同名卡的不同阶 id 不同，玩家先打哪张全看抽牌运气，
+    /// 用 id 排序能保证「同样的牌组 → 同样的结算顺序」，复现和调数值才有意义。
+    /// 卡 id 相同的（同一张牌被复制）按登记顺序，仍然是确定的。
+    /// </summary>
+    private static List<ActiveHook> CollectOrdered(FighterState owner, HookType hook)
+    {
+        List<ActiveHook> result = new List<ActiveHook>();
+        for (int i = 0; i < owner.ActiveHooks.Count; i++)
+        {
+            if (owner.ActiveHooks[i].Rule.Hook == hook)
+            {
+                result.Add(owner.ActiveHooks[i]);
+            }
+        }
+
+        result.Sort(delegate (ActiveHook a, ActiveHook b)
+        {
+            int byCard = a.SourceCardId.CompareTo(b.SourceCardId);
+            if (byCard != 0)
+            {
+                return byCard;
+            }
+            return 0;
+        });
+        return result;
     }
 
     private static void ApplyEffect(FighterState owner, FighterState foe, ActiveHook active,
