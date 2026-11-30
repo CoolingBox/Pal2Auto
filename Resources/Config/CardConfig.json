@@ -273,14 +273,15 @@
     "HasteCount": 1,
     "HasteTime": 4,
     "ChargeCount": 2,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman6",
     "Desc": "茅山道士用来对付妖怪的符。",
     "Spell": 12,
     "Scope": "Self",
     "Tags": "Talisman,Physical,Mid",
     "MinTier": "Copper",
-    "BaseId": 42
+    "BaseId": 42,
+    "Aura": true,
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 45,
@@ -499,7 +500,9 @@
     "Icon": "item_armor",
     "Desc": "黑羊皮缝的帽子。据说能去霉运。",
     "MinTier": "Copper",
-    "BaseId": 121
+    "BaseId": 121,
+    "Aura": true,
+    "Hooks": "ShieldGain|Haste,1"
   },
   {
     "Id": 122,
@@ -1449,7 +1452,9 @@
     "Tags": "Charm,Charge,Mid",
     "ChargeCount": 2,
     "MinTier": "Silver",
-    "BaseId": 15
+    "BaseId": 15,
+    "Aura": true,
+    "Hooks": "SelfPlay|Heal,2"
   },
   {
     "Id": 1016,
@@ -1648,12 +1653,13 @@
     "Countdown": 6.0,
     "Icon": "item_brush",
     "Desc": "服者产生幻觉，敌我不分。敌方全体半速五秒。",
-    "Keywords": "Exhaust",
     "Tags": "Pill,Control,Slow",
     "SlowTime": 5,
     "Scope": "Foe",
     "MinTier": "Silver",
-    "BaseId": 34
+    "BaseId": 34,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 1035,
@@ -1663,12 +1669,13 @@
     "HandTime": 6,
     "Icon": "item_poison2",
     "Desc": "一炉香，熏得人反应慢下来。",
-    "Keywords": "Exhaust",
     "Tags": "Charm,Control,Mid",
     "SlowTime": 4,
     "Scope": "Foe",
     "MinTier": "Silver",
-    "BaseId": 35
+    "BaseId": 35,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 1036,
@@ -1678,11 +1685,12 @@
     "HandFoe": 1,
     "Icon": "item_amulet2",
     "Desc": "蛊中之王。三张牌立刻蓄势。",
-    "Keywords": "Exhaust",
     "Tags": "Gu,Charge,Slow",
     "ChargeCount": 3,
     "MinTier": "Silver",
-    "BaseId": 36
+    "BaseId": 36,
+    "Aura": true,
+    "Hooks": "DayEnd|Gold,8"
   },
   {
     "Id": 1038,
@@ -1705,13 +1713,14 @@
     "Countdown": 4.0,
     "SlowCount": 2,
     "SlowTime": 5,
-    "Keywords": "Exhaust",
     "Icon": "item_dart5",
     "Desc": "细丝缠足，越挣越紧。",
     "Scope": "Foe",
     "Tags": "Talisman,Control,Mid",
     "MinTier": "Silver",
-    "BaseId": 39
+    "BaseId": 39,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 1040,
@@ -1749,14 +1758,15 @@
     "HasteCount": 1,
     "HasteTime": 4,
     "ChargeCount": 2,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman6",
     "Desc": "茅山道士用来对付妖怪的符。",
     "Spell": 15,
     "Scope": "Self",
     "Tags": "Talisman,Physical,Mid",
     "MinTier": "Silver",
-    "BaseId": 42
+    "BaseId": 42,
+    "Aura": true,
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 1043,
@@ -2458,7 +2468,9 @@
     "Icon": "item_armor",
     "Desc": "黑羊皮缝的帽子。据说能去霉运。",
     "MinTier": "Silver",
-    "BaseId": 121
+    "BaseId": 121,
+    "Aura": true,
+    "Hooks": "ShieldGain|Haste,1"
   },
   {
     "Id": 1122,
@@ -4189,7 +4201,9 @@
     "Tags": "Charm,Charge,Mid",
     "ChargeCount": 2,
     "MinTier": "Gold",
-    "BaseId": 15
+    "BaseId": 15,
+    "Aura": true,
+    "Hooks": "SelfPlay|Heal,2"
   },
   {
     "Id": 2016,
@@ -4429,12 +4443,13 @@
     "Countdown": 5.4,
     "Icon": "item_brush",
     "Desc": "服者产生幻觉，敌我不分。敌方全体半速五秒。",
-    "Keywords": "Exhaust",
     "Tags": "Pill,Control,Slow",
     "SlowTime": 5,
     "Scope": "Foe",
     "MinTier": "Gold",
-    "BaseId": 34
+    "BaseId": 34,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 2035,
@@ -4444,12 +4459,13 @@
     "HandTime": 6,
     "Icon": "item_poison2",
     "Desc": "一炉香，熏得人反应慢下来。",
-    "Keywords": "Exhaust",
     "Tags": "Charm,Control,Mid",
     "SlowTime": 4,
     "Scope": "Foe",
     "MinTier": "Gold",
-    "BaseId": 35
+    "BaseId": 35,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 2036,
@@ -4459,25 +4475,27 @@
     "HandFoe": 1,
     "Icon": "item_amulet2",
     "Desc": "蛊中之王。三张牌立刻蓄势。",
-    "Keywords": "Exhaust",
     "Tags": "Gu,Charge,Slow",
     "ChargeCount": 3,
     "MinTier": "Gold",
-    "BaseId": 36
+    "BaseId": 36,
+    "Aura": true,
+    "Hooks": "DayEnd|Gold,8"
   },
   {
     "Id": 2037,
     "Name": "驱魔香",
     "Type": "Support",
     "Countdown": 4.0,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman4",
     "Desc": "大蒜、雄黄、艾草混炼。妖怪近不了身，敌方全体牌迟滞三秒。",
     "Scope": "Foe",
     "Tags": "Charm,Control,Freeze,Mid",
     "FreezeTime": 3,
     "MinTier": "Gold",
-    "BaseId": 37
+    "BaseId": 37,
+    "Aura": true,
+    "Hooks": "SelfHurt|Slow,3"
   },
   {
     "Id": 2038,
@@ -4500,13 +4518,14 @@
     "Countdown": 3.6,
     "SlowCount": 2,
     "SlowTime": 5,
-    "Keywords": "Exhaust",
     "Icon": "item_dart5",
     "Desc": "细丝缠足，越挣越紧。",
     "Scope": "Foe",
     "Tags": "Talisman,Control,Mid",
     "MinTier": "Gold",
-    "BaseId": 39
+    "BaseId": 39,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 2040,
@@ -4544,14 +4563,15 @@
     "HasteCount": 1,
     "HasteTime": 4,
     "ChargeCount": 2,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman6",
     "Desc": "茅山道士用来对付妖怪的符。",
     "Spell": 18,
     "Scope": "Self",
     "Tags": "Talisman,Physical,Mid",
     "MinTier": "Gold",
-    "BaseId": 42
+    "BaseId": 42,
+    "Aura": true,
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 2043,
@@ -5525,7 +5545,9 @@
     "Icon": "item_armor",
     "Desc": "黑羊皮缝的帽子。据说能去霉运。",
     "MinTier": "Gold",
-    "BaseId": 121
+    "BaseId": 121,
+    "Aura": true,
+    "Hooks": "ShieldGain|Haste,1"
   },
   {
     "Id": 2122,
@@ -7830,7 +7852,9 @@
     "Tags": "Charm,Charge,Mid",
     "ChargeCount": 2,
     "MinTier": "Diamond",
-    "BaseId": 15
+    "BaseId": 15,
+    "Aura": true,
+    "Hooks": "SelfPlay|Heal,2"
   },
   {
     "Id": 3016,
@@ -8070,12 +8094,13 @@
     "Countdown": 4.86,
     "Icon": "item_brush",
     "Desc": "服者产生幻觉，敌我不分。敌方全体半速五秒。",
-    "Keywords": "Exhaust",
     "Tags": "Pill,Control,Slow",
     "SlowTime": 5,
     "Scope": "Foe",
     "MinTier": "Diamond",
-    "BaseId": 34
+    "BaseId": 34,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 3035,
@@ -8085,12 +8110,13 @@
     "HandTime": 6,
     "Icon": "item_poison2",
     "Desc": "一炉香，熏得人反应慢下来。",
-    "Keywords": "Exhaust",
     "Tags": "Charm,Control,Mid",
     "SlowTime": 4,
     "Scope": "Foe",
     "MinTier": "Diamond",
-    "BaseId": 35
+    "BaseId": 35,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 3036,
@@ -8100,25 +8126,27 @@
     "HandFoe": 1,
     "Icon": "item_amulet2",
     "Desc": "蛊中之王。三张牌立刻蓄势。",
-    "Keywords": "Exhaust",
     "Tags": "Gu,Charge,Slow",
     "ChargeCount": 3,
     "MinTier": "Diamond",
-    "BaseId": 36
+    "BaseId": 36,
+    "Aura": true,
+    "Hooks": "DayEnd|Gold,8"
   },
   {
     "Id": 3037,
     "Name": "驱魔香",
     "Type": "Support",
     "Countdown": 3.6,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman4",
     "Desc": "大蒜、雄黄、艾草混炼。妖怪近不了身，敌方全体牌迟滞三秒。",
     "Scope": "Foe",
     "Tags": "Charm,Control,Freeze,Mid",
     "FreezeTime": 3,
     "MinTier": "Diamond",
-    "BaseId": 37
+    "BaseId": 37,
+    "Aura": true,
+    "Hooks": "SelfHurt|Slow,3"
   },
   {
     "Id": 3038,
@@ -8141,13 +8169,14 @@
     "Countdown": 3.24,
     "SlowCount": 2,
     "SlowTime": 5,
-    "Keywords": "Exhaust",
     "Icon": "item_dart5",
     "Desc": "细丝缠足，越挣越紧。",
     "Scope": "Foe",
     "Tags": "Talisman,Control,Mid",
     "MinTier": "Diamond",
-    "BaseId": 39
+    "BaseId": 39,
+    "Aura": true,
+    "Hooks": "EnemyPlay|Slow,2"
   },
   {
     "Id": 3040,
@@ -8185,14 +8214,15 @@
     "HasteCount": 1,
     "HasteTime": 4,
     "ChargeCount": 2,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman6",
     "Desc": "茅山道士用来对付妖怪的符。",
     "Spell": 22,
     "Scope": "Self",
     "Tags": "Talisman,Physical,Mid",
     "MinTier": "Diamond",
-    "BaseId": 42
+    "BaseId": 42,
+    "Aura": true,
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 3043,
@@ -8217,12 +8247,13 @@
     "Scope": "Both",
     "FreezeCount": 0,
     "FreezeTime": 3,
-    "Keywords": "Exhaust",
     "Icon": "item_talisman8",
     "Desc": "寒气不分敌我。双方全体牌冻住。",
     "Tags": "Talisman,Ice,Freeze,Control,Slow",
     "MinTier": "Diamond",
-    "BaseId": 44
+    "BaseId": 44,
+    "Aura": true,
+    "Hooks": "SelfPlay|Slow,1"
   },
   {
     "Id": 3045,
@@ -9253,7 +9284,9 @@
     "Icon": "item_armor",
     "Desc": "黑羊皮缝的帽子。据说能去霉运。",
     "MinTier": "Diamond",
-    "BaseId": 121
+    "BaseId": 121,
+    "Aura": true,
+    "Hooks": "ShieldGain|Haste,1"
   },
   {
     "Id": 3122,

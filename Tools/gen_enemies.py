@@ -201,6 +201,16 @@ BASE_DECK = {
 }
 
 
+# 铜阶可用的钩子卡（怪统一用 rank 0，只能挑铜起步的）。
+# 给怪混这些卡的目的不是「变强」，是让 62 只怪**打出不同的行为**：
+# 有的挨打就越硬、有的每出手追一刀、有的专拖你的节奏。
+# 只给「不改总输出」的钩子（减速 / 护体转加速）：
+# 伤害类钩子（神眼追伤、天师符每手追伤）给怪等于凭空多 26% 输出 ——
+# 实测 D5 中档虞蛇从 62% 胜率掉到 0%，所以不进怪的池子。
+HOOK_CARDS_COPPER = [245, 121]
+HOOK_CHANCE = 0.35
+
+
 def build_deck(tier, prefer, cards, rng):
     size = DECK_SIZE[tier]
     base = list(BASE_DECK[tier])
@@ -213,8 +223,18 @@ def build_deck(tier, prefer, cards, rng):
     max_poison = 2 if "Poison" in prefer else 1
 
     used = list(base)
-    extra = [c["Id"] for c in pick(poison_pool, prefer, min(max_poison, mech_slots), rng, used)]
-    rest = mech_slots - len(extra)
+    extra = []
+
+    # 机制位有一部分留给钩子卡：怪的性格从这里体现（有的越打越硬、有的专破你的节奏）
+    hook_slots = 0
+    if mech_slots > 0 and rng.random() < HOOK_CHANCE:
+        hook_slots = 1
+        hook_id = HOOK_CARDS_COPPER[rng.randrange(len(HOOK_CARDS_COPPER))]
+        extra.append(hook_id)
+        mech_slots -= 1
+
+    extra += [c["Id"] for c in pick(poison_pool, prefer, min(max_poison, mech_slots), rng, used)]
+    rest = mech_slots - max(0, len(extra) - hook_slots)
     if rest > 0:
         extra += [c["Id"] for c in pick(other_mech, prefer, rest, rng, used)]
 
