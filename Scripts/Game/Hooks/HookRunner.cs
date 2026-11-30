@@ -28,8 +28,14 @@ public static class HookRunner
     /// </summary>
     public const float MinInterval = 0.25f;
 
-    /// <summary>间隔内触发的请求进队列，最多存这么多次；超出丢弃（不补发）。</summary>
-    public const int MaxQueued = 4;
+    /// <summary>
+    /// 间隔内触发的请求进队列，最多存这么多次；超出丢弃（不补发）。
+    ///
+    /// 从 4 降到 2（2026-12-01）：排 4 个意味着一次集中触发后，会在接下来 1 秒里陆续补发，
+    /// 玩家看到的是「没人管这张牌，它还在自己加护体」—— 这个游戏出牌节奏约 1 张/秒，
+    /// 1 秒的延迟补偿已经能被感知到。2 个够用：允许一次「补一发」，不让补偿拖太久。
+    /// </summary>
+    public const int MaxQueued = 2;
 
     /// <summary>当前战斗时间，由 DeckBattle 每帧写入（限流要用）。</summary>
     public static float Now;
