@@ -349,6 +349,7 @@ public sealed class RunCard
         copy.FatigueShift = cfg.FatigueShift;
         copy.Retain = cfg.Retain;
         copy.Aura = cfg.Aura;
+        copy.Hooks = cfg.Hooks;
         // MultiCount 的语义是「打几次」：配置里 0 和 1 都表示单次，
         // 所以「多动 +1」要先把它归一到 1 再加，否则对单次卡 +1 还是 1（等于没加）。
         int baseMulti = cfg.MultiCount <= 1 ? 1 : cfg.MultiCount;

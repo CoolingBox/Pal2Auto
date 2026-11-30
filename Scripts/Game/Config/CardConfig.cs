@@ -146,6 +146,13 @@ public class CardConfig : BaseConfig
     public bool Retain;
 
     /// <summary>
+    /// 钩子声明，形如 `"SelfHit|Poison,1;SelfPlay|Shield,2"`。
+    /// 只有光环牌（`Aura`）会被登记成常驻钩子；普通牌的钩子在其打出去后随牌离场。
+    /// 语法见 Docs/钩子系统.md 第五节。
+    /// </summary>
+    public string Hooks;
+
+    /// <summary>
     /// 光环：打出后**效果永久化**（本场），牌本身消失（不进任何堆、补抽正常）。
     /// 不占手牌位，所以是纯粹的净收益 —— 只能给高阶、低数值的卡。
     /// 目前支持两种永久加成：`AuraDamage`（所有牌伤害 +N）、`AuraShield`（所有牌护体 +N）。

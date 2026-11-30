@@ -570,6 +570,12 @@ NEW = [
      "Aura,Physical", "item_sword3", "打出去就散了，但那股劲留在血里 —— 此后每一刀都更重。"),
     (290, "铁壁", 0, "Guard", 7.0, {"Shield": 3, "Aura": True}, "",
      "Aura,Armor", "item_armor", "一次立起来的墙，整场都不倒。"),
+    (291, "战鼓", 0, "Support", 6.0, {"Shield": 1, "Aura": True, "Hooks": "SelfPlay|Shield,1"}, "",
+     "Aura,Hook", "item_staff", "鼓一响就有人应。此后每出一手，都多一层护体。"),
+    (292, "血债", 0, "Guard", 6.0, {"Aura": True, "Hooks": "SelfHurt|Damage,2"}, "",
+     "Aura,Hook", "item_saber2", "欠的债总要还。此后每挨一下，都原样递回去两分。"),
+    (293, "聚宝盆", 0, "Support", 7.0, {"Aura": True, "Hooks": "DayStart|Gold,5"}, "",
+     "Aura,Hook,Greed", "item_amulet", "盆里总能长出点什么。只要它在牌组里，每天开始白得五两。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
@@ -693,7 +699,10 @@ NEW_TIERS = {
     287: "Copper",
     288: "Silver",
     289: "Gold",
-    290: "Gold"
+    290: "Gold",
+    291: "Silver",
+    292: "Gold",
+    293: "Gold"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
@@ -727,7 +736,7 @@ def build_card(cid, name, master, ctype, cd, values, keywords, tags, icon, desc)
                 "IgnoreShield", "HandSelf", "HandFoe", "HandTime", "Scope",
                 "HasteCount", "HasteTime", "SlowCount", "SlowTime",
                 "FreezeCount", "FreezeTime", "ChargeCount", "MultiCount", "SpawnCardId",
-                "FatigueShift", "Retain", "Aura"):
+                "FatigueShift", "Retain", "Aura", "Hooks"):
         if key in values and values[key] not in (0, None, "None"):
             card[key] = values[key]
     if keywords:

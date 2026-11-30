@@ -437,6 +437,25 @@ public static class DevShot
             return;
         }
 
+        // --hooktest=1 验一局内钩子：塞一张聚宝盆，派发一次 DayStart，看银两涨不涨
+        if (ReadIntArg("--hooktest=", 0) > 0)
+        {
+            RunState st = run.Current;
+            RunHookRunner.Rebuild(st);
+            GD.Print("HOOK 初始常驻钩子 " + st.ActiveRunHooks.Count + " 条");
+
+            st.AddCard(new RunCard(2293, CardTier.Gold));
+            RunHookRunner.Rebuild(st);
+            GD.Print("HOOK 加聚宝盆后常驻钩子 " + st.ActiveRunHooks.Count + " 条");
+
+            int before = st.Gold;
+            RunHookRunner.Dispatch(st, RunHookType.DayStart);
+            GD.Print("HOOK 派发 DayStart：银两 " + before + " → " + st.Gold);
+            System.Console.Out.Flush();
+            host.GetTree().Quit(0);
+            return;
+        }
+
         // 从存档读一局，打印关键状态（验存档是否真的能续上）：--ui=runresume
         if (mode == "resume")
         {

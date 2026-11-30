@@ -277,6 +277,9 @@ public sealed class RunManager : Singleton<RunManager>
         Current.Shop.FreeRefreshCount = Current.FreeRefreshPerDay;
         Current.Shop.Open(Current.Day, Current.CharacterId, Current.Rng, Current.Deck);
 
+        RunHookRunner.Rebuild(Current);
+        RunHookRunner.Dispatch(Current, RunHookType.DayStart);
+
         Current.Notes.Add("第 " + Current.Day + " 天开始：日俸 +" + salary + " 银两，银两 " + Current.Gold);
     }
 

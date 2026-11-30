@@ -170,6 +170,14 @@ public sealed class FighterState
     public float AuraFreezeBonus;
     /// <summary>每次出牌给另一张牌加速多少秒。风阵：出牌带动牌阵流转。</summary>
     public float AuraHasteOnPlay;
+
+    // —— 钩子（光环牌打出去后登记的被动）——
+    /// <summary>已生效的钩子列表，见 Hooks/HookRunner.cs。</summary>
+    public List<HookRunner.ActiveHook> ActiveHooks = new List<HookRunner.ActiveHook>();
+    /// <summary>正在执行钩子时为 true，用来拦住「钩子触发钩子」的递归。</summary>
+    public bool InHook;
+    /// <summary>是不是玩家方（派发事件时要用）。</summary>
+    public bool IsPlayer;
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -360,6 +368,7 @@ public sealed class DeckBattle
     {
         DeckBattle battle = new DeckBattle();
         battle.Player = BuildFighter(playerName, playerPortrait, playerHp, playerDeck);
+        battle.Player.IsPlayer = true;
         battle.Enemy = BuildFighter(enemyName, enemyPortrait, enemyHp, new List<int>(enemyDeck));
 
         if (playerHandCapacity > 0)
@@ -390,6 +399,7 @@ public sealed class DeckBattle
     {
         DeckBattle battle = new DeckBattle();
         battle.Player = BuildFighterFromCards(playerName, playerPortrait, playerHp, playerCards);
+        battle.Player.IsPlayer = true;
         battle.Enemy = BuildFighter(enemyName, enemyPortrait, enemyHp, new List<int>(enemyDeck));
 
         if (playerHandCapacity > 0)
@@ -606,7 +616,7 @@ public sealed class DeckBattle
         // 递增的意义在于「护体迟早追不上」：第 23 跳 96 点 / 1.5 秒 ≈ 64 dps，
         // 任何护体回复速度（4~6/秒）都挡不住，所以它只是延命，不是无敌。
         int absorbed;
-        int dealt = ApplyDamage(victim, damage, false, out absorbed);
+        int dealt = ApplyDamage(null, victim, damage, false, out absorbed, events);
         victim.Stats.DamageTaken += dealt;
 
         BattleEvent ev = new BattleEvent();
@@ -788,7 +798,7 @@ public sealed class DeckBattle
         // 毒**穿护体**（2026-11-25 用户定）：护体是「挡刀」的，挡不了血里的毒。
         // 这是它区别于普通伤害的唯一性质 —— 所以它的 CD 要拉长、层数要给得低。
         int absorbed;
-        int lost = ApplyDamage(owner, tick, true, out absorbed);
+        int lost = ApplyDamage(null, owner, tick, true, out absorbed, events);
         owner.Stats.PoisonDamage += lost;
         if (lost > 0)
         {
@@ -919,6 +929,8 @@ public sealed class DeckBattle
                 // 风阵：此后每打一张牌，给场上另一张牌减这么多冷却
                 owner.AuraHasteOnPlay += card.HasteTime;
             }
+
+            HookRunner.Register(owner, card);
             BattleEvent auraEvent = new BattleEvent();
             auraEvent.Kind = BattleEventType.Play;
             auraEvent.Side = SideOf(owner);
@@ -932,6 +944,10 @@ public sealed class DeckBattle
         {
             HasteAnotherSlot(owner, slot, owner.AuraHasteOnPlay, events);
         }
+
+        // 钩子：自己出牌 / 队友出牌
+        HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
+        HookRunner.Dispatch(foe, owner, HookType.AllyPlay, 0, events);
 
         RoutePlayedCard(owner, card);
 
@@ -1062,14 +1078,14 @@ public sealed class DeckBattle
         {
             int absorbed;
             bool pierce = card.IgnoreShield || card.HasKeyword(CardKeyword.Pierce);
-            int dealt = ApplyDamage(foe, card.Damage + owner.AuraDamage, pierce, out absorbed);
+            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage, pierce, out absorbed, events);
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
 
         if (card.Spell > 0)
         {
             int absorbed;
-            int spellDamage = ApplyDamage(foe, card.Spell + owner.AuraDamage, false, out absorbed);
+            int spellDamage = ApplyDamage(owner, foe, card.Spell + owner.AuraDamage, false, out absorbed, events);
             AddDamageEvent(owner, foe, slot, card, spellDamage, absorbed, card.Element, events);
         }
 
@@ -1421,7 +1437,8 @@ public sealed class DeckBattle
         return best;
     }
 
-    private static int ApplyDamage(FighterState target, int amount, bool ignoreShield, out int absorbed)
+    private static int ApplyDamage(FighterState attacker, FighterState target, int amount,
+        bool ignoreShield, out int absorbed, List<BattleEvent> events = null)
     {
         absorbed = 0;
 
@@ -1447,6 +1464,12 @@ public sealed class DeckBattle
 
         if (remaining > 0)
         {
+            if (events != null && attacker != null)
+            {
+                // 受伤钩子：挨打的一方派发（反弹类效果在这里生效）
+                HookRunner.Dispatch(target, attacker, HookType.SelfHurt, remaining, events);
+            }
+
             target.Hp -= remaining;
             if (target.Hp < 0)
             {

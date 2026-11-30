@@ -368,6 +368,9 @@ public sealed class RunState
     /// <summary>今天的免费附魔用掉了没有（淬炉每天一次）。</summary>
     public bool FreeEnchantUsed;
 
+    /// <summary>整局常驻的一局内钩子（牌组里带 RunHook 的卡登记来的）。</summary>
+    public List<RunHookRunner.ActiveRunHook> ActiveRunHooks = new List<RunHookRunner.ActiveRunHook>();
+
     private Random _rng;
 
     /// <summary>随机源。读档后按 Seed 重建，不序列化。</summary>
