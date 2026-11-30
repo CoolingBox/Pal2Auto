@@ -262,6 +262,7 @@ public static class DevShot
         int wins = 0;
         int playerShieldPeak = 0;
         int enemyShieldPeak = 0;
+        List<HookRunner.ActiveHook> lastHooks = null;
         float totalTime = 0f;
         int maxHand = DeckBattle.HandBase;
         int minHand = DeckBattle.HandBase;
@@ -294,6 +295,7 @@ public static class DevShot
                 }
             }
 
+            lastHooks = battle.Player.ActiveHooks;
             while (!battle.Finished)
             {
                 List<BattleEvent> stepEvents = battle.Step(0.05f);
@@ -349,6 +351,15 @@ public static class DevShot
         if (playerShieldPeak > 0 || enemyShieldPeak > 0)
         {
             GD.Print("SHIELD 护体峰值：我方 " + playerShieldPeak + " / 敌方 " + enemyShieldPeak);
+        }
+
+        if (lastHooks != null && lastHooks.Count > 0)
+        {
+            for (int i = 0; i < lastHooks.Count; i++)
+            {
+                GD.Print("HOOKS 「" + lastHooks[i].SourceName + "」派发 " +
+                    lastHooks[i].DispatchCount + " 次");
+            }
         }
 
         if (testPriority)
