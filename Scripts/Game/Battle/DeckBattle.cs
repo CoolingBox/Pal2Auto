@@ -542,12 +542,21 @@ public sealed class DeckBattle
         }
     }
 
+    private bool _hooksStarted;
+
     public List<BattleEvent> Step(float dt)
     {
         List<BattleEvent> events = new List<BattleEvent>();
         if (Finished)
         {
             return events;
+        }
+
+        if (!_hooksStarted)
+        {
+            _hooksStarted = true;
+            HookRunner.Dispatch(Player, Enemy, HookType.BattleStart, 0, events);
+            HookRunner.Dispatch(Enemy, Player, HookType.BattleStart, 0, events);
         }
 
         Elapsed += dt;
@@ -584,6 +593,7 @@ public sealed class DeckBattle
             int damage = FatigueBase + FatigueStep * owner.FatigueTicks;
             owner.FatigueTicks++;
             ApplyFatigueHit(owner, damage, events);
+            HookRunner.Dispatch(owner, Other(owner), HookType.Fatigue, damage, events);
         }
     }
 
@@ -945,9 +955,9 @@ public sealed class DeckBattle
             HasteAnotherSlot(owner, slot, owner.AuraHasteOnPlay, events);
         }
 
-        // 钩子：自己出牌 / 队友出牌
+        // 钩子：自己出牌 / 敌方出牌
         HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
-        HookRunner.Dispatch(foe, owner, HookType.AllyPlay, 0, events);
+        HookRunner.Dispatch(foe, owner, HookType.EnemyPlay, 0, events);
 
         RoutePlayedCard(owner, card);
 
@@ -1079,6 +1089,10 @@ public sealed class DeckBattle
             int absorbed;
             bool pierce = card.IgnoreShield || card.HasKeyword(CardKeyword.Pierce);
             int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage, pierce, out absorbed, events);
+            if (dealt > 0)
+            {
+                HookRunner.Dispatch(owner, foe, HookType.SelfHit, dealt, events);
+            }
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
 
@@ -1096,6 +1110,10 @@ public sealed class DeckBattle
             // 不封顶：护体可以一直叠，直到力歇把它打穿
             owner.Shield += card.Shield + owner.AuraShield;
             int gained = owner.Shield - shieldBefore;
+            if (gained > 0)
+            {
+                HookRunner.Dispatch(owner, foe, HookType.ShieldGain, gained, events);
+            }
             owner.Stats.ShieldGained += gained;
 
             BattleEvent sh = new BattleEvent();
@@ -1112,6 +1130,10 @@ public sealed class DeckBattle
             int before = owner.Hp;
             owner.Hp = Math.Min(owner.MaxHp, owner.Hp + card.Heal);
             int healed = owner.Hp - before;
+            if (healed > 0)
+            {
+                HookRunner.Dispatch(owner, foe, HookType.HealGain, healed, events);
+            }
 
             BattleEvent heal = new BattleEvent();
             heal.Kind = BattleEventType.Heal;
@@ -1370,6 +1392,16 @@ public sealed class DeckBattle
     }
 
     /// <summary>把一个槽位补满：先抽牌堆，空了就把弃牌堆洗回去再抽；两边都空就留空。</summary>
+    /// <summary>取对面的 FighterState（派发钩子时要成对传）。</summary>
+    private FighterState Other(FighterState one)
+    {
+        if (ReferenceEquals(one, Player))
+        {
+            return Enemy;
+        }
+        return Player;
+    }
+
     private void DrawInto(FighterState owner, int slot, List<BattleEvent> events)
     {
         if (owner.Hand[slot].Occupied)
@@ -1389,6 +1421,9 @@ public sealed class DeckBattle
                 owner.DrawPile.Add(owner.DiscardPile[i]);
             }
             owner.DiscardPile.Clear();
+
+            // 牌组走完一圈：Cycle 钩子（「每转一圈 +1 伤害」这类效果挂这里）
+            HookRunner.Dispatch(owner, Other(owner), HookType.Cycle, 0, events);
             Shuffle(owner.DrawPile, _rng);
         }
 
@@ -1506,8 +1541,20 @@ public sealed class DeckBattle
             return;
         }
 
+        if (enemyDead && !playerDead)
+        {
+            HookRunner.Dispatch(Player, Enemy, HookType.Kill, 0, events);
+        }
+        if (playerDead && !enemyDead)
+        {
+            HookRunner.Dispatch(Enemy, Player, HookType.Kill, 0, events);
+        }
+
         Finished = true;
         TimedOut = !playerDead && !enemyDead;
+
+        HookRunner.Dispatch(Player, Enemy, HookType.BattleEnd, 0, events);
+        HookRunner.Dispatch(Enemy, Player, HookType.BattleEnd, 0, events);
 
         // 平局一律判玩家赢（2026-11-25 用户定，不限于力歇）：两种情况算平
         //   ① 时间到、双方都还活着且残血比例相同 → 让玩家过

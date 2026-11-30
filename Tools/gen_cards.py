@@ -576,6 +576,14 @@ NEW = [
      "Aura,Hook", "item_saber2", "欠的债总要还。此后每挨一下，都原样递回去两分。"),
     (293, "聚宝盆", 0, "Support", 7.0, {"Aura": True, "Hooks": "DayStart|Gold,5"}, "",
      "Aura,Hook,Greed", "item_amulet", "盆里总能长出点什么。只要它在牌组里，每天开始白得五两。"),
+    (294, "连环", 0, "Support", 6.5, {"Aura": True, "Hooks": "SelfPlay|Damage,2"}, "",
+     "Aura,Hook", "item_dart3", "手不停，刀不断。此后每出一手，都顺手递出去两分。"),
+    (295, "回春", 0, "Heal", 6.5, {"Heal": 8, "Aura": True, "Hooks": "HealGain|Shield,8"}, "",
+     "Aura,Hook,Heal", "item_pill3", "药力用不完就结成甲。此后每次回血，都额外落一层护体。"),
+    (296, "藏经", 0, "Support", 7.0, {"Aura": True, "Hooks": "CardAdded|Experience,8"}, "",
+     "Aura,Hook", "item_brush", "书到用时方恨少。此后每添一张新牌，都多一分阅历。"),
+    (297, "血偿", 0, "Support", 7.0, {"Aura": True, "Hooks": "Kill|Heal,60"}, "",
+     "Aura,Hook", "item_poison", "倒下的人替你续命。此后每放倒一个，都回一大口血。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
@@ -702,7 +710,8 @@ NEW_TIERS = {
     290: "Gold",
     291: "Silver",
     292: "Gold",
-    293: "Gold"
+    293: "Gold",
+    294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
