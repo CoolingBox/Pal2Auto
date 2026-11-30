@@ -103,6 +103,12 @@ public sealed class HandSlot
 
     /// <summary>这张牌自己的钩子（`*This` 类，如「本卡被冻时蓄势清零」）。</summary>
     public List<HookRule> CardHooks;
+    /// <summary>单卡钩子上一次真正执行的时间（限流用）。</summary>
+    public float CardHookLastAt = -999f;
+    /// <summary>单卡钩子被间隔拦下、排队等着的次数。</summary>
+    public int CardHookQueued;
+    /// <summary>排队等的是哪种钩子（放行时要重新派一次）。</summary>
+    public HookType CardHookQueuedType;
 
     /// <summary>当前蓄势速度倍率。加速与减速同时存在时相乘，正好抵消回 1。</summary>
     public float SpeedMul
@@ -555,6 +561,8 @@ public sealed class DeckBattle
             return events;
         }
 
+        HookRunner.Now = Elapsed;
+
         if (!_hooksStarted)
         {
             _hooksStarted = true;
@@ -569,6 +577,10 @@ public sealed class DeckBattle
         TickFighter(Enemy, Player, dt, events);
         TickFatigue(Player, dt, events);
         TickFatigue(Enemy, dt, events);
+
+        // 排队中的钩子按间隔放行（限流见 HookRunner.MinInterval）
+        HookRunner.Tick(Player, Enemy, events);
+        HookRunner.Tick(Enemy, Player, events);
 
         CheckEnd(events);
         return events;

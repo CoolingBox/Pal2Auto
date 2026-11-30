@@ -1,0 +1,17 @@
+钩子限流与排队：最小间隔 0.25 秒、队列 4
+
+用户：「同一卡牌的hook设定最小触发间隔(0.25s)和队列(默认4)」。
+
+为什么必须做：破枷（FreezeThis|ClearCountdown）被冻→清零→立刻再打→再被冻，
+没有间隔能在一帧内循环几十次，护体瞬间叠爆（原来靠 MaxDispatchPerHook=64 兜着，但 64 次仍远超合理量）。
+
+实现（HookRunner）：
+- MinInterval = 0.25f / MaxQueued = 4 / Now（DeckBattle 每帧写 Elapsed）
+- 人级：ActiveHook.LastFiredAt + Queued，TryFire() 判间隔，Tick() 每帧放行
+- 单卡：HandSlot.CardHookLastAt + CardHookQueued + CardHookQueuedType（放行要知道补派哪种）
+- 放行是「一次一个」不是「攒一起放」，否则等于没限流
+
+实测：破枷护体峰值 89 → 72（回到合理范围）；8 胡刀·金 21.0 秒，基准没漂。
+
+简化：单卡钩子队列只记「最近一次被拦的类型」，不做完整队列。
+一张牌同时被冻又被减速的场景很少，真要做需给每条规则单独开状态。

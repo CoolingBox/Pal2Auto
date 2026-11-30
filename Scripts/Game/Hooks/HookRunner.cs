@@ -18,6 +18,18 @@ public static class HookRunner
     /// <summary>每场每张卡同类钩子的派发上限（防滚雪球把栈打穿）。</summary>
     public const int MaxDispatchPerHook = 64;
 
+    /// <summary>
+    /// 同一张卡的同一条钩子，两次触发之间至少隔这么久（秒）。
+    /// 防的是自激：破枷被冻→清零→立刻再打→再被冻，没有间隔就会在一帧里循环几十次。
+    /// </summary>
+    public const float MinInterval = 0.25f;
+
+    /// <summary>间隔内触发的请求进队列，最多存这么多次；超出丢弃（不补发）。</summary>
+    public const int MaxQueued = 4;
+
+    /// <summary>当前战斗时间，由 DeckBattle 每帧写入（限流要用）。</summary>
+    public static float Now;
+
     /// <summary>一张已上场的光环牌的钩子实例。</summary>
     public sealed class ActiveHook
     {
@@ -25,6 +37,10 @@ public static class HookRunner
         public string SourceName;
         public int SourceCardId;
         public int DispatchCount;
+        /// <summary>上一次真正执行的时间（限流用）。</summary>
+        public float LastFiredAt = -999f;
+        /// <summary>间隔内被拦下、排队等着的次数。</summary>
+        public int Queued;
     }
 
     /// <summary>把一张光环牌的钩子登记到这一方身上。</summary>
@@ -78,8 +94,7 @@ public static class HookRunner
                 {
                     continue;
                 }
-                active.DispatchCount++;
-                ApplyEffect(owner, foe, active, ctx.Value, events, hook);
+                TryFire(owner, foe, active, ctx.Value, events, hook, ctx.Slot);
             }
             owner.InHook = false;
         }
@@ -109,6 +124,17 @@ public static class HookRunner
             return;
         }
 
+        // 单卡钩子同样限流：间隔没到就排队（最多 MaxQueued 次）
+        if (Now - handSlot.CardHookLastAt < MinInterval)
+        {
+            if (handSlot.CardHookQueued < MaxQueued)
+            {
+                handSlot.CardHookQueued++;
+                handSlot.CardHookQueuedType = hook;
+            }
+            return;
+        }
+
         owner.InHook = true;
         for (int i = 0; i < handSlot.CardHooks.Count; i++)
         {
@@ -124,6 +150,7 @@ public static class HookRunner
             ApplyEffect(owner, foe, active, ctx.Value, events, hook, ctx.Slot);
         }
         owner.InHook = false;
+        handSlot.CardHookLastAt = Now;
     }
 
     /// <summary>
@@ -153,10 +180,77 @@ public static class HookRunner
                 continue;
             }
 
-            active.DispatchCount++;
-            ApplyEffect(owner, foe, active, amount, events, hook);
+            TryFire(owner, foe, active, amount, events, hook, -1);
         }
         owner.InHook = false;
+    }
+
+    /// <summary>限流后真正执行；间隔内则排队（最多 MaxQueued 次）。</summary>
+    private static void TryFire(FighterState owner, FighterState foe, ActiveHook active,
+        int amount, List<BattleEvent> events, HookType hook, int slot)
+    {
+        if (Now - active.LastFiredAt >= MinInterval)
+        {
+            active.LastFiredAt = Now;
+            active.DispatchCount++;
+            ApplyEffect(owner, foe, active, amount, events, hook, slot);
+            return;
+        }
+
+        if (active.Queued < MaxQueued)
+        {
+            active.Queued++;
+        }
+    }
+
+    /// <summary>
+    /// 每帧调一次：把排队中的钩子按间隔放出来。
+    /// 间隔没到就继续等，到了就放一次 —— 放完 Queued 减一，不会一次性全放（那等于没限流）。
+    /// </summary>
+    public static void Tick(FighterState owner, FighterState foe, List<BattleEvent> events)
+    {
+        if (owner == null || owner.ActiveHooks.Count == 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < owner.ActiveHooks.Count; i++)
+        {
+            ActiveHook active = owner.ActiveHooks[i];
+            if (active.Queued <= 0 || Now - active.LastFiredAt < MinInterval)
+            {
+                continue;
+            }
+
+            active.Queued--;
+            active.LastFiredAt = Now;
+            active.DispatchCount++;
+            ApplyEffect(owner, foe, active, 0, events, active.Rule.Hook, -1);
+        }
+
+        // 单卡钩子的排队：间隔到了就补派一次
+        for (int slot = 0; slot < owner.ActiveSlots; slot++)
+        {
+            HandSlot handSlot = owner.Hand[slot];
+            if (handSlot.CardHookQueued <= 0 || Now - handSlot.CardHookLastAt < MinInterval)
+            {
+                continue;
+            }
+            if (!handSlot.Occupied || handSlot.CardHooks == null)
+            {
+                handSlot.CardHookQueued = 0;
+                continue;
+            }
+
+            HookType queuedHook = handSlot.CardHookQueuedType;
+            handSlot.CardHookQueued--;
+            handSlot.CardHookLastAt = Now;
+
+            HookContext ctx = HookContext.Of(owner, foe, 0, queuedHook);
+            ctx.Slot = slot;
+            DispatchCardHook(owner, foe, ctx, queuedHook, events);
+            handSlot.CardHookLastAt = Now;
+        }
     }
 
     /// <summary>
