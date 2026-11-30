@@ -164,6 +164,8 @@ public sealed class FighterState
     public int AuraDamage;
     /// <summary>所有牌的护体 +N。</summary>
     public int AuraShield;
+    /// <summary>自身**常驻破绽**层数（阵法类光环：火阵让阵中人一直露破绽）。</summary>
+    public int AuraExpose;
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -739,6 +741,17 @@ public sealed class DeckBattle
 
     private void TickExpose(FighterState owner, float dt)
     {
+        if (owner.AuraExpose > 0)
+        {
+            // 阵法带来的常驻破绽：不衰减，层数不低于 AuraExpose
+            if (owner.ExposeStacks < owner.AuraExpose)
+            {
+                owner.ExposeStacks = owner.AuraExpose;
+            }
+            owner.ExposeTime = 1f;
+            return;
+        }
+
         if (owner.ExposeTime <= 0f)
         {
             return;
@@ -886,6 +899,12 @@ public sealed class DeckBattle
             // 光环：效果永久化，牌消失但**不占位**（补抽照常）
             owner.AuraDamage += card.Damage + card.Spell;
             owner.AuraShield += card.Shield;
+            if (card.Expose > 0)
+            {
+                // 阵法类的「破绽」是布在对方阵地上的：对方常驻露破绽
+                FighterState exposed = card.Scope == TimingScope.Self ? owner : foe;
+                exposed.AuraExpose += card.Expose;
+            }
             BattleEvent auraEvent = new BattleEvent();
             auraEvent.Kind = BattleEventType.Play;
             auraEvent.Side = SideOf(owner);

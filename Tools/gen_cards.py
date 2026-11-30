@@ -108,21 +108,24 @@ NEW = [
      "SwordArt", "item_sword2", "仙霞剑第五式。剑势最盛的一式。"),
     (70, "晚霞烂然", 2, "Spell", 5.0, {"Spell": 26}, "Remove",
      "SwordArt,Ultimate", "item_talisman8", "仙霞剑終式。一局一次，剑光烧尽暮色。"),
-    # ================= 沈欺霜 阵术七种 =================
-    (71, "火之阵术", 2, "Support", 4.2, {"Expose": 2, "Scope": "Foe"}, "Exhaust",
-     "Formation,Fire,Expose", "item_talisman5", "布火阵。己方打得开，对方站不稳（两层破绽）。"),
-    (72, "冰之阵术", 2, "Support", 4.2, {"FreezeCount": 0, "FreezeTime": 2, "Scope": "Foe"}, "Exhaust",
-     "Formation,Ice,Freeze", "item_talisman6", "布冰阵。敌方全体牌迟滞两秒。"),
-    (73, "风之阵术", 2, "Support", 4.0, {"HasteCount": 0, "HasteTime": 5, "Scope": "Self"}, "Exhaust",
-     "Formation,Haste", "item_talisman3", "布风阵。我方全体牌双倍蓄势五秒。"),
-    (74, "雷之阵术", 2, "Support", 4.4, {"Spell": 10, "Element": "Thunder"}, "Exhaust",
-     "Formation,Thunder", "item_talisman7", "布雷阵。落雷一击，十点法术伤害。"),
-    (75, "土之阵术", 2, "Support", 4.2, {"Shield": 14}, "Exhaust",
-     "Formation,Shield", "item_talisman_guard", "布土阵。厚土护身十四点。"),
-    (76, "金刚阵术", 2, "Support", 4.0, {"Shield": 10, "SlowCount": 1, "SlowTime": 4, "Scope": "Foe"}, "Exhaust",
-     "Formation,Shield,Control", "item_talisman_guard", "布金刚阵。护体十点，顺手拖慢对方一张牌。"),
-    (77, "天师阵术", 2, "Support", 4.6, {"Expose": 2, "HasteCount": 1, "HasteTime": 5}, "Exhaust",
-     "Formation,Expose,Haste", "item_talisman8", "布天师阵。己方加速，对方露破绽——阵是双刃。"),
+    # ================= 沈欺霜 阵法（光环：布下即整场不散）=================
+    # 原著里仙霞派的阵是「布下之后一直在那儿」的场地术，不是打一下就没了。
+    # 所以这里全部改成 Aura：打出时效果永久化、牌离场不占位。
+    # 数值压得很低（+1~3）—— 光环是整场生效，+3 伤害等于每张牌都 +3。
+    (71, "火之阵术", 2, "Support", 5.0, {"Damage": 1, "Expose": 1, "Scope": "Foe", "Aura": True}, "",
+     "Formation,Fire,Aura", "item_talisman5", "布下火阵，整场不散：此后每一刀都带火，阵中人一直露着破绽。"),
+    (72, "冰之阵术", 2, "Support", 5.0, {"Shield": 1, "Expose": 1, "Scope": "Foe", "Aura": True}, "",
+     "Formation,Ice,Aura", "item_talisman6", "布下冰阵：寒气凝在身上成了甲，阵中人的关节也冻得发僵。"),
+    (73, "风之阵术", 2, "Support", 5.0, {"Damage": 1, "Shield": 1, "Aura": True}, "",
+     "Formation,Wind,Aura", "item_talisman3", "布下风阵：身形轻了，出手和格挡都跟着利索。"),
+    (74, "雷之阵术", 2, "Support", 5.0, {"Spell": 2, "Element": "Thunder", "Aura": True}, "",
+     "Formation,Thunder,Aura", "item_talisman7", "布下雷阵，整场轰鸣：五灵之中杀性最烈的一门。"),
+    (75, "土之阵术", 2, "Support", 5.0, {"Shield": 2, "Aura": True}, "",
+     "Formation,Earth,Aura", "item_talisman_guard", "布下土阵：厚土在下，站得稳，扛得住。"),
+    (76, "金刚阵术", 2, "Support", 5.5, {"Shield": 2, "Expose": 2, "Scope": "Foe", "Aura": True}, "",
+     "Formation,Diamond,Aura", "item_talisman_guard", "布下金刚阵：佛门护法之阵，己身不坏，敌身自露。"),
+    (77, "天师阵术", 2, "Support", 6.0, {"Damage": 2, "Shield": 2, "Aura": True}, "",
+     "Formation,Master,Aura", "item_talisman8", "仙霞秘传的天师阵：攻守同修，五灵归一。布一次，整场都在。"),
     # ================= 沈欺霜 辅助 =================
     (78, "冰心诀", 2, "Guard", 3.6, {"Shield": 8, "Heal": 6}, "",
      "Incantation,Shield,Heal", "item_talisman4", "心中持诀，心神不乱，护体兼回血。"),
@@ -263,8 +266,8 @@ NEW = [
     (142, "幻蛊", 0, "Support", 3.6, {"SlowCount": 1, "SlowTime": 4, "Scope": "Foe"}, "Exhaust",
      "Gu,Control,Slow", "item_poison", "迷人心智，拖慢一张牌。"),
     # ================= 铜阶「入门本命卡」：起始牌组要用，所以都是铜起步 =================
-    (145, "聚灵阵", 2, "Support", 4.0, {"Spell": 10, "Expose": 1}, "",
-     "Formation,Expose", "item_talisman4", "以灵聚阵，阵中人皆受其伤。仙霞入门阵术。"),
+    (145, "聚灵阵", 2, "Support", 4.5, {"Damage": 1, "Aura": True}, "",
+     "Formation,Aura", "item_talisman4", "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。"),
     (146, "唤灵", 4, "Attack", 3.0, {"Damage": 6, "MultiCount": 2}, "",
      "Spirit,Multi", "item_amulet2", "轻唤一声，灵体应召而来。入门御灵。"),
     # ================= 147~177 原著器物补全（通用池，2026-11-24） =================
@@ -560,9 +563,9 @@ NEW = [
      "Armor,Shield,Retain", "item_armor2", "常驻的一口气。留在手上，永不散去。"),
     (288, "淬毒指", 0, "Poison", 6.0, {"Poison": 1, "Retain": True}, "",
      "Poison,Retain", "item_poison2", "指上带毒，一直捏着。每转一圈就多喂一口。"),
-    (289, "战意", 0, "Support", 7.0, {"Damage": 4, "Aura": True}, "",
+    (289, "战意", 0, "Support", 7.0, {"Damage": 3, "Aura": True}, "",
      "Aura,Physical", "item_sword3", "打出去就散了，但那股劲留在血里 —— 此后每一刀都更重。"),
-    (290, "铁壁", 0, "Guard", 7.0, {"Shield": 4, "Aura": True}, "",
+    (290, "铁壁", 0, "Guard", 7.0, {"Shield": 3, "Aura": True}, "",
      "Aura,Armor", "item_armor", "一次立起来的墙，整场都不倒。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
@@ -573,6 +576,9 @@ NEW = [
 
 # 新卡的起步阶。1~146 的阶位写在 JSON 里、生成器不动；147 之后必须在这张表登记，
 # 否则一律按 CardConfig.MinTier 的默认值（铜）落地 —— 一张金卡按铜价卖，直接超模。
+# 临时强制重建清单（改了 NEW 定义要覆盖卡表时用；改完清空）
+FORCE_REBUILD = set()
+
 NEW_TIERS = {
     147: "Copper", 148: "Gold", 149: "Silver", 150: "Copper", 151: "Silver",
     152: "Silver", 153: "Copper", 154: "Silver", 155: "Gold", 156: "Diamond",
@@ -675,6 +681,8 @@ NEW_TIERS = {
     274: "Silver",
     275: "Gold",
     276: "Gold",
+    71: "Silver", 72: "Silver", 73: "Silver", 74: "Silver", 75: "Silver",
+    76: "Gold", 77: "Silver",
     283: "Copper",
     284: "Copper",
     285: "Silver",
@@ -780,13 +788,18 @@ def main():
 
     # 只补新 id：已存在的卡一律不重建 —— 名字、数值、描述都可能被手工改过，
     # 早期版本直接重建，把 138 条卡名全部还原成改名前的旧名。
+    #
+    # FORCE_REBUILD 是例外清单：改了 NEW 里的定义、又确实要覆盖到卡表里时，
+    # 把 id 加进来（重建 = 丢手工改动，所以只能临时用，改完记得清空）。
     added = 0
     for row in NEW:
         cid = row[0]
         if cid in DROP_IDS:
             continue
-        if cid in old_ids:
+        if cid in old_ids and cid not in FORCE_REBUILD:
             continue
+        if cid in FORCE_REBUILD:
+            out = [c for c in out if c["Id"] != cid]
         cid, name, master, ctype, cd, values, kw, tags, icon, desc = row
         card = build_card(cid, name, master, ctype, cd, values, kw, tags, icon, desc)
         tier = NEW_TIERS.get(cid)

@@ -76,7 +76,19 @@ def scaled(base, factor):
 
 
 def build_tier(card, tier_rank):
-    """按目标阶位造一条新条目（从铜版算起，累乘到该阶）。"""
+    """按目标阶位造一条新条目（从铜版算起，累乘到该阶）。
+
+    光环卡例外：它的数值是「整场永久加成」，不是每一下的伤害。
+    按成长系数乘会把 +2 变成 +3、+4（一张牌让全部牌多打这么多，直接爆表），
+    所以光环卡按「每阶 +1」线性长，不乘系数。
+    """
+    if card.get("Aura"):
+        copy = dict(card)
+        for field in NUMERIC_FIELDS:
+            if card.get(field):
+                copy[field] = card[field] + tier_rank
+        return copy
+
     copy = dict(card)
     cd = card.get("Countdown", 2.0)
     factor = 1.0
