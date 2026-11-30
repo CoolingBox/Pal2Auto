@@ -15,8 +15,12 @@ using System.Collections.Generic;
 
 public static class HookRunner
 {
-    /// <summary>每场每张卡同类钩子的派发上限（防滚雪球把栈打穿）。</summary>
-    public const int MaxDispatchPerHook = 64;
+    // 以前这里有个 MaxDispatchPerHook = 64（每场每卡同类钩子的总量上限）。
+    // 2026-12-01 去掉：限流（MinInterval 0.25 秒 + MaxQueued 4）已经管住了频率，
+    // 总量上限反而会把正常战斗掐断 —— 实测战鼓 40 秒的战斗就到 64 次，
+    // 后半场钩子直接失效，卡的实际收益被砍掉三分之一。
+    //
+    // 现在唯一的频率约束就是限流本身：最多 4 次/秒，一场 180 秒也就 720 次。
 
     /// <summary>
     /// 同一张卡的同一条钩子，两次触发之间至少隔这么久（秒）。
@@ -89,12 +93,7 @@ public static class HookRunner
             List<ActiveHook> ordered = CollectOrdered(owner, hook);
             for (int i = 0; i < ordered.Count; i++)
             {
-                ActiveHook active = ordered[i];
-                if (active.DispatchCount >= MaxDispatchPerHook)
-                {
-                    continue;
-                }
-                TryFire(owner, foe, active, ctx.Value, events, hook, ctx.Slot);
+                TryFire(owner, foe, ordered[i], ctx.Value, events, hook, ctx.Slot);
             }
             owner.InHook = false;
         }
@@ -174,13 +173,7 @@ public static class HookRunner
         List<ActiveHook> ordered = CollectOrdered(owner, hook);
         for (int i = 0; i < ordered.Count; i++)
         {
-            ActiveHook active = ordered[i];
-            if (active.DispatchCount >= MaxDispatchPerHook)
-            {
-                continue;
-            }
-
-            TryFire(owner, foe, active, amount, events, hook, -1);
+            TryFire(owner, foe, ordered[i], amount, events, hook, -1);
         }
         owner.InHook = false;
     }
