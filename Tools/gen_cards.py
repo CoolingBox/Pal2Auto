@@ -588,6 +588,8 @@ NEW = [
      "Aura,Hook,Ice", "item_amulet2", "冻得越狠，骨子里那口气越硬。此后每被冻住，都多落一层护体。"),
     (299, "冰魄", 0, "Support", 6.5, {"Aura": True, "Hooks": "FreezeDealt|Damage,8"}, "",
      "Aura,Hook,Ice", "item_talisman6", "冰封的不只是手脚。此后每冻住一次，都顺手补一刀。"),
+    (300, "倔劲", 0, "Guard", 5.0, {"Shield": 3, "Hooks": "FreezeThis|ClearCountdown,1"}, "",
+     "Hook,Ice,Shield", "item_armor", "冻住了也不认。这口气咽不下去 —— 冻一次，就挣一次。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),

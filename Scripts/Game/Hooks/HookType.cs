@@ -211,6 +211,16 @@ public sealed class HookRule
         return rules;
     }
 
+    /// <summary>是不是「本卡」类钩子（改手牌槽位的那几种）。</summary>
+    public bool IsThisHook
+    {
+        get
+        {
+            return Hook == HookType.FreezeThis || Hook == HookType.SlowThis ||
+                   Hook == HookType.HasteThis || Hook == HookType.ChargeThis;
+        }
+    }
+
     /// <summary>给人看的一行说明（卡片详情页用）。</summary>
     public string Describe()
     {

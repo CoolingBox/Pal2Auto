@@ -1247,31 +1247,44 @@ public sealed class DeckBattle
         if (card.HasteTime > 0f)
         {
             float time = card.HasteTime;
+            List<int> selfHitsHaste = new List<int>();
+            List<int> foeHitsHaste = new List<int>();
             ApplyTimingSide(owner, foe, playingSlot, card.HasteCount, hitSelf, hitFoe,
                 events, BattleEventType.Haste, time,
-                delegate (HandSlot target) { target.HasteTime = Mathf.Max(target.HasteTime, time); });
+                delegate (HandSlot target) { target.HasteTime = Mathf.Max(target.HasteTime, time); },
+                selfHitsHaste, foeHitsHaste);
 
             DispatchTimingTriple(owner, foe, HookType.HasteDealt, HookType.HasteReceived,
                 Mathf.RoundToInt(time), hitSelf, hitFoe, events);
+            DispatchThisHooks(owner, foe, selfHitsHaste, HookType.HasteThis, Mathf.RoundToInt(time), events);
+            DispatchThisHooks(foe, owner, foeHitsHaste, HookType.HasteThis, Mathf.RoundToInt(time), events);
         }
 
         if (card.SlowTime > 0f)
         {
             float time = card.SlowTime;
+            List<int> selfHitsSlow = new List<int>();
+            List<int> foeHitsSlow = new List<int>();
             ApplyTimingSide(owner, foe, playingSlot, card.SlowCount, hitSelf, hitFoe,
                 events, BattleEventType.Slow, time,
-                delegate (HandSlot target) { target.SlowTime = Mathf.Max(target.SlowTime, time); });
+                delegate (HandSlot target) { target.SlowTime = Mathf.Max(target.SlowTime, time); },
+                selfHitsSlow, foeHitsSlow);
 
             DispatchTimingTriple(owner, foe, HookType.SlowDealt, HookType.SlowReceived,
                 Mathf.RoundToInt(time), hitSelf, hitFoe, events);
+            DispatchThisHooks(owner, foe, selfHitsSlow, HookType.SlowThis, Mathf.RoundToInt(time), events);
+            DispatchThisHooks(foe, owner, foeHitsSlow, HookType.SlowThis, Mathf.RoundToInt(time), events);
         }
 
         if (card.FreezeTime > 0f)
         {
             float time = card.FreezeTime + owner.AuraFreezeBonus;
+            List<int> selfFreeze = new List<int>();
+            List<int> foeFreeze = new List<int>();
             ApplyTimingSide(owner, foe, playingSlot, card.FreezeCount, hitSelf, hitFoe,
                 events, BattleEventType.Freeze, time,
-                delegate (HandSlot target) { target.FreezeTime = Mathf.Max(target.FreezeTime, time); });
+                delegate (HandSlot target) { target.FreezeTime = Mathf.Max(target.FreezeTime, time); },
+                selfFreeze, foeFreeze);
 
             // 冰冻三态（人级）：谁冻的、谁被冻
             int freezeSeconds = Mathf.RoundToInt(time);
@@ -1285,16 +1298,25 @@ public sealed class DeckBattle
                 HookRunner.Dispatch(foe, owner, HookType.FreezeDealt, freezeSeconds, events);
                 HookRunner.Dispatch(owner, foe, HookType.FreezeReceived, freezeSeconds, events);
             }
+
+            // 单卡粒度：被冻住的那几张牌自己派发 FreezeThis
+            DispatchThisHooks(owner, foe, selfFreeze, HookType.FreezeThis, freezeSeconds, events);
+            DispatchThisHooks(foe, owner, foeFreeze, HookType.FreezeThis, freezeSeconds, events);
         }
 
         if (card.HasKeyword(CardKeyword.Charge))
         {
+            List<int> selfCharge = new List<int>();
+            List<int> foeCharge = new List<int>();
             ApplyTimingSide(owner, foe, playingSlot, card.ChargeCount, hitSelf, hitFoe,
                 events, BattleEventType.Charge, 0f,
-                delegate (HandSlot target) { target.Countdown = Mathf.Max(0f, target.Countdown - 1f); });
+                delegate (HandSlot target) { target.Countdown = Mathf.Max(0f, target.Countdown - 1f); },
+                selfCharge, foeCharge);
 
             DispatchTimingTriple(owner, foe, HookType.ChargeDealt, HookType.ChargeReceived,
                 card.ChargeCount, hitSelf, hitFoe, events);
+            DispatchThisHooks(owner, foe, selfCharge, HookType.ChargeThis, card.ChargeCount, events);
+            DispatchThisHooks(foe, owner, foeCharge, HookType.ChargeThis, card.ChargeCount, events);
         }
     }
 
@@ -1314,6 +1336,26 @@ public sealed class DeckBattle
         {
             HookRunner.Dispatch(foe, owner, dealt, value, events);
             HookRunner.Dispatch(owner, foe, received, value, events);
+        }
+    }
+
+    /// <summary>
+    /// 对「刚被施加效果的那些槽位」派发 `*This` 钩子（单卡粒度）。
+    /// actor 是**被施加的一方**（它的槽位被改了），target 是施加方。
+    /// </summary>
+    private void DispatchThisHooks(FighterState victim, FighterState source, List<int> hitSlots,
+        HookType thisHook, int value, List<BattleEvent> events)
+    {
+        if (hitSlots == null || hitSlots.Count == 0)
+        {
+            return;
+        }
+
+        for (int i = 0; i < hitSlots.Count; i++)
+        {
+            HookContext ctx = HookContext.Of(victim, source, value, thisHook);
+            ctx.Slot = hitSlots[i];
+            HookRunner.DispatchContext(ctx, thisHook, events);
         }
     }
 
@@ -1346,23 +1388,24 @@ public sealed class DeckBattle
     /// <summary>按范围把同一个效果派给两边，各自发事件（记录里能看出是谁中了）。</summary>
     private void ApplyTimingSide(FighterState owner, FighterState foe, int playingSlot, int count,
         bool hitSelf, bool hitFoe, List<BattleEvent> events, BattleEventType kind, float duration,
-        System.Action<HandSlot> apply)
+        System.Action<HandSlot> apply, List<int> selfHits = null, List<int> foeHits = null)
     {
         if (hitSelf)
         {
-            int appliedSelf = ApplyToRandomSlots(owner, playingSlot, count, apply);
+            int appliedSelf = ApplyToRandomSlots(owner, playingSlot, count, apply, selfHits);
             AddTimingEvent(events, owner, kind, appliedSelf, duration);
         }
 
         if (hitFoe)
         {
-            int appliedFoe = ApplyToRandomSlots(foe, -1, count, apply);
+            int appliedFoe = ApplyToRandomSlots(foe, -1, count, apply, foeHits);
             AddTimingEvent(events, foe, kind, appliedFoe, duration);
         }
     }
 
     /// <summary>在自己这一侧的槽位里随机挑 count 个施加效果；count 为 0 表示全体。</summary>
-    private int ApplyToRandomSlots(FighterState owner, int excludeSlot, int count, System.Action<HandSlot> apply)
+    private int ApplyToRandomSlots(FighterState owner, int excludeSlot, int count,
+        System.Action<HandSlot> apply, List<int> hitSlots = null)
     {
         List<int> candidates = new List<int>();
         int slots = owner.ActiveSlots;
@@ -1393,6 +1436,10 @@ public sealed class DeckBattle
         for (int i = 0; i < candidates.Count && applied < limit; i++)
         {
             apply(owner.Hand[candidates[i]]);
+            if (hitSlots != null)
+            {
+                hitSlots.Add(candidates[i]);
+            }
             applied++;
         }
 
@@ -1476,6 +1523,24 @@ public sealed class DeckBattle
 
         HandSlot handSlot = owner.Hand[slot];
         handSlot.Card = card;
+        // 单卡钩子（`*This`）：只留改槽位状态的那几种，人的状态类不进这里
+        handSlot.CardHooks = null;
+        if (!string.IsNullOrEmpty(card.Hooks))
+        {
+            List<HookRule> allRules = HookRule.Parse(card.Hooks);
+            List<HookRule> thisRules = new List<HookRule>();
+            for (int i = 0; i < allRules.Count; i++)
+            {
+                if (allRules[i].IsThisHook)
+                {
+                    thisRules.Add(allRules[i]);
+                }
+            }
+            if (thisRules.Count > 0)
+            {
+                handSlot.CardHooks = thisRules;
+            }
+        }
         handSlot.CountdownMax = card.Countdown;
         handSlot.Countdown = card.Countdown;
 

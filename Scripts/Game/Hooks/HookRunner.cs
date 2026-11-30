@@ -121,7 +121,7 @@ public static class HookRunner
             ActiveHook active = new ActiveHook();
             active.Rule = rule;
             active.SourceName = handSlot.Card != null ? handSlot.Card.Name : "这张牌";
-            ApplyEffect(owner, foe, active, ctx.Value, events, hook);
+            ApplyEffect(owner, foe, active, ctx.Value, events, hook, ctx.Slot);
         }
         owner.InHook = false;
     }
@@ -190,7 +190,7 @@ public static class HookRunner
     }
 
     private static void ApplyEffect(FighterState owner, FighterState foe, ActiveHook active,
-        int contextAmount, List<BattleEvent> events, HookType hook)
+        int contextAmount, List<BattleEvent> events, HookType hook, int slot = -1)
     {
         int value = active.Rule.Value;
         if (value <= 0)
@@ -270,9 +270,17 @@ public static class HookRunner
                 break;
 
             case HookEffectType.ClearCountdown:
-                for (int i = 0; i < owner.ActiveSlots; i++)
+                if (slot >= 0 && slot < owner.Hand.Length)
                 {
-                    owner.Hand[i].Countdown = 0f;
+                    // 只清「本卡」这一张：被冻住的那张自己挣扎一下
+                    owner.Hand[slot].Countdown = 0f;
+                }
+                else
+                {
+                    for (int i = 0; i < owner.ActiveSlots; i++)
+                    {
+                        owner.Hand[i].Countdown = 0f;
+                    }
                 }
                 evt.Kind = BattleEventType.Haste;
                 evt.Text = "「" + active.SourceName + "」蓄势清零";
