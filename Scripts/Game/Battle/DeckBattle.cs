@@ -166,6 +166,10 @@ public sealed class FighterState
     public int AuraShield;
     /// <summary>自身**常驻破绽**层数（阵法类光环：火阵让阵中人一直露破绽）。</summary>
     public int AuraExpose;
+    /// <summary>冰冻时长加成（秒）。冰阵：所有冰冻都多冻这么久。</summary>
+    public float AuraFreezeBonus;
+    /// <summary>每次出牌给另一张牌加速多少秒。风阵：出牌带动牌阵流转。</summary>
+    public float AuraHasteOnPlay;
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -905,6 +909,16 @@ public sealed class DeckBattle
                 FighterState exposed = card.Scope == TimingScope.Self ? owner : foe;
                 exposed.AuraExpose += card.Expose;
             }
+            if (card.FreezeTime > 0f)
+            {
+                // 冰阵：此后所有冰冻都多冻这么久
+                owner.AuraFreezeBonus += card.FreezeTime;
+            }
+            if (card.HasteTime > 0f)
+            {
+                // 风阵：此后每打一张牌，给场上另一张牌减这么多冷却
+                owner.AuraHasteOnPlay += card.HasteTime;
+            }
             BattleEvent auraEvent = new BattleEvent();
             auraEvent.Kind = BattleEventType.Play;
             auraEvent.Side = SideOf(owner);
@@ -912,6 +926,11 @@ public sealed class DeckBattle
             auraEvent.Card = card;
             auraEvent.Text = "光环：" + card.Name + "（本场永续）";
             events.Add(auraEvent);
+        }
+
+        if (owner.AuraHasteOnPlay > 0f)
+        {
+            HasteAnotherSlot(owner, slot, owner.AuraHasteOnPlay, events);
         }
 
         RoutePlayedCard(owner, card);
@@ -929,6 +948,51 @@ public sealed class DeckBattle
         handSlot.SlowTime = 0f;
         handSlot.FreezeTime = 0f;
         handSlot.RefillCooldown = RefillPerPlay * times;
+    }
+
+    /// <summary>
+    /// 风阵联动：给「场上另一张牌」减冷却。挑当前冷却最长的那张 —— 随机挑会让玩家
+    /// 觉得「这阵怎么时灵时不灵」，挑最长的既是收益最大，也符合「阵催着最慢的那张走」。
+    /// </summary>
+    private void HasteAnotherSlot(FighterState owner, int exceptSlot, float seconds, List<BattleEvent> events)
+    {
+        int best = -1;
+        float slowest = 0f;
+        for (int i = 0; i < owner.ActiveSlots; i++)
+        {
+            if (i == exceptSlot)
+            {
+                continue;
+            }
+            HandSlot candidate = owner.Hand[i];
+            if (!candidate.Occupied || candidate.Countdown <= 0f)
+            {
+                continue;
+            }
+            if (candidate.Countdown > slowest)
+            {
+                slowest = candidate.Countdown;
+                best = i;
+            }
+        }
+
+        if (best < 0)
+        {
+            return;
+        }
+
+        HandSlot target = owner.Hand[best];
+        float before = target.Countdown;
+        target.Countdown = Mathf.Max(0f, target.Countdown - seconds);
+
+        BattleEvent hasteEvent = new BattleEvent();
+        hasteEvent.Kind = BattleEventType.Haste;
+        hasteEvent.Side = SideOf(owner);
+        hasteEvent.Slot = best;
+        hasteEvent.Card = target.Card;
+        hasteEvent.Value = Mathf.RoundToInt(before - target.Countdown);
+        hasteEvent.Text = "风阵推了一把（" + before.ToString("0.0") + " → " + target.Countdown.ToString("0.0") + "）";
+        events.Add(hasteEvent);
     }
 
     /// <summary>打完的牌去哪：消耗堆 / 永久离库 / 弃牌堆。</summary>
@@ -1157,7 +1221,7 @@ public sealed class DeckBattle
 
         if (card.FreezeTime > 0f)
         {
-            float time = card.FreezeTime;
+            float time = card.FreezeTime + owner.AuraFreezeBonus;
             ApplyTimingSide(owner, foe, playingSlot, card.FreezeCount, hitSelf, hitFoe,
                 events, BattleEventType.Freeze, time,
                 delegate (HandSlot target) { target.FreezeTime = Mathf.Max(target.FreezeTime, time); });
