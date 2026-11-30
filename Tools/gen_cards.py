@@ -584,6 +584,10 @@ NEW = [
      "Aura,Hook", "item_brush", "书到用时方恨少。此后每添一张新牌，都多一分阅历。"),
     (297, "血偿", 0, "Support", 7.0, {"Aura": True, "Hooks": "Kill|Heal,60"}, "",
      "Aura,Hook", "item_poison", "倒下的人替你续命。此后每放倒一个，都回一大口血。"),
+    (298, "寒髓", 0, "Guard", 6.5, {"Aura": True, "Hooks": "FreezeReceived|Shield,10"}, "",
+     "Aura,Hook,Ice", "item_amulet2", "冻得越狠，骨子里那口气越硬。此后每被冻住，都多落一层护体。"),
+    (299, "冰魄", 0, "Support", 6.5, {"Aura": True, "Hooks": "FreezeDealt|Damage,8"}, "",
+     "Aura,Hook,Ice", "item_talisman6", "冰封的不只是手脚。此后每冻住一次，都顺手补一刀。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),

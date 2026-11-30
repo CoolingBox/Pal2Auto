@@ -51,6 +51,77 @@ public static class HookRunner
     }
 
     /// <summary>
+    /// 派发一次带上下文的战斗内钩子（v2）。光环钩子 + 槽位单卡钩子一起派。
+    /// </summary>
+    public static void DispatchContext(HookContext ctx, HookType hook, List<BattleEvent> events)
+    {
+        if (ctx == null || ctx.Actor == null)
+        {
+            return;
+        }
+
+        FighterState owner = ctx.Actor;
+        FighterState foe = ctx.Target;
+        ctx.Trigger = hook;
+
+        // ① 光环钩子（挂在人身上）
+        if (owner.ActiveHooks.Count > 0 && !owner.InHook)
+        {
+            owner.InHook = true;
+            for (int i = 0; i < owner.ActiveHooks.Count; i++)
+            {
+                ActiveHook active = owner.ActiveHooks[i];
+                if (active.Rule.Hook != hook || active.DispatchCount >= MaxDispatchPerHook)
+                {
+                    continue;
+                }
+                active.DispatchCount++;
+                ApplyEffect(owner, foe, active, ctx.Value, events, hook);
+            }
+            owner.InHook = false;
+        }
+
+        // ② 单卡钩子（挂在槽位上，只有 *This 类会走到这里）
+        if (hook == HookType.FreezeThis || hook == HookType.SlowThis ||
+            hook == HookType.HasteThis || hook == HookType.PoisonThis)
+        {
+            DispatchCardHook(owner, foe, ctx, hook, events);
+        }
+    }
+
+    /// <summary>派发槽位上的单卡钩子（「本卡被冻」这类）。</summary>
+    private static void DispatchCardHook(FighterState owner, FighterState foe, HookContext ctx,
+        HookType hook, List<BattleEvent> events)
+    {
+        if (ctx.Slot < 0 || ctx.Slot >= owner.Hand.Length)
+        {
+            return;
+        }
+
+        HandSlot handSlot = owner.Hand[ctx.Slot];
+        if (handSlot.CardHooks == null || handSlot.CardHooks.Count == 0 || owner.InHook)
+        {
+            return;
+        }
+
+        owner.InHook = true;
+        for (int i = 0; i < handSlot.CardHooks.Count; i++)
+        {
+            HookRule rule = handSlot.CardHooks[i];
+            if (rule.Hook != hook)
+            {
+                continue;
+            }
+
+            ActiveHook active = new ActiveHook();
+            active.Rule = rule;
+            active.SourceName = handSlot.Card != null ? handSlot.Card.Name : "这张牌";
+            ApplyEffect(owner, foe, active, ctx.Value, events, hook);
+        }
+        owner.InHook = false;
+    }
+
+    /// <summary>
     /// 派发一次战斗内钩子。返回这次派发生成了哪些事件（给 UI 用）。
     /// `amount` 是上下文数值（受伤量、护体量…），部分钩子会用到（如反弹按比例）。
     /// </summary>
@@ -141,6 +212,38 @@ public static class HookRunner
                 }
                 evt.Kind = BattleEventType.Haste;
                 evt.Value = value;
+                break;
+
+            case HookEffectType.DamagePercent:
+                if (hook == HookType.BattleEnd)
+                {
+                    return;
+                }
+                int percentDamage = Math.Max(1, contextAmount * value / 100);
+                foe.Hp -= percentDamage;
+                if (foe.Hp < 0)
+                {
+                    foe.Hp = 0;
+                }
+                evt.Kind = BattleEventType.Damage;
+                evt.Value = percentDamage;
+                evt.Text = "「" + active.SourceName + "」反弹 " + percentDamage;
+                break;
+
+            case HookEffectType.ShieldPercent:
+                int percentShield = Math.Max(1, contextAmount * value / 100);
+                owner.Shield += percentShield;
+                evt.Kind = BattleEventType.Shield;
+                evt.Value = percentShield;
+                break;
+
+            case HookEffectType.ClearCountdown:
+                for (int i = 0; i < owner.ActiveSlots; i++)
+                {
+                    owner.Hand[i].Countdown = 0f;
+                }
+                evt.Kind = BattleEventType.Haste;
+                evt.Text = "「" + active.SourceName + "」蓄势清零";
                 break;
 
             case HookEffectType.Slow:

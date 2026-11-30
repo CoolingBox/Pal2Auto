@@ -1,18 +1,22 @@
-第 1 步补完（20 张）+ 第 2 步：62 只怪的牌组用钩子
+钩子 v2：三态模型（施加方 / 承受方 / 本卡），冰冻三态已接通
 
-第 1 步补完：另外 9 张（玉菩提/紫罂粟/醍醐香/金蚕王/驱魔香/缠魂丝/天师符/风雪冰天/黑羊皮帽）
-在 gen_cards.py 里没有生成定义（早期手工加进卡表），只能直接改 JSON 共 26 条（含各阶）。
-gen_cards 对已存在 id 是「不重建」，改 JSON 安全。
+v1 只有 Self/Foe 两个视角，表达不了「本卡被冰冻时，XX」。v2 把每个机制事件拆成三态：
+- Dealt：我施加的（我冻住别人）
+- Received：我承受的（我被冻住）
+- This：本卡的（我手牌里这一张被冻住）
 
-第 2 步：gen_enemies 的机制位 35% 概率混一张钩子卡 → 27/62 只怪带钩子
-（Bronze 4 / Silver 6 / Gold 8 / Diamond 7 / Legend 2）。
-只给「不改总输出」的钩子（十里香 EnemyPlay|Slow、黑羊皮帽 ShieldGain|Haste）：
-伤害类钩子给怪等于凭空多 26% 输出，实测 D5 中档虞蛇从 62% 掉到 0%，所以不进怪的池子。
+新增：
+- HookContext（Actor / Target / Slot / Value / Trigger）
+- HookRunner.DispatchContext + DispatchCardHook（槽位级派发）
+- HandSlot.CardHooks（单卡钩子容器）
+- 三态枚举全量：冰冻/减速/加速/中毒各三态 + KillDealt / KilledBy
+- 新效果 DamagePercent / ShieldPercent / ClearCountdown（支持「反弹受到伤害的 30%」这类比例效果）
 
-但要诚实说清楚：这一步把难度基线打乱了。改 gen_enemies 的抽卡逻辑 = 所有怪牌组重抽
-（固定种子 + 逻辑变化 = 结果全变）。虞蛇牌组变成「劈砍2 招架2 戒刀2 红瓔刀2 大刀1 法术1 黑羊皮帽1 其他1」，
-同一个 228 血从 62% 胜率掉到 0%。第 3 步（统一校准）因此是必须的，不是可选的。
+已接派发点：FreezeDealt / FreezeReceived（人级）。
+未接：FreezeThis（需要 ApplyToRandomSlots 返回命中槽位列表）、减速/加速/中毒两态、进手牌时解析 CardHooks。
+这些都写进 Docs/钩子v2-三态.md 第八节，含改法。
 
-顺带确认一件事（省了一次多余的改）：同档位的怪张数由品阶决定
-（Bronze 8 / Silver 10 / Gold 12 / Diamond 14 / Legend 16），D5 三选一就是 10/12/14 张 ——
-档位已经隐含了张数，敌血表不需要再按张数补偿。
+示范卡：298 寒髓（FreezeReceived 加 10 护体）、299 冰魄（FreezeDealt 追 8 伤）。
+实测：4 寒髓 + 4 风雪冰天·钻（Scope Both，连自己一起冻）→ 我方护体峰值 40（4 次 x 10）✓
+
+踩坑：测试时用了 id 44 而不是 3044（Diamond 起步的卡 id = base + 3000），卡空导致钩子不触发。

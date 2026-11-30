@@ -101,6 +101,9 @@ public sealed class HandSlot
     /// <summary>打出后的补抽冷却：归零才补下一张。多重会按结算次数拉长。</summary>
     public float RefillCooldown;
 
+    /// <summary>这张牌自己的钩子（`*This` 类，如「本卡被冻时蓄势清零」）。</summary>
+    public List<HookRule> CardHooks;
+
     /// <summary>当前蓄势速度倍率。加速与减速同时存在时相乘，正好抵消回 1。</summary>
     public float SpeedMul
     {
@@ -1263,6 +1266,19 @@ public sealed class DeckBattle
             ApplyTimingSide(owner, foe, playingSlot, card.FreezeCount, hitSelf, hitFoe,
                 events, BattleEventType.Freeze, time,
                 delegate (HandSlot target) { target.FreezeTime = Mathf.Max(target.FreezeTime, time); });
+
+            // 冰冻三态（人级）：谁冻的、谁被冻
+            int freezeSeconds = Mathf.RoundToInt(time);
+            if (hitFoe)
+            {
+                HookRunner.Dispatch(owner, foe, HookType.FreezeDealt, freezeSeconds, events);
+                HookRunner.Dispatch(foe, owner, HookType.FreezeReceived, freezeSeconds, events);
+            }
+            if (hitSelf)
+            {
+                HookRunner.Dispatch(foe, owner, HookType.FreezeDealt, freezeSeconds, events);
+                HookRunner.Dispatch(owner, foe, HookType.FreezeReceived, freezeSeconds, events);
+            }
         }
 
         if (card.HasKeyword(CardKeyword.Charge))

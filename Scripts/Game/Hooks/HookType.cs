@@ -24,6 +24,22 @@ public enum HookType
     Fatigue,       // 力歇每跳（自己那一下）
     Cycle,         // 抽牌堆洗回（牌组走完一圈）
     BattleEnd,     // 战斗结束
+
+    // —— v2 三态（2026-11-30）：同一件事分「施加方 / 承受方 / 本卡」——
+    FreezeDealt,     // 我冻住了别人
+    FreezeReceived,  // 我被冻住了
+    FreezeThis,      // **本卡**被冻住了（单卡粒度，挂在槽位上）
+    SlowDealt,       // 我减速了别人
+    SlowReceived,    // 我被减速
+    SlowThis,        // 本卡被减速
+    HasteDealt,      // 我加速了队友
+    HasteReceived,   // 我被加速
+    HasteThis,       // 本卡被加速
+    PoisonDealt,     // 我给别人上毒
+    PoisonReceived,  // 我中毒
+    PoisonThis,      // 本卡中毒
+    KillDealt,       // 我击杀了
+    KilledBy,        // 我被击杀
 }
 
 /// <summary>一局内钩子：跨战斗，由 RunManager 派发。</summary>
@@ -53,6 +69,36 @@ public enum HookEffectType
     Gold,        // 得银两（一局内）
     Experience,  // 得阅历（一局内）
     MaxHp,       // 气血上限（一局内）
+    DamagePercent,  // 按上下文数值的百分比造成伤害（v2）
+    ShieldPercent,  // 按上下文数值的百分比给护体
+    ClearCountdown, // 蓄积清零（本卡被冻时「挣扎一下」）
+}
+
+/// <summary>
+/// 钩子触发时带上的上下文。效果实现可以拿它算比例（比如「反弹受伤害的 30%」）。
+/// </summary>
+public sealed class HookContext
+{
+    /// <summary>施加方。</summary>
+    public FighterState Actor;
+    /// <summary>承受方。</summary>
+    public FighterState Target;
+    /// <summary>涉及的槽位（`*This` 类钩子靠它定位「哪张牌」）。</summary>
+    public int Slot = -1;
+    /// <summary>本次数值（冻了几秒、受了几点伤）。</summary>
+    public int Value;
+    /// <summary>触发源，用来防递归。</summary>
+    public HookType Trigger;
+
+    public static HookContext Of(FighterState actor, FighterState target, int value, HookType trigger)
+    {
+        HookContext ctx = new HookContext();
+        ctx.Actor = actor;
+        ctx.Target = target;
+        ctx.Value = value;
+        ctx.Trigger = trigger;
+        return ctx;
+    }
 }
 
 /// <summary>
@@ -80,6 +126,9 @@ public sealed class HookRule
         { HookEffectType.Gold, "银两" },
         { HookEffectType.Experience, "阅历" },
         { HookEffectType.MaxHp, "气血上限" },
+        { HookEffectType.DamagePercent, "伤害%" },
+        { HookEffectType.ShieldPercent, "护体%" },
+        { HookEffectType.ClearCountdown, "清空蓄势" },
     };
 
     /// <summary>
@@ -182,6 +231,20 @@ public sealed class HookRule
             case HookType.Fatigue: return "力歇";
             case HookType.Cycle: return "牌组循环";
             case HookType.BattleEnd: return "战斗结束";
+            case HookType.FreezeDealt: return "冻住他人";
+            case HookType.FreezeReceived: return "被冻住";
+            case HookType.FreezeThis: return "本卡被冻";
+            case HookType.SlowDealt: return "拖慢他人";
+            case HookType.SlowReceived: return "被拖慢";
+            case HookType.SlowThis: return "本卡被拖慢";
+            case HookType.HasteDealt: return "加速他人";
+            case HookType.HasteReceived: return "被加速";
+            case HookType.HasteThis: return "本卡被加速";
+            case HookType.PoisonDealt: return "上毒";
+            case HookType.PoisonReceived: return "中毒";
+            case HookType.PoisonThis: return "本卡中毒";
+            case HookType.KillDealt: return "击杀";
+            case HookType.KilledBy: return "被击杀";
             default: return "—";
         }
     }
