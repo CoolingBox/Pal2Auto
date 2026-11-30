@@ -146,6 +146,12 @@ public class CardConfig : BaseConfig
     public bool Retain;
 
     /// <summary>
+    /// 战斗临时差值（本场 buff 加的值）。只在战斗副本上有效，战斗结束跟着副本一起丢，**不进存档**。
+    /// 与 RunCard.Local（局内永久差值）分开记，UI 才能分别标「局内 +2」和「临 +1」。
+    /// </summary>
+    public CardDelta BattleDelta;
+
+    /// <summary>
     /// 钩子声明，形如 `"SelfHit|Poison,1;SelfPlay|Shield,2"`。
     /// 只有光环牌（`Aura`）会被登记成常驻钩子；普通牌的钩子在其打出去后随牌离场。
     /// 语法见 Docs/钩子系统.md 第五节。

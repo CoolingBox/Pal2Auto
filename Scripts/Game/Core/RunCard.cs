@@ -42,18 +42,20 @@ public sealed class RunCard
         }
     }
 
-    // —— 实例修正 ——
+    // —— 实例修正（局内差值）——
     // 事件（奇遇、奖励、诅咒）可以直接改「这一张牌」，不能去改 CardConfig
     // —— 那是全局配置，改一张等于改了所有同名卡，而且跟着存档走不了。
-    // 最终数值 = 配置值 × 阶位缩放 + 附魔 + 这里的修正。
-    public int BonusDamage;
-    public int BonusShield;
-    public int BonusHeal;
-    public int BonusPoison;
-    public int BonusExpose;
+    //
+    // 三层结构（见 CardDelta.cs）：
+    //   配置值（CardConfig）→ + Local（这里，进存档）→ × ValueScale → 战斗中的 BattleDelta
+    public CardDelta Local = new CardDelta();
 
     /// <summary>蓄势修正（秒）。负数 = 更快，结果会被 Clamp 到 MinCountdown。</summary>
-    public float BonusCountdown;
+    public float BonusCountdown
+    {
+        get { return Local.Countdown; }
+        set { Local.Countdown = value; }
+    }
 
     /// <summary>这张卡被事件改过几次，界面用来标一个记号。</summary>
     public int BuffCount;
@@ -66,8 +68,12 @@ public sealed class RunCard
     /// <summary>后发：洗牌后沉到抽牌堆底。</summary>
     public bool BottomOfDeck;
 
-    /// <summary>多动：多重次数修正（正数 = 多打几次）。</summary>
-    public int BonusMulti;
+    /// <summary>多动：多重次数修正（正数 = 多打几次）。归在 Local 差值里。</summary>
+    public int BonusMulti
+    {
+        get { return Local.Multi; }
+        set { Local.Multi = value; }
+    }
 
     /// <summary>数值倍率（快枪 = 0.5）。乘在所有数值上，蓄势不乘。</summary>
     public float ValueScale = 1f;
@@ -153,7 +159,7 @@ public sealed class RunCard
             }
             int value = ApplySharp(CardTierRules.ScaledValue(cfg, cfg.Damage, Tier));
             value = (int)System.Math.Round(value * ValueScale, System.MidpointRounding.AwayFromZero);
-            return System.Math.Max(0, value + BonusDamage);
+            return System.Math.Max(0, value + Local.Damage);
         }
     }
 
@@ -168,7 +174,7 @@ public sealed class RunCard
             }
             int value = ApplySharp(CardTierRules.ScaledValue(cfg, cfg.Spell, Tier));
             value = (int)System.Math.Round(value * ValueScale, System.MidpointRounding.AwayFromZero);
-            return System.Math.Max(0, value + BonusDamage);
+            return System.Math.Max(0, value + Local.Damage);
         }
     }
 
@@ -187,7 +193,7 @@ public sealed class RunCard
                 value += 2;
             }
             value = (int)System.Math.Round(value * ValueScale, System.MidpointRounding.AwayFromZero);
-            return System.Math.Max(0, value + BonusShield);
+            return System.Math.Max(0, value + Local.Shield);
         }
     }
 
@@ -202,7 +208,7 @@ public sealed class RunCard
             }
             int value = CardTierRules.ScaledValue(cfg, cfg.Heal, Tier);
             value = (int)System.Math.Round(value * ValueScale, System.MidpointRounding.AwayFromZero);
-            return System.Math.Max(0, value + BonusHeal);
+            return System.Math.Max(0, value + Local.Heal);
         }
     }
 
@@ -220,7 +226,7 @@ public sealed class RunCard
             {
                 value += 1;
             }
-            return System.Math.Max(0, value + BonusPoison);
+            return System.Math.Max(0, value + Local.Poison);
         }
     }
 
@@ -272,16 +278,12 @@ public sealed class RunCard
         RunCard copy = new RunCard();
         copy.CardId = CardId;
         copy.Enchant = Enchant;
-        copy.BonusDamage = BonusDamage;
-        copy.BonusShield = BonusShield;
-        copy.BonusHeal = BonusHeal;
-        copy.BonusPoison = BonusPoison;
-        copy.BonusExpose = BonusExpose;
-        copy.BonusCountdown = BonusCountdown;
+        copy.Local = Local.Clone();
+        copy.Local.Countdown = BonusCountdown;
         copy.BuffCount = BuffCount;
         copy.PriorityDraw = PriorityDraw;
         copy.BottomOfDeck = BottomOfDeck;
-        copy.BonusMulti = BonusMulti;
+
         copy.ValueScale = ValueScale;
         copy.NoUpgrade = NoUpgrade;
         return copy;
@@ -329,7 +331,7 @@ public sealed class RunCard
         copy.Poison = Poison;
 
         // 机制类不随阶位涨（见 Docs/卡牌等阶与商店.md），原样抄
-        copy.Expose = System.Math.Max(0, cfg.Expose + BonusExpose);
+        copy.Expose = System.Math.Max(0, cfg.Expose + Local.Expose);
         copy.IgnoreShield = cfg.IgnoreShield;
         copy.HandSelf = cfg.HandSelf;
         copy.HandFoe = cfg.HandFoe;
@@ -350,6 +352,8 @@ public sealed class RunCard
         copy.Retain = cfg.Retain;
         copy.Aura = cfg.Aura;
         copy.Hooks = cfg.Hooks;
+        // 战斗临时差值：本场 buff 记在这里，战斗结束跟着副本一起丢，不进存档
+        copy.BattleDelta = new CardDelta();
         // MultiCount 的语义是「打几次」：配置里 0 和 1 都表示单次，
         // 所以「多动 +1」要先把它归一到 1 再加，否则对单次卡 +1 还是 1（等于没加）。
         int baseMulti = cfg.MultiCount <= 1 ? 1 : cfg.MultiCount;

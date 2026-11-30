@@ -1,0 +1,22 @@
+卡牌数值拆成三层：基准 / 局内差值 / 战斗临时差值
+
+需求：卡牌要记录战斗临时差值和局内差值。
+
+以前所有改动都塞进 RunCard 的 6 个 BonusXxx 字段，结果卡面只能写「改 3」——
+玩家看不出这 3 点是永久的还是这场的，战斗结束也没法按差值回滚。
+
+新增 Scripts/Game/Core/CardDelta.cs（七项差值 + Add/Clone/Describe），三层各管各的：
+- Base：CardConfig（一阶一条，永久）
+- Local：RunCard.Local（一整个 Run，进存档）—— 百炼台 / 附魔 / 合成 / 升阶
+- Battle：CardConfig.BattleDelta（一场战斗，不进存档）—— 战斗内临时 buff
+
+合成顺序：Base → +Local → ×ValueScale → +Battle
+
+改动：
+- RunCard 的 6 个 BonusXxx 字段换成 Local（保留 BonusCountdown / BonusMulti 两个属性包装）
+- 数值属性读 Local.*；Clone 整块拷 Local
+- CardConfig 加 BattleDelta；ToBattleConfig 挂一份空对象
+- 卡面角标从「改 N」改成 Local.Describe()（写清改了什么，如「伤+2 护+1」）
+
+未完成：BattleDelta 只建了结构、没接读取（现在没有「本场只改这一张牌」的卡）。
+等加这种卡时在结算处读 card.Damage + BattleDelta.Damage 即可，文档里写明了。

@@ -55,7 +55,7 @@ public static class CardPowerUtility
             damage = card.Spell;
         }
         int multi = cfg.MultiCount <= 1 ? 1 : cfg.MultiCount;
-        multi += card.BonusMulti;
+        multi += card.Local.Multi;
         if (multi < 1)
         {
             multi = 1;
@@ -65,7 +65,7 @@ public static class CardPowerUtility
         float shieldPart = card.Shield * ShieldWeight / cooldown;
         float healPart = card.Heal * HealWeight / cooldown;
         float poisonPart = card.Poison * PoisonWeight;
-        float exposePart = Math.Max(0, cfg.Expose + card.BonusExpose) * ExposeWeight;
+        float exposePart = Math.Max(0, cfg.Expose + card.Local.Expose) * ExposeWeight;
 
         float mech = 0f;
         if (cfg.FreezeTime > 0f)

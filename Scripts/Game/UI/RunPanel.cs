@@ -1112,9 +1112,12 @@ public class RunPanel : BasePanel
             {
                 marks += RunState.EnchantName(card.Enchant) + " ";
             }
-            if (card.BuffCount > 0)
+            // 局内差值：写清「改的是什么」而不是「改过几次」——
+            // 「改 3」看不出改了伤害还是护体，Local.Describe() 给的是「伤+2 护+1」
+            string localDelta = card.Local.Describe();
+            if (localDelta.Length > 0)
             {
-                marks += "改" + card.BuffCount + " ";
+                marks += localDelta + " ";
             }
             if (card.NoUpgrade)
             {

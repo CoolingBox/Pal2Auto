@@ -985,11 +985,11 @@ public sealed class RunState
             }
 
             // 数值与蓄势全部相加，落在第一张上（第二张消失）
-            first.BonusDamage += second.Damage;
-            first.BonusShield += second.Shield;
-            first.BonusHeal += second.Heal;
-            first.BonusPoison += second.Poison;
-            first.BonusCountdown += second.Countdown;
+            first.Local.Damage += second.Damage;
+            first.Local.Shield += second.Shield;
+            first.Local.Heal += second.Heal;
+            first.Local.Poison += second.Poison;
+            first.Local.Countdown += second.Countdown;
             first.BuffCount++;
             Deck.Remove(second);
             Notes.Add("百炼：合成「" + first.CardName + "」+" +
@@ -1009,21 +1009,21 @@ public sealed class RunState
         }
         else if (option.Kind == EventOptionType.Sharp)
         {
-            targets[0].BonusDamage += 2;
+            targets[0].Local.Damage += 2;
             targets[0].BuffCount++;
             Notes.Add("百炼：锋利「" + targets[0].CardName + "」伤害 +2");
         }
         else if (option.Kind == EventOptionType.QuickDraw)
         {
             targets[0].ValueScale *= 0.5f;
-            targets[0].BonusCountdown -= 1f;
+            targets[0].Local.Countdown -= 1f;
             targets[0].BuffCount++;
             Notes.Add("百炼：快枪「" + targets[0].CardName + "」蓄势 -1 秒，数值减半");
         }
         else if (option.Kind == EventOptionType.Multi)
         {
             targets[0].BonusMulti += 1;
-            targets[0].BonusCountdown += 1f;
+            targets[0].Local.Countdown += 1f;
             targets[0].BuffCount++;
             Notes.Add("百炼：多动「" + targets[0].CardName + "」多重 +1，蓄势 +1 秒");
         }
@@ -1040,14 +1040,14 @@ public sealed class RunState
         }
         else if (option.Kind == EventOptionType.Quench)
         {
-            targets[0].BonusShield += 2;
-            targets[0].BonusHeal += 2;
+            targets[0].Local.Shield += 2;
+            targets[0].Local.Heal += 2;
             targets[0].BuffCount++;
             Notes.Add("百炼：淬甲「" + targets[0].CardName + "」护体/治疗 +2");
         }
         else if (option.Kind == EventOptionType.Whet)
         {
-            targets[0].BonusCountdown -= 0.5f;
+            targets[0].Local.Countdown -= 0.5f;
             targets[0].BuffCount++;
             Notes.Add("百炼：磨砺「" + targets[0].CardName + "」蓄势 -0.5 秒");
         }
@@ -1189,23 +1189,23 @@ public sealed class RunState
 
         if (stat == CardStatType.Damage)
         {
-            card.BonusDamage += amount;
+            card.Local.Damage += amount;
         }
         else if (stat == CardStatType.Shield)
         {
-            card.BonusShield += amount;
+            card.Local.Shield += amount;
         }
         else if (stat == CardStatType.Heal)
         {
-            card.BonusHeal += amount;
+            card.Local.Heal += amount;
         }
         else if (stat == CardStatType.Poison)
         {
-            card.BonusPoison += amount;
+            card.Local.Poison += amount;
         }
         else if (stat == CardStatType.Expose)
         {
-            card.BonusExpose += amount;
+            card.Local.Expose += amount;
         }
 
         card.BuffCount++;
@@ -1219,7 +1219,7 @@ public sealed class RunState
         {
             return;
         }
-        card.BonusCountdown += seconds;
+        card.Local.Countdown += seconds;
         card.BuffCount++;
         Notes.Add("「" + card.CardName + "」蓄势 " + seconds.ToString("+0.0;-0.0") + " 秒");
     }
