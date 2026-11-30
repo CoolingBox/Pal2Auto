@@ -85,8 +85,10 @@ public static class HookRunner
         }
 
         // ② 单卡钩子（挂在槽位上，只有 *This 类会走到这里）
+        // 只有「作用在具体某张牌上」的效果才有 This 态：
+        // 冰冻 / 减速 / 加速 / 充能都是改 HandSlot 的状态，毒是改人的状态，没有 PoisonThis。
         if (hook == HookType.FreezeThis || hook == HookType.SlowThis ||
-            hook == HookType.HasteThis || hook == HookType.PoisonThis)
+            hook == HookType.HasteThis || hook == HookType.ChargeThis)
         {
             DispatchCardHook(owner, foe, ctx, hook, events);
         }

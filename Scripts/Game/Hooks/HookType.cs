@@ -37,7 +37,8 @@ public enum HookType
     HasteThis,       // 本卡被加速
     PoisonDealt,     // 我给别人上毒
     PoisonReceived,  // 我中毒
-    PoisonThis,      // 本卡中毒
+    // 注：毒没有「本卡中毒」—— 毒是叠在人身上的（FighterState.PoisonStacks），
+    // 不是叠在某张牌上。给单卡加毒这个概念本身不成立。
     ChargeDealt,     // 我给别人充能
     ChargeReceived,  // 我被充能
     ChargeThis,      // 本卡被充能
@@ -245,7 +246,6 @@ public sealed class HookRule
             case HookType.HasteThis: return "本卡被加速";
             case HookType.PoisonDealt: return "上毒";
             case HookType.PoisonReceived: return "中毒";
-            case HookType.PoisonThis: return "本卡中毒";
             case HookType.ChargeDealt: return "充能他人";
             case HookType.ChargeReceived: return "被充能";
             case HookType.ChargeThis: return "本卡被充能";

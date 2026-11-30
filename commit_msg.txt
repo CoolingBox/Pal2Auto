@@ -1,14 +1,11 @@
-钩子三态扩展：减速 / 加速 / 充能 / 毒 的人级两态全部接通
+删掉 PoisonThis：毒是角色中毒，没有「本卡中毒」
 
-用户：「加减速,充能等等三态也要」。
+用户纠正：「中毒是角色中毒,没有本卡中毒这一说法的」。
 
-- 新增 ChargeDealt / ChargeReceived / ChargeThis 枚举
-- 统一入口 DispatchTimingTriple()：顺序固定「先 Dealt 后 Received」（与伤害类的「先命中后挨打」一致）
-- 已接派发点：冰冻、减速、加速、充能（各 Dealt/Received）+ 毒（PoisonDealt/PoisonReceived）
-- 仍未接：所有 *This（要 ApplyToRandomSlots 返回命中槽位列表）
+- 删 HookType.PoisonThis 枚举 + DispatchCardHook 里的判断
+- 保留 FreezeThis / SlowThis / HasteThis / ChargeThis（这四个改的是 HandSlot 的状态，单卡粒度成立）
 
-副作用（语义上的）：Scope Both 的卡会同时触发「我冻对方」和「对方冻我」两条链。
-4 寒髓 + 4 风雪冰天·钻：护体峰值从 40 涨到 80（玩家既是施动方又是承受方）。
-技术正确但「自己冻自己」读起来怪，以后做 Scope 时留意。
-
-回归：8 胡刀·金 21.0 秒，基准没漂。
+判断标准（写进 Docs/钩子v2-三态.md）：
+效果作用在「手牌槽位」上 → 有 This（冰冻/减速/加速/充能）；
+作用在「人的状态」上 → 没有 This（中毒/伤害/护体/治疗）。
+所以「本卡中毒」「本卡受伤」「本卡得护体」都是不成立的说法。
