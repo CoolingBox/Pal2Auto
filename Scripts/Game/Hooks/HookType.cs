@@ -38,6 +38,9 @@ public enum HookType
     PoisonDealt,     // 我给别人上毒
     PoisonReceived,  // 我中毒
     PoisonThis,      // 本卡中毒
+    ChargeDealt,     // 我给别人充能
+    ChargeReceived,  // 我被充能
+    ChargeThis,      // 本卡被充能
     KillDealt,       // 我击杀了
     KilledBy,        // 我被击杀
 }
@@ -243,6 +246,9 @@ public sealed class HookRule
             case HookType.PoisonDealt: return "上毒";
             case HookType.PoisonReceived: return "中毒";
             case HookType.PoisonThis: return "本卡中毒";
+            case HookType.ChargeDealt: return "充能他人";
+            case HookType.ChargeReceived: return "被充能";
+            case HookType.ChargeThis: return "本卡被充能";
             case HookType.KillDealt: return "击杀";
             case HookType.KilledBy: return "被击杀";
             default: return "—";

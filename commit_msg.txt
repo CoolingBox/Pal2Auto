@@ -1,17 +1,14 @@
-固定钩子结算顺序：两层（阶段先后 + 同钩子内按卡 id）
+钩子三态扩展：减速 / 加速 / 充能 / 毒 的人级两态全部接通
 
-用户：「固定各hook的优先级(先后结算问题)」。
+用户：「加减速,充能等等三态也要」。
 
-第一层（跨钩子阶段）：BattleStart → SelfPlay/EnemyPlay → 卡效果（时机/冰冻三态/伤害/护体/治疗）
-→ 命中 SelfHit → 挨打 SelfHurt → ShieldGain/HealGain → 光环登记 → 离场 → Cycle → KillDealt/KilledBy
-→ BattleEnd → Fatigue（每帧并行）。
+- 新增 ChargeDealt / ChargeReceived / ChargeThis 枚举
+- 统一入口 DispatchTimingTriple()：顺序固定「先 Dealt 后 Received」（与伤害类的「先命中后挨打」一致）
+- 已接派发点：冰冻、减速、加速、充能（各 Dealt/Received）+ 毒（PoisonDealt/PoisonReceived）
+- 仍未接：所有 *This（要 ApplyToRandomSlots 返回命中槽位列表）
 
-修了一个反序 bug：ApplyDamage 内部原来先派「受伤」再派「命中」，
-导致「反弹」抢在「命中附毒」前面结算 —— 同回合两张钩子卡的先后全看调用栈。
-现在固定先 SelfHit 后 SelfHurt，并删掉外面重复的 SelfHit 派发（避免双派）。
+副作用（语义上的）：Scope Both 的卡会同时触发「我冻对方」和「对方冻我」两条链。
+4 寒髓 + 4 风雪冰天·钻：护体峰值从 40 涨到 80（玩家既是施动方又是承受方）。
+技术正确但「自己冻自己」读起来怪，以后做 Scope 时留意。
 
-第二层（同钩子内多卡）：按来源卡 id 升序（CollectOrdered）。
-不用打出顺序 —— 同名卡不同阶 id 不同，先打哪张全看抽牌运气；
-按 id 排序才能保证「同样的牌组 → 同样的结算顺序」，复现和调数值才有意义。
-
-ActiveHook 加 SourceCardId 字段。完整阶段表写进 Docs/钩子系统.md 8.5。
+回归：8 胡刀·金 21.0 秒，基准没漂。

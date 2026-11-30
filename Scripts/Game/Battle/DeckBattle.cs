@@ -1219,6 +1219,10 @@ public sealed class DeckBattle
         {
             foe.PoisonStacks = Math.Min(PoisonMaxStacks, foe.PoisonStacks + card.Poison);
 
+            // 毒的三态（人级）：谁下的毒、谁中毒
+            HookRunner.Dispatch(owner, foe, HookType.PoisonDealt, card.Poison, events);
+            HookRunner.Dispatch(foe, owner, HookType.PoisonReceived, card.Poison, events);
+
             BattleEvent poison = new BattleEvent();
             poison.Kind = BattleEventType.Poison;
             poison.Side = SideOf(foe);
@@ -1246,6 +1250,9 @@ public sealed class DeckBattle
             ApplyTimingSide(owner, foe, playingSlot, card.HasteCount, hitSelf, hitFoe,
                 events, BattleEventType.Haste, time,
                 delegate (HandSlot target) { target.HasteTime = Mathf.Max(target.HasteTime, time); });
+
+            DispatchTimingTriple(owner, foe, HookType.HasteDealt, HookType.HasteReceived,
+                Mathf.RoundToInt(time), hitSelf, hitFoe, events);
         }
 
         if (card.SlowTime > 0f)
@@ -1254,6 +1261,9 @@ public sealed class DeckBattle
             ApplyTimingSide(owner, foe, playingSlot, card.SlowCount, hitSelf, hitFoe,
                 events, BattleEventType.Slow, time,
                 delegate (HandSlot target) { target.SlowTime = Mathf.Max(target.SlowTime, time); });
+
+            DispatchTimingTriple(owner, foe, HookType.SlowDealt, HookType.SlowReceived,
+                Mathf.RoundToInt(time), hitSelf, hitFoe, events);
         }
 
         if (card.FreezeTime > 0f)
@@ -1282,6 +1292,28 @@ public sealed class DeckBattle
             ApplyTimingSide(owner, foe, playingSlot, card.ChargeCount, hitSelf, hitFoe,
                 events, BattleEventType.Charge, 0f,
                 delegate (HandSlot target) { target.Countdown = Mathf.Max(0f, target.Countdown - 1f); });
+
+            DispatchTimingTriple(owner, foe, HookType.ChargeDealt, HookType.ChargeReceived,
+                card.ChargeCount, hitSelf, hitFoe, events);
+        }
+    }
+
+    /// <summary>
+    /// 时机类效果的三态派发：施加方 Dealt、承受方 Received。
+    /// 顺序固定为「先 Dealt 后 Received」，与伤害类的「先命中后挨打」保持一致。
+    /// </summary>
+    private void DispatchTimingTriple(FighterState owner, FighterState foe, HookType dealt,
+        HookType received, int value, bool hitSelf, bool hitFoe, List<BattleEvent> events)
+    {
+        if (hitFoe)
+        {
+            HookRunner.Dispatch(owner, foe, dealt, value, events);
+            HookRunner.Dispatch(foe, owner, received, value, events);
+        }
+        if (hitSelf)
+        {
+            HookRunner.Dispatch(foe, owner, dealt, value, events);
+            HookRunner.Dispatch(owner, foe, received, value, events);
         }
     }
 
