@@ -718,7 +718,8 @@ NEW_TIERS = {
     291: "Silver",
     292: "Gold",
     293: "Gold",
-    294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold"
+    294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold",
+    298: "Gold", 299: "Gold", 300: "Copper"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。

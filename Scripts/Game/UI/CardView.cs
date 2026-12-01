@@ -204,7 +204,8 @@ public partial class CardView : Control
         _boardMat.SetShaderParameter("bar", 0f);
 
         TooltipText = card.Name + "（蓄势 " + card.Countdown.ToString("0.0") + " 秒）\n" +
-                      CardColors.EffectSummary(card) + "\n" + card.Desc;
+                      CardColors.EffectSummary(card) + "\n" + card.Desc +
+                      CardColors.HookDetail(card);
     }
 
     public void SetEmpty()

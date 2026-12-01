@@ -2,6 +2,7 @@
 // 描述：卡面的颜色编码唯一出处 —— 大卡（玩家手牌）、小卡（敌方手牌）、伤害飘字都从这里取色，
 //       避免同一个效果在三个地方三种颜色。
 
+using System.Collections.Generic;
 using Godot;
 
 public static class CardColors
@@ -198,7 +199,119 @@ public static class CardColors
             text += Tag(UiKit.ExposeViolet, "破 " + card.Expose);
         }
 
+        // 钩子：卡面只放第一条（位置有限），完整列表在 tooltip 里
+        List<HookRule> hooks = HookRule.Parse(card.Hooks);
+        if (hooks.Count > 0)
+        {
+            string hookText = "◈" + HookShort(hooks[0]);
+            if (hooks.Count > 1)
+            {
+                hookText += "+" + (hooks.Count - 1);
+            }
+            text += Tag(UiKit.Gold, hookText);
+        }
+
         return text.TrimEnd();
+    }
+
+    /// <summary>tooltip 用的完整钩子说明：每条一行「◈ 自己出牌：护体 +3」。</summary>
+    public static string HookDetail(CardConfig card)
+    {
+        List<HookRule> hooks = HookRule.Parse(card.Hooks);
+        if (hooks.Count == 0)
+        {
+            return "";
+        }
+
+        string text = "\n";
+        for (int i = 0; i < hooks.Count; i++)
+        {
+            text += "◈ " + hooks[i].Describe() + "\n";
+        }
+        return text;
+    }
+
+    /// <summary>钩子的卡面缩写：`出牌+3守`。卡面只有一行位置，所以用最短的字。</summary>
+    public static string HookShort(HookRule rule)
+    {
+        string when = HookShortName(rule);
+        string what = EffectShortName(rule);
+        if (rule.Effect == HookEffectType.ClearCountdown)
+        {
+            return when + "·清零";
+        }
+        return when + "+" + rule.Value + what;
+    }
+
+    private static string HookShortName(HookRule rule)
+    {
+        if (rule.IsRunHook)
+        {
+            switch (rule.RunHook)
+            {
+                case RunHookType.DayStart: return "日始";
+                case RunHookType.DayEnd: return "日终";
+                case RunHookType.EncounterWin: return "遭遇胜";
+                case RunHookType.NemesisWin: return "宿敌胜";
+                case RunHookType.CardAdded: return "得卡";
+                case RunHookType.LevelUp: return "升级";
+                case RunHookType.Purchase: return "消费";
+                case RunHookType.Enchant: return "附魔";
+                default: return "—";
+            }
+        }
+
+        switch (rule.Hook)
+        {
+            case HookType.BattleStart: return "开局";
+            case HookType.SelfPlay: return "出牌";
+            case HookType.AllyPlay: return "友出";
+            case HookType.EnemyPlay: return "敌出";
+            case HookType.SelfHit: return "命中";
+            case HookType.SelfHurt: return "挨打";
+            case HookType.ShieldGain: return "得守";
+            case HookType.HealGain: return "得疗";
+            case HookType.Kill: return "击杀";
+            case HookType.Fatigue: return "力歇";
+            case HookType.Cycle: return "转圈";
+            case HookType.BattleEnd: return "战终";
+            case HookType.FreezeDealt: return "冻人";
+            case HookType.FreezeReceived: return "被冻";
+            case HookType.FreezeThis: return "本卡冻";
+            case HookType.SlowDealt: return "拖人";
+            case HookType.SlowReceived: return "被拖";
+            case HookType.SlowThis: return "本卡拖";
+            case HookType.HasteDealt: return "加速";
+            case HookType.HasteReceived: return "被加速";
+            case HookType.HasteThis: return "本卡速";
+            case HookType.PoisonDealt: return "下毒";
+            case HookType.PoisonReceived: return "中毒";
+            case HookType.ChargeDealt: return "充能";
+            case HookType.ChargeReceived: return "被充";
+            case HookType.ChargeThis: return "本卡充";
+            case HookType.KillDealt: return "击杀";
+            case HookType.KilledBy: return "阵亡";
+            default: return "—";
+        }
+    }
+
+    private static string EffectShortName(HookRule rule)
+    {
+        switch (rule.Effect)
+        {
+            case HookEffectType.Damage: return "伤";
+            case HookEffectType.Shield: return "守";
+            case HookEffectType.Heal: return "疗";
+            case HookEffectType.Poison: return "毒";
+            case HookEffectType.Haste: return "速";
+            case HookEffectType.Slow: return "缓";
+            case HookEffectType.Gold: return "两";
+            case HookEffectType.Experience: return "阅";
+            case HookEffectType.MaxHp: return "血";
+            case HookEffectType.DamagePercent: return "伤%";
+            case HookEffectType.ShieldPercent: return "守%";
+            default: return "";
+        }
     }
 
     /// <summary>上场数标签的正文：我+1 / 敌-1 / 双+1，限时的再加 ·6s。</summary>
