@@ -1323,7 +1323,8 @@
     "Desc": "刀刃弯弯如绸缎，一抽就是满月。",
     "Tags": "Whip,Physical,Mid",
     "MinTier": "Silver",
-    "BaseId": 4
+    "BaseId": 4,
+    "Hooks": "SelfHit|Damage,4"
   },
   {
     "Id": 1005,
@@ -1431,7 +1432,8 @@
     "Keywords": "Exhaust",
     "Tags": "Talisman,Fire,Mid",
     "MinTier": "Silver",
-    "BaseId": 12
+    "BaseId": 12,
+    "Hooks": "SelfHit|Damage,3"
   },
   {
     "Id": 1013,
@@ -1459,7 +1461,8 @@
     "Desc": "冰象法术，寒气附在护体上。",
     "Tags": "Talisman,Ice,Shield,Fast",
     "MinTier": "Silver",
-    "BaseId": 14
+    "BaseId": 14,
+    "Hooks": "SelfHit|Slow,1"
   },
   {
     "Id": 1015,
@@ -1642,7 +1645,8 @@
     "Keywords": "Remove",
     "Tags": "Ultimate,Physical,Slow",
     "MinTier": "Silver",
-    "BaseId": 28
+    "BaseId": 28,
+    "Hooks": "SelfHit|Damage,8"
   },
   {
     "Id": 1029,
@@ -1655,7 +1659,8 @@
     "Desc": "符上的字怪怪的。戴上心里踏实。",
     "Tags": "Charm,Shield,Heal,Mid",
     "MinTier": "Silver",
-    "BaseId": 29
+    "BaseId": 29,
+    "Hooks": "HealGain|Shield,5"
   },
   {
     "Id": 1030,
@@ -1771,7 +1776,8 @@
     "Desc": "暗器齐出，漫天都是。",
     "Tags": "Dart,Physical,Multi,Fast",
     "MinTier": "Silver",
-    "BaseId": 41
+    "BaseId": 41,
+    "Hooks": "SelfHit|Haste,1"
   },
   {
     "Id": 1042,
@@ -1832,7 +1838,8 @@
     "Desc": "穿云掌第二式。掌影连成一片，结算两次。",
     "MinTier": "Silver",
     "Master": 1,
-    "BaseId": 46
+    "BaseId": 46,
+    "Hooks": "SelfHit|Slow,1"
   },
   {
     "Id": 1047,
@@ -1899,7 +1906,8 @@
     "Desc": "魔刀第二式。劈山之势。",
     "MinTier": "Silver",
     "Master": 1,
-    "BaseId": 52
+    "BaseId": 52,
+    "Hooks": "SelfHit|Damage,4"
   },
   {
     "Id": 1053,
@@ -1914,7 +1922,8 @@
     "Desc": "魔刀第三式。刀上起火，两段灼烧。",
     "MinTier": "Silver",
     "Master": 1,
-    "BaseId": 53
+    "BaseId": 53,
+    "Hooks": "SelfHit|Poison,1"
   },
   {
     "Id": 1056,
@@ -1941,7 +1950,8 @@
     "Desc": "虎煞絕招。一击必是重手。",
     "MinTier": "Silver",
     "Master": 1,
-    "BaseId": 58
+    "BaseId": 58,
+    "Hooks": "SelfHit|Damage,5"
   },
   {
     "Id": 1060,
@@ -1969,7 +1979,8 @@
     "Desc": "心持玄咒，元灵归一。回得多，但慢。",
     "MinTier": "Silver",
     "Master": 1,
-    "BaseId": 61
+    "BaseId": 61,
+    "Hooks": "HealGain|Experience,3"
   },
   {
     "Id": 1062,
@@ -4095,7 +4106,8 @@
     "Desc": "刀刃弯弯如绸缎，一抽就是满月。",
     "Tags": "Whip,Physical,Mid",
     "MinTier": "Gold",
-    "BaseId": 4
+    "BaseId": 4,
+    "Hooks": "SelfHit|Damage,4;SelfHurt|Damage,3"
   },
   {
     "Id": 2005,
@@ -4203,7 +4215,8 @@
     "Keywords": "Exhaust",
     "Tags": "Talisman,Fire,Mid",
     "MinTier": "Gold",
-    "BaseId": 12
+    "BaseId": 12,
+    "Hooks": "SelfHit|Damage,3;SelfPlay|Damage,1"
   },
   {
     "Id": 2013,
@@ -4231,7 +4244,8 @@
     "Desc": "冰象法术，寒气附在护体上。",
     "Tags": "Talisman,Ice,Shield,Fast",
     "MinTier": "Gold",
-    "BaseId": 14
+    "BaseId": 14,
+    "Hooks": "SelfHit|Slow,1;ShieldGain|Damage,2"
   },
   {
     "Id": 2015,
@@ -4414,7 +4428,8 @@
     "Keywords": "Remove",
     "Tags": "Ultimate,Physical,Slow",
     "MinTier": "Gold",
-    "BaseId": 28
+    "BaseId": 28,
+    "Hooks": "SelfHit|Damage,8;SelfHurt|Heal,2"
   },
   {
     "Id": 2029,
@@ -4427,7 +4442,8 @@
     "Desc": "符上的字怪怪的。戴上心里踏实。",
     "Tags": "Charm,Shield,Heal,Mid",
     "MinTier": "Gold",
-    "BaseId": 29
+    "BaseId": 29,
+    "Hooks": "HealGain|Shield,5;ShieldGain|Heal,3"
   },
   {
     "Id": 2030,
@@ -4453,7 +4469,8 @@
     "Keywords": "Exhaust",
     "Tags": "Charm,HandMod,Mid",
     "MinTier": "Gold",
-    "BaseId": 31
+    "BaseId": 31,
+    "Hooks": "EnemyPlay|Slow,1;SelfHurt|Shield,3"
   },
   {
     "Id": 2032,
@@ -4599,7 +4616,8 @@
     "Desc": "暗器齐出，漫天都是。",
     "Tags": "Dart,Physical,Multi,Fast",
     "MinTier": "Gold",
-    "BaseId": 41
+    "BaseId": 41,
+    "Hooks": "SelfHit|Haste,1;SelfHit|Damage,3"
   },
   {
     "Id": 2042,
@@ -4660,7 +4678,8 @@
     "Desc": "穿云掌第二式。掌影连成一片，结算两次。",
     "MinTier": "Gold",
     "Master": 1,
-    "BaseId": 46
+    "BaseId": 46,
+    "Hooks": "SelfHit|Slow,1;SelfHit|Damage,3"
   },
   {
     "Id": 2047,
@@ -4740,7 +4759,8 @@
     "Desc": "魔刀第二式。劈山之势。",
     "MinTier": "Gold",
     "Master": 1,
-    "BaseId": 52
+    "BaseId": 52,
+    "Hooks": "SelfHit|Damage,4;SelfPlay|Shield,2"
   },
   {
     "Id": 2053,
@@ -4755,7 +4775,8 @@
     "Desc": "魔刀第三式。刀上起火，两段灼烧。",
     "MinTier": "Gold",
     "Master": 1,
-    "BaseId": 53
+    "BaseId": 53,
+    "Hooks": "SelfHit|Poison,1;SelfHit|Damage,4"
   },
   {
     "Id": 2054,
@@ -4824,7 +4845,8 @@
     "Desc": "虎煞絕招。一击必是重手。",
     "MinTier": "Gold",
     "Master": 1,
-    "BaseId": 58
+    "BaseId": 58,
+    "Hooks": "SelfHit|Damage,5;SelfHurt|Damage,3"
   },
   {
     "Id": 2060,
@@ -4852,7 +4874,8 @@
     "Desc": "心持玄咒，元灵归一。回得多，但慢。",
     "MinTier": "Gold",
     "Master": 1,
-    "BaseId": 61
+    "BaseId": 61,
+    "Hooks": "HealGain|Experience,3;HealGain|Shield,6"
   },
   {
     "Id": 2062,
@@ -7795,7 +7818,8 @@
     "Desc": "刀刃弯弯如绸缎，一抽就是满月。",
     "Tags": "Whip,Physical,Mid",
     "MinTier": "Diamond",
-    "BaseId": 4
+    "BaseId": 4,
+    "Hooks": "SelfHit|Damage,5;SelfHurt|Damage,4"
   },
   {
     "Id": 3005,
@@ -7903,7 +7927,8 @@
     "Keywords": "Exhaust",
     "Tags": "Talisman,Fire,Mid",
     "MinTier": "Diamond",
-    "BaseId": 12
+    "BaseId": 12,
+    "Hooks": "SelfHit|Damage,4;SelfPlay|Damage,2"
   },
   {
     "Id": 3013,
@@ -7931,7 +7956,8 @@
     "Desc": "冰象法术，寒气附在护体上。",
     "Tags": "Talisman,Ice,Shield,Fast",
     "MinTier": "Diamond",
-    "BaseId": 14
+    "BaseId": 14,
+    "Hooks": "SelfHit|Slow,2;ShieldGain|Damage,3"
   },
   {
     "Id": 3015,
@@ -8114,7 +8140,8 @@
     "Keywords": "Remove",
     "Tags": "Ultimate,Physical,Slow",
     "MinTier": "Diamond",
-    "BaseId": 28
+    "BaseId": 28,
+    "Hooks": "SelfHit|Damage,10;SelfHurt|Heal,3"
   },
   {
     "Id": 3029,
@@ -8127,7 +8154,8 @@
     "Desc": "符上的字怪怪的。戴上心里踏实。",
     "Tags": "Charm,Shield,Heal,Mid",
     "MinTier": "Diamond",
-    "BaseId": 29
+    "BaseId": 29,
+    "Hooks": "HealGain|Shield,6;ShieldGain|Heal,4"
   },
   {
     "Id": 3030,
@@ -8153,7 +8181,8 @@
     "Keywords": "Exhaust",
     "Tags": "Charm,HandMod,Mid",
     "MinTier": "Diamond",
-    "BaseId": 31
+    "BaseId": 31,
+    "Hooks": "EnemyPlay|Slow,2;SelfHurt|Shield,4"
   },
   {
     "Id": 3032,
@@ -8299,7 +8328,8 @@
     "Desc": "暗器齐出，漫天都是。",
     "Tags": "Dart,Physical,Multi,Fast",
     "MinTier": "Diamond",
-    "BaseId": 41
+    "BaseId": 41,
+    "Hooks": "SelfHit|Haste,1;SelfHit|Damage,4"
   },
   {
     "Id": 3042,
@@ -8376,7 +8406,8 @@
     "Desc": "穿云掌第二式。掌影连成一片，结算两次。",
     "MinTier": "Diamond",
     "Master": 1,
-    "BaseId": 46
+    "BaseId": 46,
+    "Hooks": "SelfHit|Slow,2;SelfHit|Damage,4"
   },
   {
     "Id": 3047,
@@ -8456,7 +8487,8 @@
     "Desc": "魔刀第二式。劈山之势。",
     "MinTier": "Diamond",
     "Master": 1,
-    "BaseId": 52
+    "BaseId": 52,
+    "Hooks": "SelfHit|Damage,5;SelfPlay|Shield,3"
   },
   {
     "Id": 3053,
@@ -8471,7 +8503,8 @@
     "Desc": "魔刀第三式。刀上起火，两段灼烧。",
     "MinTier": "Diamond",
     "Master": 1,
-    "BaseId": 53
+    "BaseId": 53,
+    "Hooks": "SelfHit|Poison,2;SelfHit|Damage,5"
   },
   {
     "Id": 3054,
@@ -8540,7 +8573,8 @@
     "Desc": "虎煞絕招。一击必是重手。",
     "MinTier": "Diamond",
     "Master": 1,
-    "BaseId": 58
+    "BaseId": 58,
+    "Hooks": "SelfHit|Damage,6;SelfHurt|Damage,4"
   },
   {
     "Id": 3059,
@@ -8582,7 +8616,8 @@
     "Desc": "心持玄咒，元灵归一。回得多，但慢。",
     "MinTier": "Diamond",
     "Master": 1,
-    "BaseId": 61
+    "BaseId": 61,
+    "Hooks": "HealGain|Experience,4;HealGain|Shield,8"
   },
   {
     "Id": 3062,
