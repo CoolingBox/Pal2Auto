@@ -942,7 +942,18 @@ public sealed class DeckBattle
             bool isFormation = card.HasTag("Formation") && ReferenceEquals(owner, Player);
             if (isFormation)
             {
-                PlantFormation(card);
+                // 阵图（通用阵位卡）：布的是玩家选中的那个阵；其他阵法卡布它自己
+                CardConfig planted = card;
+                if (card.HasTag("FormationSlot"))
+                {
+                    int selected = SelectedFormationId != 0 ? SelectedFormationId : 145;
+                    CardConfig picked = ConfigManager.GetOne<CardConfig>(selected);
+                    if (picked != null)
+                    {
+                        planted = picked;
+                    }
+                }
+                PlantFormation(planted);
             }
             else
             {
@@ -1008,6 +1019,15 @@ public sealed class DeckBattle
     /// </summary>
     /// <summary>当前布下的阵（阵法**互斥**：布新的先撤旧的）。</summary>
     private CardConfig _plantedFormation;
+
+    /// <summary>
+    /// 玩家选中的阵（局内按钮切换的那个）。打出「玄门阵图」时布的是它。
+    /// 0 表示没选，退回聚灵阵。
+    /// </summary>
+    public int SelectedFormationId;
+
+    /// <summary>阵法位卡（牌组里那张通用阵图）的 id。</summary>
+    public const int FormationSlotCardId = 301;
 
     /// <summary>
     /// 布阵。阵法卡打出时走这里 —— 先把上一个阵的贡献全部减掉，再加新的。

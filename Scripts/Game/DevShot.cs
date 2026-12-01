@@ -64,6 +64,11 @@ public static class DevShot
             {
                 OpenRunLater(host, "resume");
             }
+            if (all[i] == "--ui=runformation")
+            {
+                OpenFormationOnStart = true;
+                OpenRunLater(host, "shop");
+            }
             if (all[i] == "--ui=rundeck")
             {
                 OpenDeckOnStart = true;
@@ -796,6 +801,9 @@ public static class DevShot
     /// <summary>读 `--xxx=abc` 形式的字符串参数，缺省时返回 fallback。</summary>
     /// <summary>--ui=rundeck 用：RunPanel 第一次刷新时把牌组抽屉打开。</summary>
     public static bool OpenDeckOnStart;
+
+    /// <summary>--ui=runformation 用：RunPanel 第一次刷新时把阵法抽屉打开。</summary>
+    public static bool OpenFormationOnStart;
 
     /// <summary>--ui=runevent --eventsel=1 用：自动选中第一张候选，截「已定」态用。</summary>
     public static bool AutoPickFirstEventCard;

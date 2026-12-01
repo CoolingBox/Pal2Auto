@@ -46,6 +46,8 @@ public class RunPanel : BasePanel
 
     /// <summary>牌组抽屉开着没有。</summary>
     private bool _deckOpen;
+    private bool _formationOpen;
+    private Button _formationButton;
 
 
     public override void OnBind(Control control)
@@ -141,12 +143,25 @@ public class RunPanel : BasePanel
         UiKit.Place(_foot, 24f, H - 34f, W - 180f, 24f);
         _root.AddChild(_foot);
 
+        // 阵法（沈欺霜专属）：点开列出已收录的阵，点一下就换
+        _formationButton = UiKit.MakeButton("阵　法", false);
+        _formationButton.Position = new Vector2(W - 240f, H - 38f);
+        _formationButton.Size = new Vector2(104f, 28f);
+        _formationButton.Pressed += () =>
+        {
+            _formationOpen = !_formationOpen;
+            _deckOpen = false;
+            Refresh();
+        };
+        _root.AddChild(_formationButton);
+
         Button deckButton = UiKit.MakeButton("牌　组", false);
         deckButton.Position = new Vector2(W - 128f, H - 38f);
         deckButton.Size = new Vector2(104f, 28f);
         deckButton.Pressed += () =>
         {
             _deckOpen = !_deckOpen;
+            _formationOpen = false;
             Refresh();
         };
         _root.AddChild(deckButton);
@@ -162,6 +177,8 @@ public class RunPanel : BasePanel
             _title.Text = "未开局";
             return;
         }
+
+        _formationButton.Visible = state.CharacterId == RunState.FormationOwnerId;
 
         DayPhase phase = state.Today.Current;
         if (phase == null)
@@ -281,11 +298,99 @@ public class RunPanel : BasePanel
             DevShot.OpenDeckOnStart = false;
             _deckOpen = true;
         }
+        if (DevShot.OpenFormationOnStart)
+        {
+            DevShot.OpenFormationOnStart = false;
+            _formationOpen = true;
+        }
 
         if (_deckOpen)
         {
             BuildDeckDrawer(state);
         }
+
+        if (_formationOpen)
+        {
+            BuildFormationDrawer(state);
+        }
+    }
+
+    /// <summary>
+    /// 阵法抽屉：列出八个阵，已收录的可点、未收录的显示「未收录」。
+    /// 点一下就换 —— **互斥**，换新的就把旧的撤下（下次战斗生效）。
+    /// 只在沈欺霜这一局出现。
+    /// </summary>
+    private void BuildFormationDrawer(RunState state)
+    {
+        Color backdrop = new Color(0.05f, 0.045f, 0.038f, 0.995f);
+        Panel frame = new Panel();
+        frame.AddThemeStyleboxOverride("panel", UiKit.Box(backdrop, UiKit.Gold, 1, 3));
+        frame.Position = new Vector2(24f, 72f);
+        frame.Size = new Vector2(W - 48f, 336f);
+        _root.AddChild(frame);
+
+        Label title = UiKit.MakeLabel("阵　法　（已收录 " + state.Formations.Count + " / " +
+            RunState.FormationIds.Length + "）", 18, UiKit.Gold);
+        UiKit.Place(title, 20f, 12f, W - 88f, 26f);
+        frame.AddChild(title);
+
+        int row = 0;
+        for (int i = 0; i < RunState.FormationIds.Length; i++)
+        {
+            int id = RunState.FormationIds[i];
+            bool owned = state.HasFormation(id);
+            bool active = state.ActiveFormation == id;
+
+            CardConfig cfg = ConfigManager.GetOne<CardConfig>(id);
+            string name = cfg != null ? cfg.Name : ("阵法 " + id);
+
+            Color textColor = UiKit.PaperDim;
+            if (active)
+            {
+                textColor = UiKit.Gold;
+            }
+            else if (owned)
+            {
+                textColor = UiKit.Paper;
+            }
+
+            Label label = UiKit.MakeLabel(name, 15, textColor);
+            UiKit.Place(label, 28f, 48f + row * 30f, 150f, 26f);
+            frame.AddChild(label);
+
+            if (!owned)
+            {
+                Label unowned = UiKit.MakeLabel("未收录", 12, UiKit.PaperDim);
+                UiKit.Place(unowned, 190f, 48f + row * 30f, 90f, 26f);
+                frame.AddChild(unowned);
+                row++;
+                continue;
+            }
+
+            Button pick = UiKit.MakeButton(active ? "已　布" : "布　下", false);
+            FlattenButton(pick);
+            pick.Position = new Vector2(frame.Size.X - 132f, 46f + row * 30f);
+            pick.Size = new Vector2(96f, 26f);
+            pick.Disabled = active;
+            int picked = id;
+            pick.Pressed += () =>
+            {
+                state.SetActiveFormation(picked);
+                Refresh();
+            };
+            frame.AddChild(pick);
+            row++;
+        }
+
+        Button close = UiKit.MakeButton("关　闭", true);
+        close.Position = new Vector2(frame.Size.X - 116f, 292f);
+        close.Size = new Vector2(96f, 28f);
+        close.Pressed += () =>
+        {
+            _formationOpen = false;
+            Refresh();
+        };
+        frame.AddChild(close);
     }
 
     // —————————————————————— 自由三选一 ——————————————————————

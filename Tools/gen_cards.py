@@ -590,6 +590,10 @@ NEW = [
      "Aura,Hook,Ice", "item_talisman6", "冰封的不只是手脚。此后每冻住一次，都顺手补一刀。"),
     (300, "破枷", 0, "Guard", 5.0, {"Shield": 3, "Hooks": "FreezeThis|ClearCountdown,1"}, "",
      "Hook,Ice,Shield", "item_armor", "枷锁加身，挣开便是。冻一次，破一次。"),
+    # 沈欺霜的阵位卡：牌组里只放这一张，具体布哪个阵由「当前选中的阵」决定
+    (301, "玄门阵图", 2, "Support", 5.5, {"Aura": True, "PriorityDraw": True}, "",
+     "Formation,FormationSlot,Aura", "item_talisman4",
+     "摊开阵图，落子成阵。阵中是哪一门，看你选的是哪一门。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
@@ -719,7 +723,7 @@ NEW_TIERS = {
     292: "Gold",
     293: "Gold",
     294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold",
-    298: "Gold", 299: "Gold", 300: "Copper"
+    298: "Gold", 299: "Gold", 300: "Copper", 301: "Copper"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
@@ -753,7 +757,7 @@ def build_card(cid, name, master, ctype, cd, values, keywords, tags, icon, desc)
                 "IgnoreShield", "HandSelf", "HandFoe", "HandTime", "Scope",
                 "HasteCount", "HasteTime", "SlowCount", "SlowTime",
                 "FreezeCount", "FreezeTime", "ChargeCount", "MultiCount", "SpawnCardId",
-                "FatigueShift", "Retain", "Aura", "Hooks"):
+                "FatigueShift", "Retain", "Aura", "Hooks", "PriorityDraw"):
         if key in values and values[key] not in (0, None, "None"):
             card[key] = values[key]
     if keywords:

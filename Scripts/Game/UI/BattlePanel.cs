@@ -659,6 +659,12 @@ public class BattlePanel : BasePanel
             enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
 
 
+        // 玩家选中的阵：打出「玄门阵图」时布的就是它
+        if (run != null && run.HasActiveRun)
+        {
+            _battle.SelectedFormationId = run.Current.ActiveFormation;
+        }
+
         _accum = 0f;
         _endDelay = -1f;
         _lastPlayerCount = -1;
