@@ -76,6 +76,35 @@ public static class DevShot
             }
             if (all[i] == "--ui=runfight")
             {
+                // --summon=1：塞 4 张火猴进牌组，用来看御灵栏
+                if (ReadIntArg("--summon=", 0) > 0)
+                {
+                    host.GetTree().CreateTimer(0.3f).Timeout += () =>
+                    {
+                        RunState sr = RunManager.Instance.Current;
+                        if (sr != null)
+                        {
+                            for (int k = 0; k < 6; k++)
+                            {
+                                RunCard spirit = new RunCard(1106, CardTier.Silver);
+                                spirit.PriorityDraw = true;   // 起手就在，方便看御灵栏
+                                sr.AddCard(spirit);
+                            }
+                        }
+                    };
+                }
+                // 自动进第一个遭遇（看御灵栏要用）
+                if (ReadIntArg("--autofight=", 0) > 0)
+                {
+                    host.GetTree().CreateTimer(1.5f).Timeout += () =>
+                    {
+                        RunPanel panel = RunPanel.Current;
+                        if (panel != null)
+                        {
+                            panel.DevStartFirstEncounter();
+                        }
+                    };
+                }
                 OpenRunLater(host, "fight");
             }
             if (all[i] == "--ui=runremove")

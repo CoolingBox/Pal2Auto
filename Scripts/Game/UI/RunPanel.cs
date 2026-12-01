@@ -58,8 +58,12 @@ public class RunPanel : BasePanel
         _root.Size = new Vector2(W, H);
     }
 
+    /// <summary>当前显示中的局内面板（DevShot 调试用）。</summary>
+    public static RunPanel Current;
+
     public override void OnShow()
     {
+        Current = this;
         base.OnShow();
 
         RunManager run = RunManager.Instance;
@@ -875,6 +879,25 @@ public class RunPanel : BasePanel
             11, UiKit.Dim);
         UiKit.Place(note, 0f, 318f, W, 22f, HorizontalAlignment.Center);
         _body.AddChild(note);
+    }
+
+    /// <summary>调试验证用：直接开今天的第一个遭遇（DevShot 的 --autofight 走这里）。</summary>
+    public void DevStartFirstEncounter()
+    {
+        RunState state = RunManager.Instance.Current;
+        if (state == null || state.Today == null || state.Today.Current == null)
+        {
+            return;
+        }
+
+        if (state.EncounterChoices == null || state.EncounterChoices.Count == 0)
+        {
+            return;
+        }
+        int enemyId = state.EncounterChoices[0];
+        int hp = RunState.EncounterHp(state.Day, 0);
+        EnemyTier tier = RunState.TierForSlot(state.Day, 0);
+        OnPickEncounter(enemyId, hp, tier);
     }
 
     private void OnPickEncounter(int enemyId, int enemyHp, EnemyTier tier)

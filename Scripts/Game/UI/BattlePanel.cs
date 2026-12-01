@@ -178,6 +178,7 @@ public class BattlePanel : BasePanel
         BuildHands();
         BuildPlayerBlock();
         BuildPiles();
+        BuildSummonBar();
         BuildLogDrawer();
         BuildLogToggle();
         BuildResultOverlay();
@@ -185,6 +186,89 @@ public class BattlePanel : BasePanel
         _ticker = new BattleTicker();
         _ticker.Tick = OnTick;
         _root.AddChild(_ticker);
+    }
+
+    // —————————————————————————— 御灵（李忆如专属） ——————————————————————————
+
+    private Panel[] _summonBoxes;
+    private Label[] _summonNames;
+    private ProgressBar[] _summonBars;
+    private Label[] _summonCounters;
+
+    /// <summary>
+    /// 御灵的专属卡槽（右下角竖排两只）。**不占手牌位** ——
+    /// 灵是养出来的，不是抽出来的，所以给它独立的位置。
+    /// </summary>
+    private void BuildSummonBar()
+    {
+        _summonBoxes = new Panel[DeckBattle.MaxSummons];
+        _summonNames = new Label[DeckBattle.MaxSummons];
+        _summonBars = new ProgressBar[DeckBattle.MaxSummons];
+        _summonCounters = new Label[DeckBattle.MaxSummons];
+
+        for (int i = 0; i < DeckBattle.MaxSummons; i++)
+        {
+            float x = W - 176f;
+            float y = 296f + i * 76f;
+
+            Panel box = new Panel();
+            box.Position = new Vector2(x, y);
+            box.Size = new Vector2(164f, 70f);
+            box.AddThemeStyleboxOverride("panel",
+                UiKit.Box(new Color(0.10f, 0.09f, 0.075f, 0.9f), new Color(0.30f, 0.25f, 0.18f), 1, 2));
+            box.MouseFilter = Control.MouseFilterEnum.Ignore;
+            box.Visible = false;
+            _root.AddChild(box);
+            _summonBoxes[i] = box;
+
+            Label name = UiKit.MakeLabel("", 13, UiKit.Gold);
+            UiKit.Place(name, 8f, 4f, 148f, 18f, HorizontalAlignment.Left);
+            box.AddChild(name);
+            _summonNames[i] = name;
+
+            ProgressBar bar = new ProgressBar();
+            bar.Position = new Vector2(8f, 26f);
+            bar.Size = new Vector2(148f, 8f);
+            bar.MinValue = 0;
+            bar.MaxValue = 1;
+            bar.Value = 0;
+            bar.ShowPercentage = false;
+            bar.MouseFilter = Control.MouseFilterEnum.Ignore;
+            box.AddChild(bar);
+            _summonBars[i] = bar;
+
+            Label counter = UiKit.MakeLabel("", 11, UiKit.PaperDim);
+            UiKit.Place(counter, 8f, 42f, 148f, 18f, HorizontalAlignment.Left);
+            box.AddChild(counter);
+            _summonCounters[i] = counter;
+        }
+    }
+
+    /// <summary>每帧刷新御灵槽（灵是不是在场、蓄能多少、攒到第几次）。</summary>
+    private void RefreshSummonBar()
+    {
+        if (_summonBoxes == null || _battle == null)
+        {
+            return;
+        }
+
+        List<SummonState> summons = _battle.Player.Summons;
+        for (int i = 0; i < DeckBattle.MaxSummons; i++)
+        {
+            bool has = i < summons.Count;
+            _summonBoxes[i].Visible = has;
+            if (!has)
+            {
+                continue;
+            }
+
+            SummonState summon = summons[i];
+            _summonNames[i].Text = summon.Config != null ? summon.Config.Name : "御灵";
+            _summonBars[i].Value = summon.ChargeMax > 0f
+                ? Mathf.Clamp(summon.Charge / summon.ChargeMax, 0.0, 1.0)
+                : 0.0;
+            _summonCounters[i].Text = "绝技 " + summon.Used + " / " + summon.UltimateAt;
+        }
     }
 
     // —————————————————————————— 对峙的两个角色 ——————————————————————————
@@ -692,6 +776,7 @@ public class BattlePanel : BasePanel
         _resultOverlay.Visible = false;
         SyncCards();
         RefreshStatus();
+        RefreshSummonBar();
         AddLogLine("开局：双方各抽 " + DeckBattle.HandBase + " 张（我方抽牌堆 " + deck.Count +
                    " 张），倒计时归零自动出手");
         RefreshLogView();
@@ -743,6 +828,7 @@ public class BattlePanel : BasePanel
 
         SyncCards();
         RefreshStatus();
+        RefreshSummonBar();
 
         // 统计页要跟着打斗走，但每帧重建富文本太重，限到 4 次/秒
         if (_showLog && _showStats)
