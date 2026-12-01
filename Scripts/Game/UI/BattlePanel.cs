@@ -658,6 +658,17 @@ public class BattlePanel : BasePanel
         _battle = DeckBattle.CreateWithCards(charName, portraitKey, playerHp, deck,
             enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
 
+        // 沈欺霜的阵：进场就布好（不占手牌、不用打出）
+        if (run != null && run.HasActiveRun)
+        {
+            RunState currentRun = run.Current;
+            if (currentRun.CharacterId == RunState.FormationOwnerId && currentRun.ActiveFormation != 0)
+            {
+                CardConfig formation = ConfigManager.GetOne<CardConfig>(currentRun.ActiveFormation);
+                _battle.PlantFormation(formation);
+            }
+        }
+
         _accum = 0f;
         _endDelay = -1f;
         _lastPlayerCount = -1;

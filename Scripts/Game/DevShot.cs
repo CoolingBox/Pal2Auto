@@ -448,6 +448,40 @@ public static class DevShot
             return;
         }
 
+        // --formationtest=1 验阵法：开局收录 / 布阵 / 互斥 / 升级收录
+        if (ReadIntArg("--formationtest=", 0) > 0)
+        {
+            RunState fs = run.Current;
+            string names = "";
+            for (int i = 0; i < fs.Formations.Count; i++)
+            {
+                names += RunState.FormationName(fs.Formations[i]) + "、";
+            }
+            GD.Print("FORMATION 角色 " + fs.CharacterId + "，开局收录 " + fs.Formations.Count + " 个：" + names);
+
+            if (fs.Formations.Count > 0)
+            {
+                fs.SetActiveFormation(fs.Formations[0]);
+                GD.Print("FORMATION 布下：" + RunState.FormationName(fs.ActiveFormation));
+            }
+            if (fs.Formations.Count > 1)
+            {
+                fs.SetActiveFormation(fs.Formations[1]);
+                GD.Print("FORMATION 换成：" + RunState.FormationName(fs.ActiveFormation) +
+                    "（互斥，只剩一个主动）");
+            }
+
+            // 手动升一级，看有没有收录
+            int before = fs.Formations.Count;
+            fs.GainExperience(RunState.ExpPerLevel);
+            GD.Print("FORMATION 升级后：" + fs.Formations.Count + " 个（" +
+                (fs.Formations.Count > before ? "收录了新的" : "这次没收录") + "）");
+
+            System.Console.Out.Flush();
+            host.GetTree().Quit(0);
+            return;
+        }
+
         // --hooktest=1 验一局内钩子：塞一张聚宝盆，派发一次 DayStart，看银两涨不涨
         if (ReadIntArg("--hooktest=", 0) > 0)
         {

@@ -368,6 +368,13 @@ public sealed class RunState
     /// <summary>今天的免费附魔用掉了没有（淬炉每天一次）。</summary>
     public bool FreeEnchantUsed;
 
+    // —— 阵法（沈欺霜专属）——
+    /// <summary>已收录的阵法 id（阵法卡的起步阶 id）。一局内累积。</summary>
+    public List<int> Formations = new List<int>();
+
+    /// <summary>当前布下的那一个（0 = 未布阵）。**互斥**：布新阵即撤旧阵。</summary>
+    public int ActiveFormation;
+
     /// <summary>整局常驻的一局内钩子（牌组里带 RunHook 的卡登记来的）。</summary>
     public List<RunHookRunner.ActiveRunHook> ActiveRunHooks = new List<RunHookRunner.ActiveRunHook>();
 
@@ -387,6 +394,81 @@ public sealed class RunState
     }
 
     // —————————————————————— 开局 ——————————————————————
+
+    /// <summary>阵法专属角色：沈欺霜。只有她能收录与布阵。</summary>
+    public const int FormationOwnerId = 2;
+
+    /// <summary>八个阵法的起步阶 id（收集与互斥都按这个认）。</summary>
+    public static readonly int[] FormationIds = { 145, 1071, 2072, 1073, 1074, 1075, 2076, 1077 };
+
+    /// <summary>开局随机收录两个阵 —— 够做一次「二选一」的开局决策，但不给全集。</summary>
+    private void RollStartFormations()
+    {
+        List<int> pool = new List<int>(FormationIds);
+        for (int i = 0; i < 2 && pool.Count > 0; i++)
+        {
+            int pick = _rng.Next(pool.Count);
+            Formations.Add(pool[pick]);
+            pool.RemoveAt(pick);
+        }
+    }
+
+    /// <summary>随机收录一个还没收集的阵。全收齐了返回 false。</summary>
+    public bool CollectRandomFormation()
+    {
+        List<int> pool = new List<int>();
+        for (int i = 0; i < FormationIds.Length; i++)
+        {
+            if (!HasFormation(FormationIds[i]))
+            {
+                pool.Add(FormationIds[i]);
+            }
+        }
+        if (pool.Count == 0)
+        {
+            return false;
+        }
+        return CollectFormation(pool[_rng.Next(pool.Count)]);
+    }
+
+    public bool HasFormation(int id)
+    {
+        return Formations.Contains(id);
+    }
+
+    /// <summary>收录一个阵（升级 / 事件）。已收录的返回 false。</summary>
+    public bool CollectFormation(int id)
+    {
+        if (CharacterId != FormationOwnerId || HasFormation(id))
+        {
+            return false;
+        }
+        Formations.Add(id);
+        Notes.Add("收录阵法：「" + FormationName(id) + "」");
+        return true;
+    }
+
+    /// <summary>布阵：**互斥**，布新的就撤旧的。未收录的布不了。</summary>
+    public bool SetActiveFormation(int id)
+    {
+        if (!HasFormation(id))
+        {
+            return false;
+        }
+        ActiveFormation = id;
+        Notes.Add("布下阵法：「" + FormationName(id) + "」");
+        return true;
+    }
+
+    public static string FormationName(int id)
+    {
+        CardConfig cfg = ConfigManager.GetOne<CardConfig>(id);
+        if (cfg != null)
+        {
+            return cfg.Name;
+        }
+        return "阵法 " + id;
+    }
 
     /// <summary>按主角配置建初始牌组。初始阶取每张卡的起步阶。</summary>
     public void Begin(int characterId, int seed)
@@ -408,6 +490,13 @@ public sealed class RunState
         PendingRewards.Clear();
         PendingRewardRounds = 0;
         LastStandUsed = false;
+
+        Formations.Clear();
+        ActiveFormation = 0;
+        if (characterId == FormationOwnerId)
+        {
+            RollStartFormations();
+        }
         IsOver = false;
         IsWon = false;
         RemoveServiceUsed = 0;
@@ -801,6 +890,13 @@ public sealed class RunState
     private void ApplyLevelUp()
     {
         Notes.Add("阅历升到 " + Level + " 级");
+
+        // 沈欺霜：升级有概率收录一个还没收集的阵（[PLACEHOLDER] 50% 未验证，
+        // 按一局升 4~5 级算，期望多收 2 个，加开局 2 个 = 全程约 4 个）
+        if (CharacterId == FormationOwnerId && _rng.Next(100) < 50)
+        {
+            CollectRandomFormation();
+        }
 
         // 2026-11-24：等级不再给上场数。卡槽是「稀有资源」，
         // 只能靠器物牌（捆仙索 / 七星灯 / 如意玄武遗 的 HandSelf +1）在局内争取。

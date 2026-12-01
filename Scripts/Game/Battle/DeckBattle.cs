@@ -992,6 +992,31 @@ public sealed class DeckBattle
     }
 
     /// <summary>
+    /// 开局布阵：把当前激活的阵直接按光环登记到玩家身上 —— 不占手牌、不用打出、抽不到也不失效。
+    /// 这是阵法与普通光环卡的区别：卡要打出来才生效，阵是进场就布好的。
+    /// </summary>
+    public void PlantFormation(CardConfig formation)
+    {
+        if (formation == null || Player == null)
+        {
+            return;
+        }
+
+        Player.AuraDamage += formation.Damage + formation.Spell;
+        Player.AuraShield += formation.Shield;
+        Player.AuraFreezeBonus += formation.FreezeTime;
+        Player.AuraHasteOnPlay += formation.HasteTime;
+
+        if (formation.Expose > 0)
+        {
+            // 阵法类的破绽布在对面阵地上
+            Enemy.AuraExpose += formation.Expose;
+        }
+
+        HookRunner.Register(Player, formation);
+    }
+
+    /// <summary>
     /// 风阵联动：给「场上另一张牌」减冷却。挑当前冷却最长的那张 —— 随机挑会让玩家
     /// 觉得「这阵怎么时灵时不灵」，挑最长的既是收益最大，也符合「阵催着最慢的那张走」。
     /// </summary>
