@@ -453,6 +453,37 @@ public static class DevShot
             return;
         }
 
+        // --saverun=1 验阵法是否进存档：开局 → 存档 → 读档 → 比对
+        if (ReadIntArg("--saverun=", 0) > 0)
+        {
+            RunState before = run.Current;
+            string beforeList = "";
+            for (int i = 0; i < before.Formations.Count; i++)
+            {
+                beforeList += RunState.FormationName(before.Formations[i]) + "、";
+            }
+            if (before.Formations.Count > 0)
+            {
+                before.SetActiveFormation(before.Formations[0]);
+            }
+            GD.Print("SAVE 存档前：角色 " + before.CharacterId + "，阵法 " + before.Formations.Count +
+                " 个（" + beforeList + "），布下 " + before.ActiveFormation);
+
+            run.SaveRun();
+            run.LoadRun();
+            RunState after = run.Current;
+            string afterList = "";
+            for (int i = 0; i < after.Formations.Count; i++)
+            {
+                afterList += RunState.FormationName(after.Formations[i]) + "、";
+            }
+            GD.Print("SAVE 读档后：角色 " + after.CharacterId + "，阵法 " + after.Formations.Count +
+                " 个（" + afterList + "），布下 " + after.ActiveFormation);
+            System.Console.Out.Flush();
+            host.GetTree().Quit(0);
+            return;
+        }
+
         // --formationtest=1 验阵法：开局收录 / 布阵 / 互斥 / 升级收录
         if (ReadIntArg("--formationtest=", 0) > 0)
         {

@@ -83,6 +83,11 @@ public sealed class RunManager : Singleton<RunManager>
         {
             Current.Today = new DaySchedule();
         }
+
+        // 常驻钩子是「缓存」，不是状态：存档里那串反序列化出来的对象不可信（含枚举与规则引用），
+        // 读档后一律丢掉，按牌组重建一次。
+        Current.ActiveRunHooks.Clear();
+        RunHookRunner.Rebuild(Current);
         if (Current.Shop == null)
         {
             Current.Shop = new ShopStock();
