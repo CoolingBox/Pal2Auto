@@ -2368,7 +2368,8 @@
     "BaseId": 104,
     "NormalDamage": 5,
     "SkillDamage": 10,
-    "UltimateDamage": 22
+    "UltimateDamage": 22,
+    "SkillFreeze": 1.5
   },
   {
     "Id": 1105,
@@ -2385,7 +2386,8 @@
     "BaseId": 105,
     "NormalDamage": 6,
     "SkillDamage": 15,
-    "UltimateDamage": 30
+    "UltimateDamage": 30,
+    "SkillMulti": 3
   },
   {
     "Id": 1106,
@@ -2404,7 +2406,8 @@
     "NormalDamage": 6,
     "SkillDamage": 12,
     "UltimateDamage": 28,
-    "UltimatePoison": 4
+    "UltimatePoison": 4,
+    "SkillPoison": 2
   },
   {
     "Id": 1111,
@@ -5401,7 +5404,8 @@
     "BaseId": 103,
     "NormalDamage": 5,
     "SkillDamage": 10,
-    "UltimateDamage": 20
+    "UltimateDamage": 20,
+    "SkillShield": 10
   },
   {
     "Id": 2104,
@@ -5418,7 +5422,8 @@
     "BaseId": 104,
     "NormalDamage": 5,
     "SkillDamage": 10,
-    "UltimateDamage": 22
+    "UltimateDamage": 22,
+    "SkillFreeze": 1.5
   },
   {
     "Id": 2105,
@@ -5435,7 +5440,8 @@
     "BaseId": 105,
     "NormalDamage": 6,
     "SkillDamage": 15,
-    "UltimateDamage": 30
+    "UltimateDamage": 30,
+    "SkillMulti": 3
   },
   {
     "Id": 2106,
@@ -5454,7 +5460,8 @@
     "NormalDamage": 6,
     "SkillDamage": 12,
     "UltimateDamage": 28,
-    "UltimatePoison": 4
+    "UltimatePoison": 4,
+    "SkillPoison": 2
   },
   {
     "Id": 2107,
@@ -5471,7 +5478,8 @@
     "BaseId": 107,
     "NormalDamage": 5,
     "SkillDamage": 13,
-    "UltimateDamage": 26
+    "UltimateDamage": 26,
+    "UltimatePierce": true
   },
   {
     "Id": 2108,
@@ -9230,7 +9238,8 @@
     "BaseId": 103,
     "NormalDamage": 5,
     "SkillDamage": 10,
-    "UltimateDamage": 20
+    "UltimateDamage": 20,
+    "SkillShield": 10
   },
   {
     "Id": 3104,
@@ -9247,7 +9256,8 @@
     "BaseId": 104,
     "NormalDamage": 5,
     "SkillDamage": 10,
-    "UltimateDamage": 22
+    "UltimateDamage": 22,
+    "SkillFreeze": 1.5
   },
   {
     "Id": 3105,
@@ -9264,7 +9274,8 @@
     "BaseId": 105,
     "NormalDamage": 6,
     "SkillDamage": 15,
-    "UltimateDamage": 30
+    "UltimateDamage": 30,
+    "SkillMulti": 3
   },
   {
     "Id": 3106,
@@ -9283,7 +9294,8 @@
     "NormalDamage": 6,
     "SkillDamage": 12,
     "UltimateDamage": 28,
-    "UltimatePoison": 4
+    "UltimatePoison": 4,
+    "SkillPoison": 2
   },
   {
     "Id": 3107,
@@ -9300,7 +9312,8 @@
     "BaseId": 107,
     "NormalDamage": 5,
     "SkillDamage": 13,
-    "UltimateDamage": 26
+    "UltimateDamage": 26,
+    "UltimatePierce": true
   },
   {
     "Id": 3108,

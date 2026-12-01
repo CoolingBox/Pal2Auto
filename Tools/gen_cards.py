@@ -758,7 +758,8 @@ def build_card(cid, name, master, ctype, cd, values, keywords, tags, icon, desc)
                 "HasteCount", "HasteTime", "SlowCount", "SlowTime",
                 "FreezeCount", "FreezeTime", "ChargeCount", "MultiCount", "SpawnCardId",
                 "FatigueShift", "Retain", "Aura", "Hooks", "PriorityDraw",
-                "NormalDamage", "SkillDamage", "UltimateDamage", "SkillPoison", "UltimatePoison"):
+                "NormalDamage", "SkillDamage", "UltimateDamage", "SkillPoison", "UltimatePoison",
+                "SkillFreeze", "SkillShield", "SkillMulti", "UltimatePierce"):
         if key in values and values[key] not in (0, None, "None"):
             card[key] = values[key]
     if keywords:

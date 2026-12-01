@@ -162,6 +162,14 @@ public class CardConfig : BaseConfig
     public int SkillPoison;
     /// <summary>绝技的附毒层数。</summary>
     public int UltimatePoison;
+    /// <summary>技能的元素特性：冰冻秒数（蕴儿）。</summary>
+    public float SkillFreeze;
+    /// <summary>技能的元素特性：护体（锦八爷）。</summary>
+    public int SkillShield;
+    /// <summary>技能的元素特性：多段数（扬枭）。</summary>
+    public int SkillMulti;
+    /// <summary>绝技是否无视护体（雷兽）。</summary>
+    public bool UltimatePierce;
 
     /// <summary>
     /// 钩子声明，形如 `"SelfHit|Poison,1;SelfPlay|Shield,2"`。

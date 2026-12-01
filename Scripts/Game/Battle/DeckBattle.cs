@@ -1114,11 +1114,17 @@ public sealed class DeckBattle
 
             int damage = summon.Config.NormalDamage;
             int poison = 0;
+            int shield = 0;
+            int hits = 1;
+            bool pierce = false;
+            float freeze = 0f;
             string label = "普攻";
+
             if (ultimate)
             {
                 damage = summon.Config.UltimateDamage;
                 poison = summon.Config.UltimatePoison;
+                pierce = summon.Config.UltimatePierce;
                 label = "绝技";
                 summon.Used = 0;
             }
@@ -1126,16 +1132,31 @@ public sealed class DeckBattle
             {
                 damage = summon.Config.SkillDamage;
                 poison = summon.Config.SkillPoison;
+                shield = summon.Config.SkillShield;
+                hits = summon.Config.SkillMulti > 1 ? summon.Config.SkillMulti : 1;
+                freeze = summon.Config.SkillFreeze;
                 label = "技能";
             }
 
-            if (damage > 0)
+            int totalDamage = 0;
+            for (int h = 0; h < hits && damage > 0; h++)
             {
-                ApplyDamage(owner, foe, damage, false, out int absorbed, events);
+                int dealt = ApplyDamage(owner, foe, damage, pierce, out int absorbed, events);
+                totalDamage += dealt;
             }
             if (poison > 0)
             {
                 foe.PoisonStacks = Math.Min(PoisonMaxStacks, foe.PoisonStacks + poison);
+            }
+            if (shield > 0)
+            {
+                owner.Shield += shield;
+            }
+            if (freeze > 0f)
+            {
+                // 蕴儿的寒冰：冻住对面手牌（按随机一张，不整排冻）
+                ApplyToRandomSlots(foe, -1, 1,
+                    delegate (HandSlot target) { target.FreezeTime = Mathf.Max(target.FreezeTime, freeze); });
             }
 
             BattleEvent ev = new BattleEvent();
@@ -1143,8 +1164,12 @@ public sealed class DeckBattle
             ev.Side = SideOf(owner);
             ev.Slot = -1;
             ev.Card = summon.Config;
-            ev.Value = damage;
-            ev.Text = "「" + summon.Config.Name + "」" + label + " " + damage;
+            ev.Value = totalDamage > 0 ? totalDamage : damage;
+            ev.Text = "「" + summon.Config.Name + "」" + label +
+                (hits > 1 ? " " + hits + " 段" : " " + totalDamage) +
+                (shield > 0 ? " · 护体 +" + shield : "") +
+                (poison > 0 ? " · 毒 +" + poison : "") +
+                (freeze > 0f ? " · 冻 " + freeze.ToString("0.0") + " 秒" : "");
             events.Add(ev);
         }
     }
