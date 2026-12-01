@@ -1000,7 +1000,8 @@ public sealed class RunState
             pool.RemoveAt(pick);
         }
 
-        List<EventOption> options = AllEventOptions();
+        bool canCollectFormation = CharacterId == FormationOwnerId && Formations.Count < FormationIds.Length;
+        List<EventOption> options = AllEventOptions(canCollectFormation);
         for (int i = 0; i < 3 && options.Count > 0; i++)
         {
             int pick = WeightedPick(options);
@@ -1015,9 +1016,17 @@ public sealed class RunState
     /// <summary>百炼台是在哪个时辰开的（同一时辰不重 roll）。</summary>
     public int EventPhaseIndex = -1;
 
-    private static List<EventOption> AllEventOptions()
+    private static List<EventOption> AllEventOptions(bool canCollectFormation)
     {
         List<EventOption> list = new List<EventOption>();
+
+        // 沈欺霜专属：阵图。权重 6 —— 比「锋利 / 淬甲」低一点，
+        // 因为它是「多一门可选」而不是「这张牌立刻变强」，收益要下次布阵才兑现。
+        if (canCollectFormation)
+        {
+            list.Add(MakeOption(EventOptionType.CollectFormation, "阵图",
+                "收录一门还没见过的阵（沈欺霜专属，布阵时可选）", 0, 0, 8));
+        }
 
         // 权重口径（2026-11-26）：「移除牌组 / 无代价提速 / 合成」本身是净赚，
         // 这类选项权重压到 4~5，否则每次开炉都摆到脸上，百炼台就退化成「白嫖台」。
@@ -1152,6 +1161,14 @@ public sealed class RunState
             Deck.Remove(targets[0]);
             BonusHp += 15;
             Notes.Add("百炼：换命「" + targets[0].CardName + "」气血上限 +15");
+        }
+        else if (option.Kind == EventOptionType.CollectFormation)
+        {
+            // 阵图：不选牌，直接收录一门还没见过的阵
+            if (!CollectRandomFormation())
+            {
+                return false;
+            }
         }
         else if (option.Kind == EventOptionType.Transmute)
         {

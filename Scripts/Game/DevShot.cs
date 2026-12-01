@@ -453,6 +453,25 @@ public static class DevShot
             return;
         }
 
+        // --cardtext=<id> 打印一张卡的效果文本（查卡面不显示时用）
+        int cardTextId = ReadIntArg("--cardtext=", 0);
+        if (cardTextId > 0)
+        {
+            CardConfig cc = ConfigManager.GetOne<CardConfig>(cardTextId);
+            if (cc == null)
+            {
+                GD.Print("CARDTEXT 找不到卡 " + cardTextId);
+            }
+            else
+            {
+                GD.Print("CARDTEXT " + cc.Name + " tags=[" + cc.Tags + "] priority=" + cc.PriorityDraw);
+                GD.Print("CARDTEXT 效果文本：" + CardColors.BuildEffectText(cc));
+            }
+            System.Console.Out.Flush();
+            host.GetTree().Quit(0);
+            return;
+        }
+
         // --saverun=1 验阵法是否进存档：开局 → 存档 → 读档 → 比对
         if (ReadIntArg("--saverun=", 0) > 0)
         {

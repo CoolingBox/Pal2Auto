@@ -199,6 +199,12 @@ public static class CardColors
             text += Tag(UiKit.ExposeViolet, "破 " + card.Expose);
         }
 
+        // 阵法位（玄门阵图）：本身没有数值，卡面得说清它干嘛用的
+        if (card.HasTag("FormationSlot"))
+        {
+            text += Tag(UiKit.Gold, "布阵·" + (card.PriorityDraw ? "先发" : "阵图"));
+        }
+
         // 钩子：卡面只放第一条（位置有限），完整列表在 tooltip 里
         List<HookRule> hooks = HookRule.Parse(card.Hooks);
         if (hooks.Count > 0)

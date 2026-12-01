@@ -62,8 +62,31 @@ public sealed class RunCard
 
     // —— 百炼台给的标记 ——
 
-    /// <summary>先发：战斗开始时优先进入起手手牌。</summary>
-    public bool PriorityDraw;
+    /// <summary>
+    /// 先发：战斗开始时优先进入起手手牌。
+    ///
+    /// 读的时候要合并配置表的默认值 —— 卡本身自带先发（如玄门阵图）不该靠着
+    /// 「谁来给它置 true」才生效。`_priorityDraw` 只用来记「百炼台额外给的那一次」，
+    /// 它是 private、不进存档，但能从 cardId 的配置推导回来，所以不丢。
+    /// </summary>
+    public bool PriorityDraw
+    {
+        get
+        {
+            if (_priorityDraw)
+            {
+                return true;
+            }
+            CardConfig cfg = Config;
+            return cfg != null && cfg.PriorityDraw;
+        }
+        set
+        {
+            _priorityDraw = value;
+        }
+    }
+
+    private bool _priorityDraw;
 
     /// <summary>后发：洗牌后沉到抽牌堆底。</summary>
     public bool BottomOfDeck;

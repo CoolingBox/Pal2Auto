@@ -25,6 +25,7 @@ public enum EventOptionType
     Whet,        // 磨砺：蓄势 -0.5 秒（不牺牲数值）
     Vitality,    // 换命：移除该卡，气血上限 +30
     Transcribe,  // 抄录：复制一张同阶同名卡进牌组
+    CollectFormation, // 阵图：收录一门未收集的阵（沈欺霜专属，不选牌）
 }
 
 public sealed class EventOption
