@@ -593,7 +593,8 @@
     "Icon": "item_talisman4",
     "Desc": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
     "BaseId": 145,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "PriorityDraw": true
   },
   {
     "Id": 146,
@@ -2078,7 +2079,8 @@
     "Icon": "item_talisman5",
     "Desc": "布下火阵，整场不散：此后每一刀都带火，阵中人一直露着破绽。",
     "MinTier": "Silver",
-    "BaseId": 71
+    "BaseId": 71,
+    "PriorityDraw": true
   },
   {
     "Id": 1073,
@@ -2092,7 +2094,8 @@
     "Icon": "item_talisman3",
     "Desc": "布下风阵：此后每出一手，阵中最慢的那张牌就被风推快一秒。",
     "MinTier": "Silver",
-    "BaseId": 73
+    "BaseId": 73,
+    "PriorityDraw": true
   },
   {
     "Id": 1074,
@@ -2107,7 +2110,8 @@
     "Icon": "item_talisman7",
     "Desc": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
     "MinTier": "Silver",
-    "BaseId": 74
+    "BaseId": 74,
+    "PriorityDraw": true
   },
   {
     "Id": 1075,
@@ -2121,7 +2125,8 @@
     "Icon": "item_talisman_guard",
     "Desc": "布下土阵：厚土在下，站得稳，扛得住。",
     "MinTier": "Silver",
-    "BaseId": 75
+    "BaseId": 75,
+    "PriorityDraw": true
   },
   {
     "Id": 1077,
@@ -2136,7 +2141,8 @@
     "Icon": "item_talisman8",
     "Desc": "仙霞秘传的天师阵：攻守同修，五灵归一。布一次，整场都在。",
     "MinTier": "Silver",
-    "BaseId": 77
+    "BaseId": 77,
+    "PriorityDraw": true
   },
   {
     "Id": 1078,
@@ -2692,7 +2698,8 @@
     "Icon": "item_talisman4",
     "Desc": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
     "BaseId": 145,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "PriorityDraw": true
   },
   {
     "Id": 1146,
@@ -5000,7 +5007,8 @@
     "Icon": "item_talisman5",
     "Desc": "布下火阵，整场不散：此后每一刀都带火，阵中人一直露着破绽。",
     "MinTier": "Gold",
-    "BaseId": 71
+    "BaseId": 71,
+    "PriorityDraw": true
   },
   {
     "Id": 2072,
@@ -5015,7 +5023,8 @@
     "Icon": "item_talisman6",
     "Desc": "布下冰阵：此后每一次冰冻都多冻半秒，阵中人刚缓过来又被按住。",
     "MinTier": "Gold",
-    "BaseId": 72
+    "BaseId": 72,
+    "PriorityDraw": true
   },
   {
     "Id": 2073,
@@ -5029,7 +5038,8 @@
     "Icon": "item_talisman3",
     "Desc": "布下风阵：此后每出一手，阵中最慢的那张牌就被风推快一秒。",
     "MinTier": "Gold",
-    "BaseId": 73
+    "BaseId": 73,
+    "PriorityDraw": true
   },
   {
     "Id": 2074,
@@ -5044,7 +5054,8 @@
     "Icon": "item_talisman7",
     "Desc": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
     "MinTier": "Gold",
-    "BaseId": 74
+    "BaseId": 74,
+    "PriorityDraw": true
   },
   {
     "Id": 2075,
@@ -5058,7 +5069,8 @@
     "Icon": "item_talisman_guard",
     "Desc": "布下土阵：厚土在下，站得稳，扛得住。",
     "MinTier": "Gold",
-    "BaseId": 75
+    "BaseId": 75,
+    "PriorityDraw": true
   },
   {
     "Id": 2076,
@@ -5074,7 +5086,8 @@
     "Icon": "item_talisman_guard",
     "Desc": "布下金刚阵：佛门护法之阵，己身不坏，敌身自露。",
     "MinTier": "Gold",
-    "BaseId": 76
+    "BaseId": 76,
+    "PriorityDraw": true
   },
   {
     "Id": 2077,
@@ -5089,7 +5102,8 @@
     "Icon": "item_talisman8",
     "Desc": "仙霞秘传的天师阵：攻守同修，五灵归一。布一次，整场都在。",
     "MinTier": "Gold",
-    "BaseId": 77
+    "BaseId": 77,
+    "PriorityDraw": true
   },
   {
     "Id": 2078,
@@ -5903,7 +5917,8 @@
     "Icon": "item_talisman4",
     "Desc": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
     "BaseId": 145,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "PriorityDraw": true
   },
   {
     "Id": 2146,
@@ -8756,7 +8771,8 @@
     "Icon": "item_talisman5",
     "Desc": "布下火阵，整场不散：此后每一刀都带火，阵中人一直露着破绽。",
     "MinTier": "Diamond",
-    "BaseId": 71
+    "BaseId": 71,
+    "PriorityDraw": true
   },
   {
     "Id": 3072,
@@ -8771,7 +8787,8 @@
     "Icon": "item_talisman6",
     "Desc": "布下冰阵：此后每一次冰冻都多冻半秒，阵中人刚缓过来又被按住。",
     "MinTier": "Diamond",
-    "BaseId": 72
+    "BaseId": 72,
+    "PriorityDraw": true
   },
   {
     "Id": 3073,
@@ -8785,7 +8802,8 @@
     "Icon": "item_talisman3",
     "Desc": "布下风阵：此后每出一手，阵中最慢的那张牌就被风推快一秒。",
     "MinTier": "Diamond",
-    "BaseId": 73
+    "BaseId": 73,
+    "PriorityDraw": true
   },
   {
     "Id": 3074,
@@ -8800,7 +8818,8 @@
     "Icon": "item_talisman7",
     "Desc": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
     "MinTier": "Diamond",
-    "BaseId": 74
+    "BaseId": 74,
+    "PriorityDraw": true
   },
   {
     "Id": 3075,
@@ -8814,7 +8833,8 @@
     "Icon": "item_talisman_guard",
     "Desc": "布下土阵：厚土在下，站得稳，扛得住。",
     "MinTier": "Diamond",
-    "BaseId": 75
+    "BaseId": 75,
+    "PriorityDraw": true
   },
   {
     "Id": 3076,
@@ -8830,7 +8850,8 @@
     "Icon": "item_talisman_guard",
     "Desc": "布下金刚阵：佛门护法之阵，己身不坏，敌身自露。",
     "MinTier": "Diamond",
-    "BaseId": 76
+    "BaseId": 76,
+    "PriorityDraw": true
   },
   {
     "Id": 3077,
@@ -8845,7 +8866,8 @@
     "Icon": "item_talisman8",
     "Desc": "仙霞秘传的天师阵：攻守同修，五灵归一。布一次，整场都在。",
     "MinTier": "Diamond",
-    "BaseId": 77
+    "BaseId": 77,
+    "PriorityDraw": true
   },
   {
     "Id": 3078,
@@ -9744,7 +9766,8 @@
     "Icon": "item_talisman4",
     "Desc": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
     "BaseId": 145,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "PriorityDraw": true
   },
   {
     "Id": 3146,

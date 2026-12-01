@@ -936,23 +936,34 @@ public sealed class DeckBattle
         if (card.Aura)
         {
             // 光环：效果永久化，牌消失但**不占位**（补抽照常）
-            owner.AuraDamage += card.Damage + card.Spell;
-            owner.AuraShield += card.Shield;
-            if (card.Expose > 0)
+            //
+            // 阵法走另一条路：先进 PlantFormation（它会先撤掉上一个阵），
+            // 不能在这里再累加一次，否则「布一个阵」会拿到双份。
+            bool isFormation = card.HasTag("Formation") && ReferenceEquals(owner, Player);
+            if (isFormation)
             {
-                // 阵法类的「破绽」是布在对方阵地上的：对方常驻露破绽
-                FighterState exposed = card.Scope == TimingScope.Self ? owner : foe;
-                exposed.AuraExpose += card.Expose;
+                PlantFormation(card);
             }
-            if (card.FreezeTime > 0f)
+            else
             {
-                // 冰阵：此后所有冰冻都多冻这么久
-                owner.AuraFreezeBonus += card.FreezeTime;
-            }
-            if (card.HasteTime > 0f)
-            {
-                // 风阵：此后每打一张牌，给场上另一张牌减这么多冷却
-                owner.AuraHasteOnPlay += card.HasteTime;
+                owner.AuraDamage += card.Damage + card.Spell;
+                owner.AuraShield += card.Shield;
+                if (card.Expose > 0)
+                {
+                    // 阵法类的「破绽」是布在对方阵地上的：对方常驻露破绽
+                    FighterState exposed = card.Scope == TimingScope.Self ? owner : foe;
+                    exposed.AuraExpose += card.Expose;
+                }
+                if (card.FreezeTime > 0f)
+                {
+                    // 冰阵：此后所有冰冻都多冻这么久
+                    owner.AuraFreezeBonus += card.FreezeTime;
+                }
+                if (card.HasteTime > 0f)
+                {
+                    // 风阵：此后每打一张牌，给场上另一张牌减这么多冷却
+                    owner.AuraHasteOnPlay += card.HasteTime;
+                }
             }
 
             HookRunner.Register(owner, card);
@@ -995,12 +1006,23 @@ public sealed class DeckBattle
     /// 开局布阵：把当前激活的阵直接按光环登记到玩家身上 —— 不占手牌、不用打出、抽不到也不失效。
     /// 这是阵法与普通光环卡的区别：卡要打出来才生效，阵是进场就布好的。
     /// </summary>
+    /// <summary>当前布下的阵（阵法**互斥**：布新的先撤旧的）。</summary>
+    private CardConfig _plantedFormation;
+
+    /// <summary>
+    /// 布阵。阵法卡打出时走这里 —— 先把上一个阵的贡献全部减掉，再加新的。
+    ///
+    /// 注意：这里不加 `Hooks`（钩子登记在 PlayCard 的 Aura 分支统一做），
+    /// 否则换阵时旧阵的钩子会一直留在 ActiveHooks 里，永远撤不掉。
+    /// </summary>
     public void PlantFormation(CardConfig formation)
     {
         if (formation == null || Player == null)
         {
             return;
         }
+
+        RevertFormation();
 
         Player.AuraDamage += formation.Damage + formation.Spell;
         Player.AuraShield += formation.Shield;
@@ -1009,11 +1031,39 @@ public sealed class DeckBattle
 
         if (formation.Expose > 0)
         {
-            // 阵法类的破绽布在对面阵地上
             Enemy.AuraExpose += formation.Expose;
         }
 
-        HookRunner.Register(Player, formation);
+        _plantedFormation = formation;
+    }
+
+    /// <summary>撤掉当前布下的阵：把它的贡献按原值减回去。</summary>
+    private void RevertFormation()
+    {
+        if (_plantedFormation == null)
+        {
+            return;
+        }
+
+        Player.AuraDamage -= _plantedFormation.Damage + _plantedFormation.Spell;
+        Player.AuraShield -= _plantedFormation.Shield;
+        Player.AuraFreezeBonus -= _plantedFormation.FreezeTime;
+        Player.AuraHasteOnPlay -= _plantedFormation.HasteTime;
+        if (_plantedFormation.Expose > 0)
+        {
+            Enemy.AuraExpose -= _plantedFormation.Expose;
+        }
+
+        // 钩子也要一起撤：按来源卡名把这条阵的钩子摘掉
+        for (int i = Player.ActiveHooks.Count - 1; i >= 0; i--)
+        {
+            if (Player.ActiveHooks[i].SourceName == _plantedFormation.Name)
+            {
+                Player.ActiveHooks.RemoveAt(i);
+            }
+        }
+
+        _plantedFormation = null;
     }
 
     /// <summary>
