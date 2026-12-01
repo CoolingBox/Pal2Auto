@@ -1351,7 +1351,7 @@
     "Tags": "Dart,Physical,Pierce,Fast",
     "MinTier": "Silver",
     "BaseId": 6,
-    "Hooks": "SelfHit|Poison,1"
+    "Hooks": "SelfHit|Damage,3"
   },
   {
     "Id": 1007,
@@ -1923,7 +1923,7 @@
     "MinTier": "Silver",
     "Master": 1,
     "BaseId": 53,
-    "Hooks": "SelfHit|Poison,1"
+    "Hooks": "SelfHit|Damage,3"
   },
   {
     "Id": 1056,
@@ -4134,7 +4134,7 @@
     "Tags": "Dart,Physical,Pierce,Fast",
     "MinTier": "Gold",
     "BaseId": 6,
-    "Hooks": "SelfHit|Poison,1;SelfHit|Damage,3"
+    "Hooks": "SelfHit|Damage,3;SelfHit|Damage,3"
   },
   {
     "Id": 2007,
@@ -4776,7 +4776,7 @@
     "MinTier": "Gold",
     "Master": 1,
     "BaseId": 53,
-    "Hooks": "SelfHit|Poison,1;SelfHit|Damage,4"
+    "Hooks": "SelfHit|Damage,3;SelfHit|Damage,4"
   },
   {
     "Id": 2054,
@@ -7846,7 +7846,7 @@
     "Tags": "Dart,Physical,Pierce,Fast",
     "MinTier": "Diamond",
     "BaseId": 6,
-    "Hooks": "SelfHit|Poison,2;SelfHit|Damage,4"
+    "Hooks": "SelfHit|Damage,5;SelfHit|Damage,4"
   },
   {
     "Id": 3007,
@@ -8504,7 +8504,7 @@
     "MinTier": "Diamond",
     "Master": 1,
     "BaseId": 53,
-    "Hooks": "SelfHit|Poison,2;SelfHit|Damage,5"
+    "Hooks": "SelfHit|Damage,4;SelfHit|Damage,5"
   },
   {
     "Id": 3054,
