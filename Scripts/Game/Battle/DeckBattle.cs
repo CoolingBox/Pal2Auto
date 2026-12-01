@@ -151,6 +151,35 @@ public sealed class HandSlot
     }
 }
 
+/// <summary>
+/// 场上的一只御灵。占**专属卡槽**，不占玩家手牌位。
+///
+/// 三档行为按「蓄能满 → 转盘」推进：普攻 75% / 技能 25%，
+/// 累计出手到阈值（4~6 次）必放绝技，放完归零。
+/// 阈值与已用次数都存在 RunState 里跨战斗保留，场上这份只是本场的进度条。
+/// </summary>
+public sealed class SummonState
+{
+    public CardConfig Config;
+    /// <summary>蓄能进度（秒），满 ChargeMax 就转一次盘。</summary>
+    public float Charge;
+    /// <summary>满蓄能需要的秒数。</summary>
+    public float ChargeMax = 3.0f;
+    /// <summary>本场已经出手几次（含普攻与技能，绝技不计）。</summary>
+    public int Used;
+    /// <summary>放绝技所需的出手次数（4~6）。</summary>
+    public int UltimateAt = 5;
+
+    public int UltimateLeft
+    {
+        get
+        {
+            int left = UltimateAt - Used;
+            return left < 0 ? 0 : left;
+        }
+    }
+}
+
 public sealed class FighterState
 {
     public string Name = "";
@@ -187,6 +216,9 @@ public sealed class FighterState
     public bool InHook;
     /// <summary>是不是玩家方（派发事件时要用）。</summary>
     public bool IsPlayer;
+
+    /// <summary>场上的御灵（最多 MaxSummons 只，超了顶掉最老的）。</summary>
+    public List<SummonState> Summons = new List<SummonState>();
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -581,6 +613,10 @@ public sealed class DeckBattle
         // 排队中的钩子按间隔放行（限流见 HookRunner.MinInterval）
         HookRunner.Tick(Player, Enemy, events);
         HookRunner.Tick(Enemy, Player, events);
+
+        // 御灵：蓄能满就出手
+        TickSummons(Player, Enemy, dt, events);
+        TickSummons(Enemy, Player, dt, events);
 
         CheckEnd(events);
         return events;
@@ -992,6 +1028,21 @@ public sealed class DeckBattle
             HasteAnotherSlot(owner, slot, owner.AuraHasteOnPlay, events);
         }
 
+        if (card.HasTag("Summon"))
+        {
+            // 御灵卡：打出即召唤，不进弃牌堆（灵留场，卡本身是一次性的）
+            int usedBefore = 0;
+            int ultimateAt = 4 + _rng.Next(3);
+            if (ReferenceEquals(owner, Player) && RunManager.Instance != null &&
+                RunManager.Instance.Current != null)
+            {
+                RunState run = RunManager.Instance.Current;
+                usedBefore = run.SummonUsed(card.BaseId);
+                ultimateAt = run.SummonUltimateAt(card.BaseId);
+            }
+            Summon(owner, card, usedBefore, ultimateAt);
+        }
+
         // 钩子：自己出牌 / 敌方出牌
         HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
         HookRunner.Dispatch(foe, owner, HookType.EnemyPlay, 0, events);
@@ -1011,6 +1062,91 @@ public sealed class DeckBattle
         handSlot.SlowTime = 0f;
         handSlot.FreezeTime = 0f;
         handSlot.RefillCooldown = RefillPerPlay * times;
+    }
+
+    /// <summary>场上最多几只御灵（第 3 只顶掉最老的）。</summary>
+    public const int MaxSummons = 2;
+
+    /// <summary>蓄能满后出普攻的概率，其余出技能。</summary>
+    public const float NormalAttackChance = 0.75f;
+
+    /// <summary>召唤一只御灵上场。超过上限时顶掉最早的那只。</summary>
+    public void Summon(FighterState owner, CardConfig spirit, int usedBefore, int ultimateAt)
+    {
+        if (owner == null || spirit == null)
+        {
+            return;
+        }
+
+        if (owner.Summons.Count >= MaxSummons)
+        {
+            owner.Summons.RemoveAt(0);
+        }
+
+        SummonState summon = new SummonState();
+        summon.Config = spirit;
+        summon.Used = usedBefore;
+        summon.UltimateAt = ultimateAt < 4 ? 4 : (ultimateAt > 6 ? 6 : ultimateAt);
+        owner.Summons.Add(summon);
+    }
+
+    /// <summary>推进所有御灵的蓄能，满了就转盘出手。</summary>
+    private void TickSummons(FighterState owner, FighterState foe, float dt, List<BattleEvent> events)
+    {
+        if (owner.Summons.Count == 0 || owner.Dead)
+        {
+            return;
+        }
+
+        for (int i = 0; i < owner.Summons.Count; i++)
+        {
+            SummonState summon = owner.Summons[i];
+            summon.Charge += dt;
+            if (summon.Charge < summon.ChargeMax)
+            {
+                continue;
+            }
+            summon.Charge -= summon.ChargeMax;
+
+            summon.Used++;
+            bool ultimate = summon.Used >= summon.UltimateAt;
+            bool skill = !ultimate && _rng.NextDouble() < (1.0 - NormalAttackChance);
+
+            int damage = summon.Config.NormalDamage;
+            int poison = 0;
+            string label = "普攻";
+            if (ultimate)
+            {
+                damage = summon.Config.UltimateDamage;
+                poison = summon.Config.UltimatePoison;
+                label = "绝技";
+                summon.Used = 0;
+            }
+            else if (skill)
+            {
+                damage = summon.Config.SkillDamage;
+                poison = summon.Config.SkillPoison;
+                label = "技能";
+            }
+
+            if (damage > 0)
+            {
+                ApplyDamage(owner, foe, damage, false, out int absorbed, events);
+            }
+            if (poison > 0)
+            {
+                foe.PoisonStacks = Math.Min(PoisonMaxStacks, foe.PoisonStacks + poison);
+            }
+
+            BattleEvent ev = new BattleEvent();
+            ev.Kind = BattleEventType.Damage;
+            ev.Side = SideOf(owner);
+            ev.Slot = -1;
+            ev.Card = summon.Config;
+            ev.Value = damage;
+            ev.Text = "「" + summon.Config.Name + "」" + label + " " + damage;
+            events.Add(ev);
+        }
     }
 
     /// <summary>
@@ -1774,6 +1910,20 @@ public sealed class DeckBattle
 
         HookRunner.Dispatch(Player, Enemy, HookType.BattleEnd, 0, events);
         HookRunner.Dispatch(Enemy, Player, HookType.BattleEnd, 0, events);
+
+        // 御灵进度写回（跨战斗保留）：放完绝技已归零的也一并写回
+        RunState finishRun = RunManager.Instance != null ? RunManager.Instance.Current : null;
+        if (finishRun != null)
+        {
+            for (int i = 0; i < Player.Summons.Count; i++)
+            {
+                SummonState summon = Player.Summons[i];
+                if (summon.Config != null)
+                {
+                    finishRun.RecordSummonProgress(summon.Config.BaseId, summon.Used);
+                }
+            }
+        }
 
         // 平局一律判玩家赢（2026-11-25 用户定，不限于力歇）：两种情况算平
         //   ① 时间到、双方都还活着且残血比例相同 → 让玩家过

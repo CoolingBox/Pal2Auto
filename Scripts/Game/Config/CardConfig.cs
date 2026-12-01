@@ -151,6 +151,18 @@ public class CardConfig : BaseConfig
     /// </summary>
     public CardDelta BattleDelta;
 
+    // —— 御灵三档（仅御灵卡用，其他卡为 0）——
+    /// <summary>普攻伤害（蓄能满时 75% 概率）。</summary>
+    public int NormalDamage;
+    /// <summary>技能伤害（蓄能满时 25% 概率）。</summary>
+    public int SkillDamage;
+    /// <summary>绝技伤害（累计出手 4~6 次后必定释放）。</summary>
+    public int UltimateDamage;
+    /// <summary>技能的附毒层数。</summary>
+    public int SkillPoison;
+    /// <summary>绝技的附毒层数。</summary>
+    public int UltimatePoison;
+
     /// <summary>
     /// 钩子声明，形如 `"SelfHit|Poison,1;SelfPlay|Shield,2"`。
     /// 只有光环牌（`Aura`）会被登记成常驻钩子；普通牌的钩子在其打出去后随牌离场。

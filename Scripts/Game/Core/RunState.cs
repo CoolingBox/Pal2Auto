@@ -375,6 +375,43 @@ public sealed class RunState
     /// <summary>当前布下的那一个（0 = 未布阵）。**互斥**：布新阵即撤旧阵。</summary>
     public int ActiveFormation;
 
+    // —— 御灵进度（跨战斗保留）——
+    /// <summary>灵 id → 已出手次数（普攻+技能，放绝技后归零）。</summary>
+    public Dictionary<int, int> SummonUsedCounts = new Dictionary<int, int>();
+
+    /// <summary>灵 id → 绝技阈值（4~6，首次召唤时随机定，之后固定）。</summary>
+    public Dictionary<int, int> SummonUltimateThresholds = new Dictionary<int, int>();
+
+    /// <summary>灵的已出手次数（跨战斗）。</summary>
+    public int SummonUsed(int spiritId)
+    {
+        int used;
+        if (SummonUsedCounts.TryGetValue(spiritId, out used))
+        {
+            return used;
+        }
+        return 0;
+    }
+
+    /// <summary>灵的绝技阈值；没定过就随机一个 4~6 并存下来。</summary>
+    public int SummonUltimateAt(int spiritId)
+    {
+        int at;
+        if (SummonUltimateThresholds.TryGetValue(spiritId, out at))
+        {
+            return at;
+        }
+        at = 4 + Rng.Next(3);
+        SummonUltimateThresholds[spiritId] = at;
+        return at;
+    }
+
+    /// <summary>战斗结束时写回灵的出手进度（放绝技后归零的那次也一并写回）。</summary>
+    public void RecordSummonProgress(int spiritId, int used)
+    {
+        SummonUsedCounts[spiritId] = used;
+    }
+
     /// <summary>整局常驻的一局内钩子（牌组里带 RunHook 的卡登记来的）。</summary>
     public List<RunHookRunner.ActiveRunHook> ActiveRunHooks = new List<RunHookRunner.ActiveRunHook>();
 
