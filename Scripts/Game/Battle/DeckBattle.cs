@@ -219,6 +219,23 @@ public sealed class FighterState
 
     /// <summary>场上的御灵（最多 MaxSummons 只，超了顶掉最老的）。</summary>
     public List<SummonState> Summons = new List<SummonState>();
+
+    /// <summary>
+    /// 本场每张卡打出了几次（按卡 id 记）。
+    /// 掌法系的战斗内成长读它：同一张掌法打得越多，这一场它越强。
+    /// 只算本场，下场重置 —— 这正是「掌法是战斗内的，刀法是局内的」的分野。
+    /// </summary>
+    public Dictionary<int, int> PlayCounts = new Dictionary<int, int>();
+
+    public int PlaysOf(int cardId)
+    {
+        int count;
+        if (PlayCounts.TryGetValue(cardId, out count))
+        {
+            return count;
+        }
+        return 0;
+    }
     /// <summary>这一方的跳间计时器。</summary>
     public float FatigueTimer;
 
@@ -1044,6 +1061,9 @@ public sealed class DeckBattle
         }
 
         // 钩子：自己出牌 / 敌方出牌
+        int playsSoFar = owner.PlaysOf(card.Id);
+        owner.PlayCounts[card.Id] = playsSoFar + 1;
+
         HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
         HookRunner.Dispatch(foe, owner, HookType.EnemyPlay, 0, events);
 
@@ -1069,6 +1089,12 @@ public sealed class DeckBattle
         // 位置刚空就被新牌填上，看起来手牌从来没少过，玩家感知不到「这张牌离开了手牌」。
         handSlot.RefillCooldown = RefillPerPlay * times;
     }
+
+    /// <summary>掌法本场打出到这个次数之后，蓄势 -1 秒（「熟能生巧」）。</summary>
+    public const int PalmSpeedUpAt = 6;
+
+    /// <summary>掌法成长封顶次数（超过就不再变强，仍可继续减蓄势）。</summary>
+    public const int PalmMaxStacks = 5;
 
     /// <summary>场上最多几只御灵（第 3 只顶掉最老的）。</summary>
     public const int MaxSummons = 2;
@@ -1371,7 +1397,17 @@ public sealed class DeckBattle
         {
             int absorbed;
             bool pierce = card.IgnoreShield || card.HasKeyword(CardKeyword.Pierce);
-            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage, pierce, out absorbed, events);
+            // 掌法：本场每打出过一次多 2 点，但**封顶 5 次**（+10）。
+            // 不封顶的话，8 张同名掌法共享同一个计数，第 10 次出手就是 +20，
+            // 实测 8 张穿云裂石 14.7 秒打穿 400 血 —— 滚得太快，成了「越打越无敌」。
+            int palmStacks = card.HasTag("Palm") ? owner.PlaysOf(card.Id) : 0;
+            if (palmStacks > PalmMaxStacks)
+            {
+                palmStacks = PalmMaxStacks;
+            }
+            int palmGrowth = palmStacks * 2;
+            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage + palmGrowth,
+                pierce, out absorbed, events);
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
 
@@ -1822,6 +1858,11 @@ public sealed class DeckBattle
             }
         }
         handSlot.CountdownMax = card.Countdown;
+        if (card.HasTag("Palm") && owner.PlaysOf(card.Id) >= PalmSpeedUpAt)
+        {
+            // 掌法打到第 6 次，架已经熟透了：之后抽到的动作更快
+            handSlot.CountdownMax = Mathf.Max(1.0f, handSlot.CountdownMax - 1.0f);
+        }
         handSlot.Countdown = card.Countdown;
 
         BattleEvent draw = new BattleEvent();

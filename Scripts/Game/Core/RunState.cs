@@ -450,6 +450,31 @@ public sealed class RunState
         }
     }
 
+    /// <summary>
+    /// 刀法系的局内成长：每赢一场，牌组里的刀法各 +1 伤害。
+    ///
+    /// 和掌法（战斗内越打越强）正好相反 —— 刀法是「一局都在变强，每场开头就带着上一场的积累」。
+    /// 两条线的分野是刻意的：掌法奖励「这一场打得久」，刀法奖励「这一局走得远」。
+    /// </summary>
+    public void GainSaberGrowth()
+    {
+        int grown = 0;
+        for (int i = 0; i < Deck.Count; i++)
+        {
+            CardConfig cfg = Deck[i].Config;
+            if (cfg == null || !cfg.HasTag("SaberArt"))
+            {
+                continue;
+            }
+            Deck[i].Local.Damage += 1;
+            grown++;
+        }
+        if (grown > 0)
+        {
+            Notes.Add("刀法磨砺：牌组里 " + grown + " 张刀法伤害 +1");
+        }
+    }
+
     /// <summary>随机收录一个还没收集的阵。全收齐了返回 false。</summary>
     public bool CollectRandomFormation()
     {

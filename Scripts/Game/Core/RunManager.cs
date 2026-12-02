@@ -209,6 +209,9 @@ public sealed class RunManager : Singleton<RunManager>
             Current.GainExperience(exp);
             Current.Notes.Add("遭遇胜利（" + RunState.TierName(Current.EncounterTier) + "）：+" +
                 reward + " 银两，阅历 +" + exp);
+
+            // 刀法系局内成长：每赢一场，牌组里的刀各 +1 伤
+            Current.GainSaberGrowth();
             return;
         }
 
