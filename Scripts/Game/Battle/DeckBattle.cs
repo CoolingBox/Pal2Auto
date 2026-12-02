@@ -1181,6 +1181,12 @@ public sealed class DeckBattle
     /// <summary>当前布下的阵（阵法**互斥**：布新的先撤旧的）。</summary>
     private CardConfig _plantedFormation;
 
+    /// <summary>当前布下的阵（UI 用；没布时为 null）。</summary>
+    public CardConfig PlantedFormation
+    {
+        get { return _plantedFormation; }
+    }
+
     /// <summary>
     /// 玩家选中的阵（局内按钮切换的那个）。打出「玄门阵图」时布的是它。
     /// 0 表示没选，退回聚灵阵。

@@ -179,6 +179,7 @@ public class BattlePanel : BasePanel
         BuildPlayerBlock();
         BuildPiles();
         BuildSummonBar();
+        BuildFormationSlot();
         BuildLogDrawer();
         BuildLogToggle();
         BuildResultOverlay();
@@ -194,6 +195,83 @@ public class BattlePanel : BasePanel
     private Label[] _summonNames;
     private ProgressBar[] _summonBars;
     private Label[] _summonCounters;
+
+    // —————————————————————————— 阵法（沈欺霜专属） ——————————————————————————
+
+    private Panel _formationBox;
+    private Label _formationName;
+    private Label _formationState;
+
+    /// <summary>
+    /// 阵法的专属卡槽（左下角，御灵槽上方）。显示「当前布的是哪个阵、布没布」——
+    /// 以前这些信息只在战斗记录里翻得到，玩家打完一场都想不起来自己布了什么。
+    /// </summary>
+    private void BuildFormationSlot()
+    {
+        _formationBox = new Panel();
+        _formationBox.Position = new Vector2(8f, 228f);
+        _formationBox.Size = new Vector2(124f, 50f);
+        _formationBox.AddThemeStyleboxOverride("panel",
+            UiKit.Box(new Color(0.10f, 0.09f, 0.075f, 0.9f), new Color(0.30f, 0.25f, 0.18f), 1, 2));
+        _formationBox.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _formationBox.Visible = false;
+        _root.AddChild(_formationBox);
+
+        Label caption = UiKit.MakeLabel("阵", 10, UiKit.PaperDim);
+        UiKit.Place(caption, 6f, 2f, 20f, 14f, HorizontalAlignment.Left);
+        _formationBox.AddChild(caption);
+
+        _formationName = UiKit.MakeLabel("", 12, UiKit.Gold);
+        UiKit.Place(_formationName, 22f, 2f, 96f, 16f, HorizontalAlignment.Left);
+        _formationBox.AddChild(_formationName);
+
+        _formationState = UiKit.MakeLabel("", 10, UiKit.PaperDim);
+        UiKit.Place(_formationState, 6f, 22f, 112f, 34f, HorizontalAlignment.Left);
+        _formationState.AutowrapMode = TextServer.AutowrapMode.Arbitrary;
+        _formationState.Position = new Vector2(6f, 20f);
+        _formationState.Size = new Vector2(112f, 24f);
+        _formationBox.AddChild(_formationState);
+    }
+
+    /// <summary>刷新阵法槽：选了哪个阵 + 本场布没布。</summary>
+    private void RefreshFormationSlot()
+    {
+        if (_formationBox == null || _battle == null)
+        {
+            return;
+        }
+
+        RunManager mgr = RunManager.Instance;
+        RunState run = mgr != null ? mgr.Current : null;
+        bool isShen = run != null && run.CharacterId == RunState.FormationOwnerId;
+        _formationBox.Visible = isShen;
+        if (!isShen)
+        {
+            return;
+        }
+
+        CardConfig planted = _battle.PlantedFormation;
+        if (planted != null)
+        {
+            _formationName.Text = planted.Name;
+            _formationState.Text = "已布下";
+            _formationState.AddThemeColorOverride("font_color", UiKit.Gold);
+            return;
+        }
+
+        // 还没布：显示「道中选的那个」，提醒玩家打阵图
+        if (run.ActiveFormation == 0)
+        {
+            _formationName.Text = "未选";
+            _formationState.Text = "点右下「阵 法」选一门";
+        }
+        else
+        {
+            _formationName.Text = RunState.FormationName(run.ActiveFormation);
+            _formationState.Text = "待布 · 打出阵图";
+        }
+        _formationState.AddThemeColorOverride("font_color", UiKit.PaperDim);
+    }
 
     /// <summary>
     /// 御灵的专属卡槽（右下角竖排两只）。**不占手牌位** ——
@@ -803,6 +881,7 @@ public class BattlePanel : BasePanel
         SyncCards();
         RefreshStatus();
         RefreshSummonBar();
+        RefreshFormationSlot();
         AddLogLine("开局：双方各抽 " + DeckBattle.HandBase + " 张（我方抽牌堆 " + deck.Count +
                    " 张），倒计时归零自动出手");
         RefreshLogView();
@@ -855,6 +934,7 @@ public class BattlePanel : BasePanel
         SyncCards();
         RefreshStatus();
         RefreshSummonBar();
+        RefreshFormationSlot();
 
         // 统计页要跟着打斗走，但每帧重建富文本太重，限到 4 次/秒
         if (_showLog && _showStats)
