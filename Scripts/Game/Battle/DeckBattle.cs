@@ -1061,7 +1061,11 @@ public sealed class DeckBattle
         handSlot.HasteTime = 0f;
         handSlot.SlowTime = 0f;
         handSlot.FreezeTime = 0f;
-        handSlot.RefillCooldown = RefillPerPlay * times;
+
+        // 御灵卡与阵图：它们占的是普通手牌位，打出后位置要立刻让出来 ——
+        // 走 0.25 秒冷却的话，手里会一直压着一个「已经用掉的位置」。
+        bool slotFreesNow = card.HasTag("Summon") || card.HasTag("FormationSlot");
+        handSlot.RefillCooldown = slotFreesNow ? 0.01f : RefillPerPlay * times;
     }
 
     /// <summary>场上最多几只御灵（第 3 只顶掉最老的）。</summary>
