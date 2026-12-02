@@ -253,23 +253,18 @@ public class BattlePanel : BasePanel
         CardConfig planted = _battle.PlantedFormation;
         if (planted != null)
         {
+            _formationName.AddThemeColorOverride("font_color", UiKit.Gold);
             _formationName.Text = planted.Name;
             _formationState.Text = "已布下";
             _formationState.AddThemeColorOverride("font_color", UiKit.Gold);
             return;
         }
 
-        // 还没布：显示「道中选的那个」，提醒玩家打阵图
-        if (run.ActiveFormation == 0)
-        {
-            _formationName.Text = "未选";
-            _formationState.Text = "点右下「阵 法」选一门";
-        }
-        else
-        {
-            _formationName.Text = RunState.FormationName(run.ActiveFormation);
-            _formationState.Text = "待布 · 打出阵图";
-        }
+        // 还没布：空槽。打出的那一刻才「进入」这个槽（这和御灵同一套规则：
+        // 牌上手时占的是普通手牌位，释放过一次才落到专属槽里）
+        _formationName.Text = "空　槽";
+        _formationName.AddThemeColorOverride("font_color", UiKit.Dim);
+        _formationState.Text = "打出玄门阵图即布下";
         _formationState.AddThemeColorOverride("font_color", UiKit.PaperDim);
     }
 
@@ -346,15 +341,32 @@ public class BattlePanel : BasePanel
             return;
         }
 
+        RunManager sm = RunManager.Instance;
+        RunState sr = sm != null ? sm.Current : null;
+        bool showSummons = sr == null || sr.CharacterId == 4;   // 李忆如
+        for (int i = 0; i < DeckBattle.MaxSummons; i++)
+        {
+            _summonBoxes[i].Visible = showSummons;
+        }
+        if (!showSummons)
+        {
+            return;
+        }
+
         List<SummonState> summons = _battle.Player.Summons;
         for (int i = 0; i < DeckBattle.MaxSummons; i++)
         {
             bool has = i < summons.Count;
-            _summonBoxes[i].Visible = has;
+            _summonBoxes[i].Visible = true;   // 空槽也留着：玩家要能看到「这里还能放一只」
             if (!has)
             {
+                _summonNames[i].Text = "空　槽";
+                _summonNames[i].AddThemeColorOverride("font_color", UiKit.Dim);
+                _summonBars[i].Value = 0.0;
+                _summonCounters[i].Text = "打出御灵卡上场";
                 continue;
             }
+            _summonNames[i].AddThemeColorOverride("font_color", UiKit.Gold);
 
             SummonState summon = summons[i];
             _summonNames[i].Text = summon.Config != null ? summon.Config.Name : "御灵";
