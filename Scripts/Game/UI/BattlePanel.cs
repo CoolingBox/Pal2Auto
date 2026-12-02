@@ -208,12 +208,12 @@ public class BattlePanel : BasePanel
 
         for (int i = 0; i < DeckBattle.MaxSummons; i++)
         {
-            float x = W - 176f;
-            float y = 296f + i * 76f;
+            float x = 8f;
+            float y = 372f + i * 62f;
 
             Panel box = new Panel();
             box.Position = new Vector2(x, y);
-            box.Size = new Vector2(164f, 70f);
+            box.Size = new Vector2(124f, 56f);
             box.AddThemeStyleboxOverride("panel",
                 UiKit.Box(new Color(0.10f, 0.09f, 0.075f, 0.9f), new Color(0.30f, 0.25f, 0.18f), 1, 2));
             box.MouseFilter = Control.MouseFilterEnum.Ignore;
@@ -221,24 +221,40 @@ public class BattlePanel : BasePanel
             _root.AddChild(box);
             _summonBoxes[i] = box;
 
-            Label name = UiKit.MakeLabel("", 13, UiKit.Gold);
-            UiKit.Place(name, 8f, 4f, 148f, 18f, HorizontalAlignment.Left);
+            Label name = UiKit.MakeLabel("", 12, UiKit.Gold);
+            UiKit.Place(name, 6f, 2f, 112f, 16f, HorizontalAlignment.Left);
             box.AddChild(name);
             _summonNames[i] = name;
 
             ProgressBar bar = new ProgressBar();
-            bar.Position = new Vector2(8f, 26f);
-            bar.Size = new Vector2(148f, 8f);
+            bar.Position = new Vector2(6f, 20f);
+            bar.Size = new Vector2(112f, 7f);
             bar.MinValue = 0;
             bar.MaxValue = 1;
             bar.Value = 0;
             bar.ShowPercentage = false;
             bar.MouseFilter = Control.MouseFilterEnum.Ignore;
+            // 蓄能条要能一眼看出「快满了」，底色压暗、填充用金
+            StyleBoxFlat barBg = new StyleBoxFlat();
+            barBg.BgColor = new Color(0.16f, 0.14f, 0.11f);
+            barBg.CornerRadiusTopLeft = 2;
+            barBg.CornerRadiusTopRight = 2;
+            barBg.CornerRadiusBottomLeft = 2;
+            barBg.CornerRadiusBottomRight = 2;
+            bar.AddThemeStyleboxOverride("background", barBg);
+
+            StyleBoxFlat barFill = new StyleBoxFlat();
+            barFill.BgColor = new Color(0.80f, 0.64f, 0.34f);
+            barFill.CornerRadiusTopLeft = 2;
+            barFill.CornerRadiusTopRight = 2;
+            barFill.CornerRadiusBottomLeft = 2;
+            barFill.CornerRadiusBottomRight = 2;
+            bar.AddThemeStyleboxOverride("fill", barFill);
             box.AddChild(bar);
             _summonBars[i] = bar;
 
-            Label counter = UiKit.MakeLabel("", 11, UiKit.PaperDim);
-            UiKit.Place(counter, 8f, 42f, 148f, 18f, HorizontalAlignment.Left);
+            Label counter = UiKit.MakeLabel("", 10, UiKit.PaperDim);
+            UiKit.Place(counter, 6f, 30f, 112f, 16f, HorizontalAlignment.Left);
             box.AddChild(counter);
             _summonCounters[i] = counter;
         }
@@ -742,6 +758,16 @@ public class BattlePanel : BasePanel
         _battle = DeckBattle.CreateWithCards(charName, portraitKey, playerHp, deck,
             enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
 
+
+        // 调试：直接把两只灵放上场（--forcesummon=1），用来验证御灵槽 UI
+        if (DevShot.ForceSummon)
+        {
+            DevShot.ForceSummon = false;
+            CardConfig monkey = ConfigManager.GetOne<CardConfig>(1106);
+            CardConfig thunder = ConfigManager.GetOne<CardConfig>(2107);
+            _battle.Summon(_battle.Player, monkey, 3, 5);
+            _battle.Summon(_battle.Player, thunder, 1, 6);
+        }
 
         // 玩家选中的阵：打出「玄门阵图」时布的就是它
         if (run != null && run.HasActiveRun)
