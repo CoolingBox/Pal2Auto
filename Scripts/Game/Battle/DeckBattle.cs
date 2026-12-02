@@ -1062,10 +1062,12 @@ public sealed class DeckBattle
         handSlot.SlowTime = 0f;
         handSlot.FreezeTime = 0f;
 
-        // 御灵卡与阵图：它们占的是普通手牌位，打出后位置要立刻让出来 ——
-        // 走 0.25 秒冷却的话，手里会一直压着一个「已经用掉的位置」。
-        bool slotFreesNow = card.HasTag("Summon") || card.HasTag("FormationSlot");
-        handSlot.RefillCooldown = slotFreesNow ? 0.01f : RefillPerPlay * times;
+        // 御灵卡 / 阵图：打出后卡本身**不再占手牌位**（它已经进了专属槽），
+        // 位置按正常节奏补抽 —— 不特殊化。
+        //
+        // 2026-12-02 曾试过给这两类卡「立刻补抽」（0.01 秒），那是错的：
+        // 位置刚空就被新牌填上，看起来手牌从来没少过，玩家感知不到「这张牌离开了手牌」。
+        handSlot.RefillCooldown = RefillPerPlay * times;
     }
 
     /// <summary>场上最多几只御灵（第 3 只顶掉最老的）。</summary>
