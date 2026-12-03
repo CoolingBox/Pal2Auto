@@ -191,7 +191,12 @@ public sealed class ShopStock
 
             usedIds.Add(CardTierRules.BaseIdOf(config.Id));
             ShopOffer offer = new ShopOffer();
-            offer.Card = new RunCard(config.Id, config.MinTier);
+
+            // 用 actualTier（这张卡**实际落在的阶**），不是 config.MinTier（它自己的起步阶）。
+            // 以前这里写的是 MinTier：第 1 天的银档卡（比如金钱镖·银，40 两 × 1.1 = 44 两）
+            // 会被标成「铜阶」再挂 44 两的价 —— 玩家看到「铜阶 45 两」，
+            // 而同店其它铜阶是 20 两，只会觉得定价坏了。
+            offer.Card = new RunCard(config.Id, actualTier);
             offer.Price = PriceOf(actualTier, Grade);
             offer.Sold = false;
             Offers.Add(offer);
