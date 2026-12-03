@@ -1464,7 +1464,7 @@ public sealed class DeckBattle
             // 记"实际拿到的护体"：已经顶到上限时，写 +0 比写 +8 诚实
             int shieldBefore = owner.Shield;
             // 成长卡（淬炼系）：本场每打出过一次，这一手多 2 点护体
-            int shieldGrow = GrowthStacks(owner, card) * 2;
+            int shieldGrow = GrowthStacks(owner, card) * 4;
             // 不封顶：护体可以一直叠，直到力歇把它打穿
             owner.Shield += card.Shield + shieldGrow + owner.AuraShield;
             int gained = owner.Shield - shieldBefore;
@@ -1486,7 +1486,7 @@ public sealed class DeckBattle
         if (card.Heal > 0)
         {
             int before = owner.Hp;
-            int healGrow = GrowthStacks(owner, card) * 2;
+            int healGrow = GrowthStacks(owner, card) * 4;
             owner.Hp = Math.Min(owner.MaxHp, owner.Hp + card.Heal + healGrow);
             int healed = owner.Hp - before;
             if (healed > 0)
