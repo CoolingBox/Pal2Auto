@@ -1113,6 +1113,24 @@ public sealed class DeckBattle
         handSlot.RefillCooldown = RefillPerPlay * times;
     }
 
+    /// <summary>
+    /// 成长卡（`Growth` 标记）的封顶层数。
+    /// 低分卡靠这个翻身：初始值只有水位的三分之一，但本场打得越多越强 ——
+    /// 前期弱是「还没热起来」，不是「这卡废」。
+    /// </summary>
+    public const int GrowthMaxStacks = 5;
+
+    /// <summary>成长卡本场的成长层数（0~GrowthMaxStacks）。</summary>
+    private static int GrowthStacks(FighterState owner, CardConfig card)
+    {
+        if (!card.HasTag("Growth"))
+        {
+            return 0;
+        }
+        int stacks = owner.PlaysOf(card.Id);
+        return stacks > GrowthMaxStacks ? GrowthMaxStacks : stacks;
+    }
+
     /// <summary>掌法本场打出到这个次数之后，蓄势 -1 秒（「熟能生巧」）。</summary>
     public const int PalmSpeedUpAt = 6;
 
@@ -1445,8 +1463,10 @@ public sealed class DeckBattle
         {
             // 记"实际拿到的护体"：已经顶到上限时，写 +0 比写 +8 诚实
             int shieldBefore = owner.Shield;
+            // 成长卡（淬炼系）：本场每打出过一次，这一手多 2 点护体
+            int shieldGrow = GrowthStacks(owner, card) * 2;
             // 不封顶：护体可以一直叠，直到力歇把它打穿
-            owner.Shield += card.Shield + owner.AuraShield;
+            owner.Shield += card.Shield + shieldGrow + owner.AuraShield;
             int gained = owner.Shield - shieldBefore;
             if (gained > 0)
             {
@@ -1466,7 +1486,8 @@ public sealed class DeckBattle
         if (card.Heal > 0)
         {
             int before = owner.Hp;
-            owner.Hp = Math.Min(owner.MaxHp, owner.Hp + card.Heal);
+            int healGrow = GrowthStacks(owner, card) * 2;
+            owner.Hp = Math.Min(owner.MaxHp, owner.Hp + card.Heal + healGrow);
             int healed = owner.Hp - before;
             if (healed > 0)
             {
@@ -1556,7 +1577,8 @@ public sealed class DeckBattle
 
         if (card.Poison > 0)
         {
-            foe.PoisonStacks = Math.Min(PoisonMaxStacks, foe.PoisonStacks + card.Poison);
+            int poisonGrow = GrowthStacks(owner, card);
+            foe.PoisonStacks = Math.Min(PoisonMaxStacks, foe.PoisonStacks + card.Poison + poisonGrow);
 
             // 毒的三态（人级）：谁下的毒、谁中毒
             HookRunner.Dispatch(owner, foe, HookType.PoisonDealt, card.Poison, events);

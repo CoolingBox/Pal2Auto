@@ -199,6 +199,12 @@ public static class CardColors
             text += Tag(UiKit.ExposeViolet, "破 " + card.Expose);
         }
 
+        // 成长卡（淬炼/药性）：本场每打出一次就强一点，卡面要标出来
+        if (card.HasTag("Growth"))
+        {
+            text += Tag(UiKit.HealGreen, "成长");
+        }
+
         // 阵法位（玄门阵图）：本身没有数值，卡面得说清它干嘛用的
         if (card.HasTag("FormationSlot"))
         {
