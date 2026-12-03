@@ -594,6 +594,31 @@ NEW = [
     (301, "玄门阵图", 2, "Support", 5.5, {"Aura": True, "PriorityDraw": True}, "",
      "Formation,FormationSlot,Aura", "item_talisman4",
      "摊开阵图，落子成阵。阵中是哪一门，看你选的是哪一门。"),
+    # ============ 四主角的起始攻击/防御（不进商店，只做开局牌组的性格） ============
+    (302, "铁掌", 0, "Attack", 1.4, {"Damage": 3}, "",
+     "Palm,Physical", "item_saber", "小虎的起手。掌不快，但落得实。"),
+    (303, "断岳刀", 0, "Attack", 1.9, {"Damage": 4}, "",
+     "SaberArt,Physical", "item_saber2", "比掌重，比掌慢。一刀下去能有回响。"),
+    (304, "铁布衫", 0, "Guard", 2.0, {"Shield": 6}, "",
+     "Armor,Shield", "item_armor", "练过几年的硬功，挨得住。"),
+    (305, "霜刃", 0, "Attack", 1.4, {"Damage": 3}, "",
+     "Sword,Physical", "item_sword", "欺霜的起手。剑走轻灵，一击即收。"),
+    (306, "冰魄剑", 0, "Attack", 1.9, {"Damage": 4, "Shield": 2}, "",
+     "Sword,Ice", "item_sword2", "剑上带霜。伤人，也护己。"),
+    (307, "护体真气", 0, "Guard", 2.0, {"Shield": 6}, "",
+     "Armor,Shield", "item_armor2", "仙霞派的心法，先护住自己再说话。"),
+    (308, "狐爪", 0, "Attack", 1.4, {"Damage": 3}, "",
+     "Claw,Physical", "item_dart", "苏媚的起手。快，且不必好看。"),
+    (309, "蚀骨针", 0, "Attack", 1.9, {"Damage": 3, "Poison": 1}, "",
+     "Poison,Claw", "item_dart2", "针上有东西。扎进去不疼，过一会儿才疼。"),
+    (310, "媚影", 0, "Guard", 2.0, {"Shield": 6}, "",
+     "Armor,Shield", "item_umbrella", "身影一晃，打不实。"),
+    (311, "灵符", 0, "Attack", 1.4, {"Damage": 3}, "",
+     "Talisman,Spell,Pierce", "item_talisman_atk", "忆如的起手。符纸烧起来，护体挡不住。"),
+    (312, "五雷咒", 0, "Attack", 1.9, {"Damage": 4}, "",
+     "Talisman,Spell", "item_talisman3", "念完一段咒，天上落一道。"),
+    (313, "灵盾", 0, "Guard", 2.0, {"Shield": 6}, "",
+     "Armor,Shield", "item_talisman_guard", "灵光一拢，权作盾牌。"),
     # ================= 起始基础卡（只在开局牌组里出现，不进商店） =================
     (143, "劈砍", 0, "Attack", 1.4, {"Damage": 3}, "",
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
@@ -723,7 +748,10 @@ NEW_TIERS = {
     292: "Gold",
     293: "Gold",
     294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold",
-    298: "Gold", 299: "Gold", 300: "Copper", 301: "Copper"
+    298: "Gold", 299: "Gold", 300: "Copper", 301: "Copper",
+    302: "Copper", 303: "Copper", 304: "Copper", 305: "Copper", 306: "Copper",
+    307: "Copper", 308: "Copper", 309: "Copper", 310: "Copper", 311: "Copper",
+    312: "Copper", 313: "Copper"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
