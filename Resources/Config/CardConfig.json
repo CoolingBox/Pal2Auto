@@ -4015,8 +4015,8 @@
     "Name": "冰魄剑",
     "Type": "Attack",
     "Countdown": 1.9,
-    "Damage": 4,
-    "Shield": 2,
+    "Damage": 3,
+    "Shield": 1,
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
@@ -4070,7 +4070,9 @@
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
     "BaseId": 312,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "ReplayChance": 30,
+    "ReplayMax": 3
   },
   {
     "Id": 1001,
@@ -8088,8 +8090,8 @@
     "Name": "冰魄剑",
     "Type": "Attack",
     "Countdown": 1.9,
-    "Damage": 5,
-    "Shield": 3,
+    "Damage": 3,
+    "Shield": 1,
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
@@ -8143,7 +8145,9 @@
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
     "BaseId": 312,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "ReplayChance": 30,
+    "ReplayMax": 3
   },
   {
     "Id": 2001,
@@ -12161,8 +12165,8 @@
     "Name": "冰魄剑",
     "Type": "Attack",
     "Countdown": 1.9,
-    "Damage": 7,
-    "Shield": 4,
+    "Damage": 3,
+    "Shield": 1,
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
@@ -12216,7 +12220,9 @@
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
     "BaseId": 312,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "ReplayChance": 30,
+    "ReplayMax": 3
   },
   {
     "Id": 3001,
@@ -16234,8 +16240,8 @@
     "Name": "冰魄剑",
     "Type": "Attack",
     "Countdown": 1.9,
-    "Damage": 10,
-    "Shield": 5,
+    "Damage": 3,
+    "Shield": 1,
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
@@ -16289,6 +16295,8 @@
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
     "BaseId": 312,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "ReplayChance": 30,
+    "ReplayMax": 3
   }
 ]

@@ -171,6 +171,11 @@ public class CardConfig : BaseConfig
     /// <summary>绝技是否无视护体（雷兽）。</summary>
     public bool UltimatePierce;
 
+    /// <summary>概率重放：每次打出后，按这个百分比（0~100）再结算一次。</summary>
+    public int ReplayChance;
+    /// <summary>最多重放几次（不含本来的那一次）。</summary>
+    public int ReplayMax;
+
     /// <summary>
     /// 钩子声明，形如 `"SelfHit|Poison,1;SelfPlay|Shield,2"`。
     /// 只有光环牌（`Aura`）会被登记成常驻钩子；普通牌的钩子在其打出去后随牌离场。

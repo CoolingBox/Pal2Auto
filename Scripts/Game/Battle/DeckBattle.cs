@@ -959,6 +959,29 @@ public sealed class DeckBattle
 
         int times = card.MultiCount > 0 ? card.MultiCount : 1;
 
+        // 概率重放：五雷咒这类「念完一遍，天还可能要你再念一遍」
+        // 每一跳都独立掷一次，掷中才算一次重放，最多 ReplayMax 次。
+        if (card.ReplayChance > 0 && card.ReplayMax > 0)
+        {
+            int replays = 0;
+            while (replays < card.ReplayMax && _rng.Next(100) < card.ReplayChance)
+            {
+                replays++;
+            }
+            if (replays > 0)
+            {
+                times += replays;
+                BattleEvent replayEvent = new BattleEvent();
+                replayEvent.Kind = BattleEventType.Play;
+                replayEvent.Side = SideOf(owner);
+                replayEvent.Slot = slot;
+                replayEvent.Card = card;
+                replayEvent.Value = replays;
+                replayEvent.Text = card.Name + " 重放 ×" + replays;
+                events.Add(replayEvent);
+            }
+        }
+
         BattleEvent playEvent = new BattleEvent();
         playEvent.Kind = BattleEventType.Play;
         playEvent.Side = SideOf(owner);
