@@ -3984,7 +3984,8 @@
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
     "BaseId": 302,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 303,
@@ -3996,7 +3997,8 @@
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
     "BaseId": 303,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 305,
@@ -4008,7 +4010,8 @@
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
     "BaseId": 305,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 306,
@@ -4021,7 +4024,8 @@
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
     "BaseId": 306,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 308,
@@ -4033,7 +4037,8 @@
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
     "BaseId": 308,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 309,
@@ -4046,7 +4051,8 @@
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
     "BaseId": 309,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 311,
@@ -4058,7 +4064,8 @@
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
     "BaseId": 311,
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "StarterOnly": true
   },
   {
     "Id": 312,
@@ -4072,7 +4079,8 @@
     "BaseId": 312,
     "MinTier": "Copper",
     "ReplayChance": 30,
-    "ReplayMax": 3
+    "ReplayMax": 3,
+    "StarterOnly": true
   },
   {
     "Id": 1001,
@@ -8059,7 +8067,8 @@
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
     "BaseId": 302,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1303,
@@ -8071,7 +8080,8 @@
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
     "BaseId": 303,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1305,
@@ -8083,7 +8093,8 @@
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
     "BaseId": 305,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1306,
@@ -8096,7 +8107,8 @@
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
     "BaseId": 306,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1308,
@@ -8108,7 +8120,8 @@
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
     "BaseId": 308,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1309,
@@ -8121,7 +8134,8 @@
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
     "BaseId": 309,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1311,
@@ -8133,7 +8147,8 @@
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
     "BaseId": 311,
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "StarterOnly": true
   },
   {
     "Id": 1312,
@@ -8147,7 +8162,8 @@
     "BaseId": 312,
     "MinTier": "Silver",
     "ReplayChance": 30,
-    "ReplayMax": 3
+    "ReplayMax": 3,
+    "StarterOnly": true
   },
   {
     "Id": 2001,
@@ -12134,7 +12150,8 @@
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
     "BaseId": 302,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2303,
@@ -12146,7 +12163,8 @@
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
     "BaseId": 303,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2305,
@@ -12158,7 +12176,8 @@
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
     "BaseId": 305,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2306,
@@ -12171,7 +12190,8 @@
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
     "BaseId": 306,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2308,
@@ -12183,7 +12203,8 @@
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
     "BaseId": 308,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2309,
@@ -12196,7 +12217,8 @@
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
     "BaseId": 309,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2311,
@@ -12208,7 +12230,8 @@
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
     "BaseId": 311,
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "StarterOnly": true
   },
   {
     "Id": 2312,
@@ -12222,7 +12245,8 @@
     "BaseId": 312,
     "MinTier": "Gold",
     "ReplayChance": 30,
-    "ReplayMax": 3
+    "ReplayMax": 3,
+    "StarterOnly": true
   },
   {
     "Id": 3001,
@@ -16209,7 +16233,8 @@
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
     "BaseId": 302,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3303,
@@ -16221,7 +16246,8 @@
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
     "BaseId": 303,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3305,
@@ -16233,7 +16259,8 @@
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
     "BaseId": 305,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3306,
@@ -16246,7 +16273,8 @@
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
     "BaseId": 306,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3308,
@@ -16258,7 +16286,8 @@
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
     "BaseId": 308,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3309,
@@ -16271,7 +16300,8 @@
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
     "BaseId": 309,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3311,
@@ -16283,7 +16313,8 @@
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
     "BaseId": 311,
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "StarterOnly": true
   },
   {
     "Id": 3312,
@@ -16297,6 +16328,7 @@
     "BaseId": 312,
     "MinTier": "Diamond",
     "ReplayChance": 30,
-    "ReplayMax": 3
+    "ReplayMax": 3,
+    "StarterOnly": true
   }
 ]

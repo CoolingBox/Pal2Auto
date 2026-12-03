@@ -99,8 +99,16 @@ public static class CardPool
         {
             return false;
         }
-        return !card.StarterOnly;
+        // 起始卡（劈砍/招架/各门起手）不再「永不出现」，而是「很少出现」——
+        // 玩家后期想买一张升阶的起手牌是合理需求，但货架不该被它们占满。
+        return true;
     }
+
+    /// <summary>
+    /// 起始卡的保留概率：抽到起始卡时，只有这个概率留下，其余重抽一次。
+    /// 25% 的含义是「起始卡在货架上的份额压到原本的四分之一」。
+    /// </summary>
+    public const int StarterKeepPercent = 25;
 
     /// <summary>该阶能吃到的卡：起步阶不高于目标阶。</summary>
     public static bool TierAvailable(CardConfig card, CardTier tier)
@@ -321,7 +329,17 @@ public static class CardPool
                 continue;
             }
             actualTier = (CardTier)t;
-            return usable[rng.Next(usable.Count)];
+            CardConfig picked = usable[rng.Next(usable.Count)];
+            // 起始卡降概率：抽到了先看要不要留，不留就重抽一次（最多重抽一次，避免死循环）
+            if (picked.StarterOnly && rng.Next(100) >= StarterKeepPercent)
+            {
+                int retry = rng.Next(usable.Count);
+                if (!usable[retry].StarterOnly)
+                {
+                    return usable[retry];
+                }
+            }
+            return picked;
         }
 
         // 这家店在这个阶以上彻底没货（不该发生），退回该阶任意卡，别让货架空着
