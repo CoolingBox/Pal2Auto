@@ -3983,8 +3983,8 @@
     "Tags": "Palm,Physical,Fast",
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
-    "MinTier": "Copper",
-    "BaseId": 302
+    "BaseId": 302,
+    "MinTier": "Copper"
   },
   {
     "Id": 303,
@@ -3995,20 +3995,8 @@
     "Tags": "SaberArt,Physical,Fast",
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
-    "MinTier": "Copper",
-    "BaseId": 303
-  },
-  {
-    "Id": 304,
-    "Name": "铁布衫",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 6,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor",
-    "Desc": "练过几年的硬功，挨得住。",
-    "MinTier": "Copper",
-    "BaseId": 304
+    "BaseId": 303,
+    "MinTier": "Copper"
   },
   {
     "Id": 305,
@@ -4019,8 +4007,8 @@
     "Tags": "Sword,Physical,Fast",
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
-    "MinTier": "Copper",
-    "BaseId": 305
+    "BaseId": 305,
+    "MinTier": "Copper"
   },
   {
     "Id": 306,
@@ -4032,20 +4020,8 @@
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
-    "MinTier": "Copper",
-    "BaseId": 306
-  },
-  {
-    "Id": 307,
-    "Name": "护体真气",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 6,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor2",
-    "Desc": "仙霞派的心法，先护住自己再说话。",
-    "MinTier": "Copper",
-    "BaseId": 307
+    "BaseId": 306,
+    "MinTier": "Copper"
   },
   {
     "Id": 308,
@@ -4056,8 +4032,8 @@
     "Tags": "Claw,Physical,Fast",
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
-    "MinTier": "Copper",
-    "BaseId": 308
+    "BaseId": 308,
+    "MinTier": "Copper"
   },
   {
     "Id": 309,
@@ -4069,20 +4045,8 @@
     "Tags": "Poison,Claw,Fast",
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
-    "MinTier": "Copper",
-    "BaseId": 309
-  },
-  {
-    "Id": 310,
-    "Name": "媚影",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 6,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_umbrella",
-    "Desc": "身影一晃，打不实。",
-    "MinTier": "Copper",
-    "BaseId": 310
+    "BaseId": 309,
+    "MinTier": "Copper"
   },
   {
     "Id": 311,
@@ -4093,8 +4057,8 @@
     "Tags": "Talisman,Spell,Pierce,Fast",
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
-    "MinTier": "Copper",
-    "BaseId": 311
+    "BaseId": 311,
+    "MinTier": "Copper"
   },
   {
     "Id": 312,
@@ -4105,20 +4069,8 @@
     "Tags": "Talisman,Spell,Fast",
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
-    "MinTier": "Copper",
-    "BaseId": 312
-  },
-  {
-    "Id": 313,
-    "Name": "灵盾",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 6,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_talisman_guard",
-    "Desc": "灵光一拢，权作盾牌。",
-    "MinTier": "Copper",
-    "BaseId": 313
+    "BaseId": 312,
+    "MinTier": "Copper"
   },
   {
     "Id": 1001,
@@ -8104,8 +8056,8 @@
     "Tags": "Palm,Physical,Fast",
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
-    "MinTier": "Silver",
-    "BaseId": 302
+    "BaseId": 302,
+    "MinTier": "Silver"
   },
   {
     "Id": 1303,
@@ -8116,20 +8068,8 @@
     "Tags": "SaberArt,Physical,Fast",
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
-    "MinTier": "Silver",
-    "BaseId": 303
-  },
-  {
-    "Id": 1304,
-    "Name": "铁布衫",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 8,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor",
-    "Desc": "练过几年的硬功，挨得住。",
-    "MinTier": "Silver",
-    "BaseId": 304
+    "BaseId": 303,
+    "MinTier": "Silver"
   },
   {
     "Id": 1305,
@@ -8140,8 +8080,8 @@
     "Tags": "Sword,Physical,Fast",
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
-    "MinTier": "Silver",
-    "BaseId": 305
+    "BaseId": 305,
+    "MinTier": "Silver"
   },
   {
     "Id": 1306,
@@ -8153,20 +8093,8 @@
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
-    "MinTier": "Silver",
-    "BaseId": 306
-  },
-  {
-    "Id": 1307,
-    "Name": "护体真气",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 8,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor2",
-    "Desc": "仙霞派的心法，先护住自己再说话。",
-    "MinTier": "Silver",
-    "BaseId": 307
+    "BaseId": 306,
+    "MinTier": "Silver"
   },
   {
     "Id": 1308,
@@ -8177,8 +8105,8 @@
     "Tags": "Claw,Physical,Fast",
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
-    "MinTier": "Silver",
-    "BaseId": 308
+    "BaseId": 308,
+    "MinTier": "Silver"
   },
   {
     "Id": 1309,
@@ -8190,20 +8118,8 @@
     "Tags": "Poison,Claw,Fast",
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
-    "MinTier": "Silver",
-    "BaseId": 309
-  },
-  {
-    "Id": 1310,
-    "Name": "媚影",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 8,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_umbrella",
-    "Desc": "身影一晃，打不实。",
-    "MinTier": "Silver",
-    "BaseId": 310
+    "BaseId": 309,
+    "MinTier": "Silver"
   },
   {
     "Id": 1311,
@@ -8214,8 +8130,8 @@
     "Tags": "Talisman,Spell,Pierce,Fast",
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
-    "MinTier": "Silver",
-    "BaseId": 311
+    "BaseId": 311,
+    "MinTier": "Silver"
   },
   {
     "Id": 1312,
@@ -8226,20 +8142,8 @@
     "Tags": "Talisman,Spell,Fast",
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
-    "MinTier": "Silver",
-    "BaseId": 312
-  },
-  {
-    "Id": 1313,
-    "Name": "灵盾",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 8,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_talisman_guard",
-    "Desc": "灵光一拢，权作盾牌。",
-    "MinTier": "Silver",
-    "BaseId": 313
+    "BaseId": 312,
+    "MinTier": "Silver"
   },
   {
     "Id": 2001,
@@ -12225,8 +12129,8 @@
     "Tags": "Palm,Physical,Fast",
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
-    "MinTier": "Gold",
-    "BaseId": 302
+    "BaseId": 302,
+    "MinTier": "Gold"
   },
   {
     "Id": 2303,
@@ -12237,20 +12141,8 @@
     "Tags": "SaberArt,Physical,Fast",
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
-    "MinTier": "Gold",
-    "BaseId": 303
-  },
-  {
-    "Id": 2304,
-    "Name": "铁布衫",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 11,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor",
-    "Desc": "练过几年的硬功，挨得住。",
-    "MinTier": "Gold",
-    "BaseId": 304
+    "BaseId": 303,
+    "MinTier": "Gold"
   },
   {
     "Id": 2305,
@@ -12261,8 +12153,8 @@
     "Tags": "Sword,Physical,Fast",
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
-    "MinTier": "Gold",
-    "BaseId": 305
+    "BaseId": 305,
+    "MinTier": "Gold"
   },
   {
     "Id": 2306,
@@ -12274,20 +12166,8 @@
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
-    "MinTier": "Gold",
-    "BaseId": 306
-  },
-  {
-    "Id": 2307,
-    "Name": "护体真气",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 11,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor2",
-    "Desc": "仙霞派的心法，先护住自己再说话。",
-    "MinTier": "Gold",
-    "BaseId": 307
+    "BaseId": 306,
+    "MinTier": "Gold"
   },
   {
     "Id": 2308,
@@ -12298,8 +12178,8 @@
     "Tags": "Claw,Physical,Fast",
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
-    "MinTier": "Gold",
-    "BaseId": 308
+    "BaseId": 308,
+    "MinTier": "Gold"
   },
   {
     "Id": 2309,
@@ -12311,20 +12191,8 @@
     "Tags": "Poison,Claw,Fast",
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
-    "MinTier": "Gold",
-    "BaseId": 309
-  },
-  {
-    "Id": 2310,
-    "Name": "媚影",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 11,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_umbrella",
-    "Desc": "身影一晃，打不实。",
-    "MinTier": "Gold",
-    "BaseId": 310
+    "BaseId": 309,
+    "MinTier": "Gold"
   },
   {
     "Id": 2311,
@@ -12335,8 +12203,8 @@
     "Tags": "Talisman,Spell,Pierce,Fast",
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
-    "MinTier": "Gold",
-    "BaseId": 311
+    "BaseId": 311,
+    "MinTier": "Gold"
   },
   {
     "Id": 2312,
@@ -12347,20 +12215,8 @@
     "Tags": "Talisman,Spell,Fast",
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
-    "MinTier": "Gold",
-    "BaseId": 312
-  },
-  {
-    "Id": 2313,
-    "Name": "灵盾",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 11,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_talisman_guard",
-    "Desc": "灵光一拢，权作盾牌。",
-    "MinTier": "Gold",
-    "BaseId": 313
+    "BaseId": 312,
+    "MinTier": "Gold"
   },
   {
     "Id": 3001,
@@ -16346,8 +16202,8 @@
     "Tags": "Palm,Physical,Fast",
     "Icon": "item_saber",
     "Desc": "小虎的起手。掌不快，但落得实。",
-    "MinTier": "Diamond",
-    "BaseId": 302
+    "BaseId": 302,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3303,
@@ -16358,20 +16214,8 @@
     "Tags": "SaberArt,Physical,Fast",
     "Icon": "item_saber2",
     "Desc": "比掌重，比掌慢。一刀下去能有回响。",
-    "MinTier": "Diamond",
-    "BaseId": 303
-  },
-  {
-    "Id": 3304,
-    "Name": "铁布衫",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 15,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor",
-    "Desc": "练过几年的硬功，挨得住。",
-    "MinTier": "Diamond",
-    "BaseId": 304
+    "BaseId": 303,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3305,
@@ -16382,8 +16226,8 @@
     "Tags": "Sword,Physical,Fast",
     "Icon": "item_sword",
     "Desc": "欺霜的起手。剑走轻灵，一击即收。",
-    "MinTier": "Diamond",
-    "BaseId": 305
+    "BaseId": 305,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3306,
@@ -16395,20 +16239,8 @@
     "Tags": "Sword,Ice,Fast",
     "Icon": "item_sword2",
     "Desc": "剑上带霜。伤人，也护己。",
-    "MinTier": "Diamond",
-    "BaseId": 306
-  },
-  {
-    "Id": 3307,
-    "Name": "护体真气",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 15,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_armor2",
-    "Desc": "仙霞派的心法，先护住自己再说话。",
-    "MinTier": "Diamond",
-    "BaseId": 307
+    "BaseId": 306,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3308,
@@ -16419,8 +16251,8 @@
     "Tags": "Claw,Physical,Fast",
     "Icon": "item_dart",
     "Desc": "苏媚的起手。快，且不必好看。",
-    "MinTier": "Diamond",
-    "BaseId": 308
+    "BaseId": 308,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3309,
@@ -16432,20 +16264,8 @@
     "Tags": "Poison,Claw,Fast",
     "Icon": "item_dart2",
     "Desc": "针上有东西。扎进去不疼，过一会儿才疼。",
-    "MinTier": "Diamond",
-    "BaseId": 309
-  },
-  {
-    "Id": 3310,
-    "Name": "媚影",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 15,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_umbrella",
-    "Desc": "身影一晃，打不实。",
-    "MinTier": "Diamond",
-    "BaseId": 310
+    "BaseId": 309,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3311,
@@ -16456,8 +16276,8 @@
     "Tags": "Talisman,Spell,Pierce,Fast",
     "Icon": "item_talisman_atk",
     "Desc": "忆如的起手。符纸烧起来，护体挡不住。",
-    "MinTier": "Diamond",
-    "BaseId": 311
+    "BaseId": 311,
+    "MinTier": "Diamond"
   },
   {
     "Id": 3312,
@@ -16468,19 +16288,7 @@
     "Tags": "Talisman,Spell,Fast",
     "Icon": "item_talisman3",
     "Desc": "念完一段咒，天上落一道。",
-    "MinTier": "Diamond",
-    "BaseId": 312
-  },
-  {
-    "Id": 3313,
-    "Name": "灵盾",
-    "Type": "Guard",
-    "Countdown": 2.0,
-    "Shield": 15,
-    "Tags": "Armor,Shield,Fast",
-    "Icon": "item_talisman_guard",
-    "Desc": "灵光一拢，权作盾牌。",
-    "MinTier": "Diamond",
-    "BaseId": 313
+    "BaseId": 312,
+    "MinTier": "Diamond"
   }
 ]
