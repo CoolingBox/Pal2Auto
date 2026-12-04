@@ -134,8 +134,37 @@ def check_desc(card):
     return None
 
 
+def collapse_if_expanded(cards):
+    """输入如果是「已展开」的表（同族有多条不同阶），先压回每族一条。
+
+    这个脚本不幂等 —— 2026 年踩过三次（888→1890、1220→25277）。
+    与其每次靠人记得先压平，不如自己识别：同族出现两条以上就认为已经展开过。
+    """
+    from collections import Counter
+    counts = Counter(c.get("BaseId", c["Id"] % 1000) for c in cards)
+    if not counts or max(counts.values()) <= 1:
+        return cards
+
+    rank = {"Copper": 0, "Silver": 1, "Gold": 2, "Diamond": 3}
+    best = {}
+    for c in cards:
+        b = c.get("BaseId", c["Id"] % 1000)
+        r = rank.get(c.get("MinTier", "Copper"), 0)
+        if b not in best or r < rank.get(best[b].get("MinTier", "Copper"), 0):
+            best[b] = c
+
+    out = []
+    for b, c in sorted(best.items()):
+        c = dict(c)
+        c["Id"] = b
+        c["BaseId"] = b
+        out.append(c)
+    print("检测到已展开的表（%d 条 → %d 条），先压平" % (len(cards), len(out)))
+    return out
+
+
 def main():
-    cards = json.load(open(PATH, encoding="utf-8"))
+    cards = collapse_if_expanded(json.load(open(PATH, encoding="utf-8")))
     out = []
 
     warnings = []
