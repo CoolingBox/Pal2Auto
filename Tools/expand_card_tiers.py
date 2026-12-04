@@ -117,9 +117,36 @@ def build_tier(card, tier_rank):
     return copy
 
 
+# 描述里禁止出现写死的数值：「回 14 点」「六层毒」这类在别的阶上一定是错的。
+# 要显示数值就用占位符：{dmg} {shield} {heal} {poison} {haste} {multi} {cd}
+import re as _re
+_HARDCODED = _re.compile(r"[\d零一二三四五六七八九十]+\s*(点|层)(?![\u4e00-\u9fff]*阵)")
+
+
+def check_desc(card):
+    desc = card.get("Desc") or ""
+    if not desc:
+        return None
+    m = _HARDCODED.search(desc)
+    if m:
+        return "%s（%s）：描述里有写死的「%s」，请改用占位符" % (
+            card.get("Name", "?"), card.get("Id", "?"), m.group(0))
+    return None
+
+
 def main():
     cards = json.load(open(PATH, encoding="utf-8"))
     out = []
+
+    warnings = []
+    for card in cards:
+        w = check_desc(card)
+        if w and w not in warnings:
+            warnings.append(w)
+    if warnings:
+        print("描述校验：%d 处写死了数值" % len(warnings))
+        for w in warnings[:12]:
+            print("   " + w)
 
     for card in cards:
         base_id = card["Id"] % 1000
