@@ -28,9 +28,17 @@ TIER_NAME = ["Copper", "Silver", "Gold", "Diamond"]
 TIER_OFFSET = [0, 1000, 2000, 3000]
 
 # 与 CardTierRules 保持一致
-FAST_GROWTH = 1.35
-MID_GROWTH = 1.45
-SLOW_GROWTH = 1.60
+# 2026-12-05 用户重定：以铜为基准，每升一阶数值 +0.5~1 倍。
+#   原来 1.35/1.45/1.60 太缓（钻只等于铜的 2.5~4 倍），升阶感觉不到。
+#   现在统一 1.6（= +60%），快卡略缓、慢卡略陡，差距保留但不悬殊。
+FAST_GROWTH = 1.55
+MID_GROWTH = 1.60
+SLOW_GROWTH = 1.70
+
+# 弱卡在高阶额外补强：铜阶就低于同品类中位 70% 的卡，升阶时多给一点。
+#   为什么不一刀切乘同一系数：弱卡按系数长，永远追不上——10×1.6=16，40×1.6=64，差距反而拉大。
+WEAK_THRESHOLD = 0.70
+WEAK_BOOST = {1: 1.12, 2: 1.28, 3: 1.45}
 MECHANIC_DISCOUNT = 0.85
 MECHANIC_COOLING = 0.90
 MIXED_COOLING = 0.95
@@ -75,6 +83,43 @@ def scaled(base, factor):
     return value
 
 
+def card_power(card):
+    """铜版分值（每秒等价伤害），只用来判「这张卡在铜阶算不算弱」。"""
+    cd = card.get("Countdown", 2.0) or 2.0
+    if cd <= 0:
+        cd = 2.0
+    per = (card.get("Damage", 0) or 0) * max(1, card.get("MultiCount", 0) or 1)
+    per += (card.get("Spell", 0) or 0)
+    per += (card.get("Shield", 0) or 0) * 0.6 + (card.get("Heal", 0) or 0) * 0.5
+    return per / cd + (card.get("Poison", 0) or 0) * 2.5 + (card.get("Expose", 0) or 0) * 3.0
+
+
+def tier_waterlines(cards):
+    """各品类铜阶的中位分值 —— 判弱卡的尺子。"""
+    buckets = {}
+    for c in cards:
+        if c.get("MinTier", "Copper") != "Copper":
+            continue
+        if c.get("Aura") or c.get("Hooks") or c.get("Summon"):
+            continue
+        t = c.get("Type", "?")
+        buckets.setdefault(t, []).append(card_power(c))
+    out = {}
+    for t, vals in buckets.items():
+        vals = sorted(vals)
+        out[t] = vals[len(vals) // 2] if vals else 0.0
+    return out
+
+
+def is_weak(card, waterlines):
+    if card.get("Aura") or card.get("Hooks") or card.get("Summon"):
+        return False
+    w = waterlines.get(card.get("Type", "?"), 0.0)
+    if w <= 0:
+        return False
+    return card_power(card) < w * WEAK_THRESHOLD
+
+
 def build_tier(card, tier_rank):
     """按目标阶位造一条新条目（从铜版算起，累乘到该阶）。
 
@@ -97,8 +142,13 @@ def build_tier(card, tier_rank):
     mechanic = has_mechanic(card)
     numeric = has_numeric(card)
 
-    for _ in range(tier_rank):
+    # 弱卡补强：铜阶就低于中位 70% 的，每阶多给一档（这样升阶能追近，不会被越拉越远）
+    weak = is_weak(card, build_tier.waterlines) if hasattr(build_tier, "waterlines") else False
+
+    for r in range(1, tier_rank + 1):
         factor *= g
+        if weak:
+            factor *= WEAK_BOOST.get(r, 1.0)
 
     if mechanic and numeric:
         cd_factor = MIXED_COOLING ** tier_rank
@@ -165,6 +215,7 @@ def collapse_if_expanded(cards):
 
 def main():
     cards = collapse_if_expanded(json.load(open(PATH, encoding="utf-8")))
+    build_tier.waterlines = tier_waterlines(cards)
     out = []
 
     warnings = []
