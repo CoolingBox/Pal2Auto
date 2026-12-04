@@ -499,6 +499,7 @@ public static class DevShot
             {
                 GD.Print("CARDTEXT " + cc.Name + " tags=[" + cc.Tags + "] priority=" + cc.PriorityDraw);
                 GD.Print("CARDTEXT 效果文本：" + CardColors.BuildEffectText(cc));
+                GD.Print("CARDTEXT 描述：" + CardColors.ResolveDesc(cc));
             }
             System.Console.Out.Flush();
             host.GetTree().Quit(0);

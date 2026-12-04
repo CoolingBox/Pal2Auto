@@ -220,7 +220,7 @@
     "Countdown": 5.0,
     "Shield": 15,
     "Icon": "item_talisman_guard",
-    "Desc": "符纸一烧，金光护身。",
+    "Desc": "符纸一烧，金光护体 {shield}。",
     "Tags": "Talisman,Shield,Mid,Growth",
     "BaseId": 17,
     "MinTier": "Copper"
@@ -232,7 +232,7 @@
     "Countdown": 4.0,
     "Shield": 15,
     "Icon": "item_armor",
-    "Desc": "荆藤编的甲，轻，挡得住刀。",
+    "Desc": "老藤编的甲。护体 {shield}，笨重但结实。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 18,
     "MinTier": "Copper"
@@ -244,7 +244,7 @@
     "Countdown": 4.0,
     "Shield": 14,
     "Icon": "item_armor2",
-    "Desc": "披于肩臂的铠甲，又称掩膊。",
+    "Desc": "两片铁护着肩头。护体 {shield}。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 19,
     "MinTier": "Copper"
@@ -282,7 +282,7 @@
     "Countdown": 5.0,
     "Heal": 49,
     "Icon": "item_pill2",
-    "Desc": "把命吊回来。蓄势长，救命用。",
+    "Desc": "把命吊回来，回 {heal} 点。蓄势长，救命用。",
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Mid",
     "BaseId": 22,
@@ -823,7 +823,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Heal,Mid",
     "Icon": "item_pill",
-    "Desc": "调一口真气，把气补回来。",
+    "Desc": "调一口真气，回 {heal} 点。",
     "Master": 1,
     "BaseId": 60,
     "MinTier": "Copper"
@@ -1302,7 +1302,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Shield,Haste,Mid",
     "Icon": "item_talisman3",
-    "Desc": "脱壳遁走。护住自己，顺带一张牌提速。",
+    "Desc": "脱壳遁走。护体 {shield}，顺带一张牌提速。",
     "Master": 4,
     "BaseId": 96,
     "MinTier": "Copper"
@@ -1525,7 +1525,7 @@
     "Poison": 8,
     "Tags": "Spirit,Poison,Slow",
     "Icon": "item_amulet2",
-    "Desc": "蛊神的招式。毒入五内，慢性死亡。",
+    "Desc": "蛊神的招式。{poison} 层毒，慢性死亡。",
     "Master": 4,
     "BaseId": 114,
     "MinTier": "Copper"
@@ -2984,7 +2984,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "黑褐色的毒藤，却也能解毒。",
+    "Desc": "枯藤煎的汤。回 {heal} 点。",
     "BaseId": 229,
     "MinTier": "Copper"
   },
@@ -3010,7 +3010,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "海水煎出来的，有时也解毒。",
+    "Desc": "粗盐一把。回 {heal} 点气，聊胜于无。",
     "BaseId": 231,
     "MinTier": "Copper"
   },
@@ -4232,7 +4232,7 @@
     "Countdown": 5.0,
     "Shield": 22,
     "Icon": "item_talisman_guard",
-    "Desc": "符纸一烧，金光护身。",
+    "Desc": "符纸一烧，金光护体 {shield}。",
     "Tags": "Talisman,Shield,Mid,Growth",
     "BaseId": 17,
     "MinTier": "Silver"
@@ -4244,7 +4244,7 @@
     "Countdown": 4.0,
     "Shield": 22,
     "Icon": "item_armor",
-    "Desc": "荆藤编的甲，轻，挡得住刀。",
+    "Desc": "老藤编的甲。护体 {shield}，笨重但结实。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 18,
     "MinTier": "Silver"
@@ -4256,7 +4256,7 @@
     "Countdown": 4.0,
     "Shield": 20,
     "Icon": "item_armor2",
-    "Desc": "披于肩臂的铠甲，又称掩膊。",
+    "Desc": "两片铁护着肩头。护体 {shield}。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 19,
     "MinTier": "Silver"
@@ -4294,7 +4294,7 @@
     "Countdown": 5.0,
     "Heal": 71,
     "Icon": "item_pill2",
-    "Desc": "把命吊回来。蓄势长，救命用。",
+    "Desc": "把命吊回来，回 {heal} 点。蓄势长，救命用。",
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Mid",
     "BaseId": 22,
@@ -4835,7 +4835,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Heal,Mid",
     "Icon": "item_pill",
-    "Desc": "调一口真气，把气补回来。",
+    "Desc": "调一口真气，回 {heal} 点。",
     "Master": 1,
     "BaseId": 60,
     "MinTier": "Silver"
@@ -5314,7 +5314,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Shield,Haste,Mid",
     "Icon": "item_talisman3",
-    "Desc": "脱壳遁走。护住自己，顺带一张牌提速。",
+    "Desc": "脱壳遁走。护体 {shield}，顺带一张牌提速。",
     "Master": 4,
     "BaseId": 96,
     "MinTier": "Silver"
@@ -5551,7 +5551,7 @@
     "Poison": 13,
     "Tags": "Spirit,Poison,Slow",
     "Icon": "item_amulet2",
-    "Desc": "蛊神的招式。毒入五内，慢性死亡。",
+    "Desc": "蛊神的招式。{poison} 层毒，慢性死亡。",
     "Master": 4,
     "BaseId": 114,
     "MinTier": "Silver"
@@ -7024,7 +7024,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "黑褐色的毒藤，却也能解毒。",
+    "Desc": "枯藤煎的汤。回 {heal} 点。",
     "BaseId": 229,
     "MinTier": "Silver"
   },
@@ -7050,7 +7050,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "海水煎出来的，有时也解毒。",
+    "Desc": "粗盐一把。回 {heal} 点气，聊胜于无。",
     "BaseId": 231,
     "MinTier": "Silver"
   },
@@ -8272,7 +8272,7 @@
     "Countdown": 5.0,
     "Shield": 32,
     "Icon": "item_talisman_guard",
-    "Desc": "符纸一烧，金光护身。",
+    "Desc": "符纸一烧，金光护体 {shield}。",
     "Tags": "Talisman,Shield,Mid",
     "BaseId": 17,
     "MinTier": "Gold"
@@ -8284,7 +8284,7 @@
     "Countdown": 4.0,
     "Shield": 32,
     "Icon": "item_armor",
-    "Desc": "荆藤编的甲，轻，挡得住刀。",
+    "Desc": "老藤编的甲。护体 {shield}，笨重但结实。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 18,
     "MinTier": "Gold"
@@ -8296,7 +8296,7 @@
     "Countdown": 4.0,
     "Shield": 29,
     "Icon": "item_armor2",
-    "Desc": "披于肩臂的铠甲，又称掩膊。",
+    "Desc": "两片铁护着肩头。护体 {shield}。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 19,
     "MinTier": "Gold"
@@ -8334,7 +8334,7 @@
     "Countdown": 5.0,
     "Heal": 103,
     "Icon": "item_pill2",
-    "Desc": "把命吊回来。蓄势长，救命用。",
+    "Desc": "把命吊回来，回 {heal} 点。蓄势长，救命用。",
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Mid",
     "BaseId": 22,
@@ -8875,7 +8875,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Heal,Mid",
     "Icon": "item_pill",
-    "Desc": "调一口真气，把气补回来。",
+    "Desc": "调一口真气，回 {heal} 点。",
     "Master": 1,
     "BaseId": 60,
     "MinTier": "Gold"
@@ -9195,7 +9195,7 @@
     "Poison": 2,
     "Tags": "Serpent,Poison,Mid",
     "Icon": "item_poison2",
-    "Desc": "蛇系第二式。毒性更重。",
+    "Desc": "杯里那影子，越看越像蛇。{dmg} 点伤，{poison} 层毒。",
     "Master": 3,
     "BaseId": 83,
     "MinTier": "Gold"
@@ -9383,7 +9383,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Shield,Haste,Mid",
     "Icon": "item_talisman3",
-    "Desc": "脱壳遁走。护住自己，顺带一张牌提速。",
+    "Desc": "脱壳遁走。护体 {shield}，顺带一张牌提速。",
     "Master": 4,
     "BaseId": 96,
     "MinTier": "Gold"
@@ -9620,7 +9620,7 @@
     "Poison": 20,
     "Tags": "Spirit,Poison,Slow",
     "Icon": "item_amulet2",
-    "Desc": "蛊神的招式。毒入五内，慢性死亡。",
+    "Desc": "蛊神的招式。{poison} 层毒，慢性死亡。",
     "Master": 4,
     "BaseId": 114,
     "MinTier": "Gold"
@@ -11106,7 +11106,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "黑褐色的毒藤，却也能解毒。",
+    "Desc": "枯藤煎的汤。回 {heal} 点。",
     "BaseId": 229,
     "MinTier": "Gold"
   },
@@ -11132,7 +11132,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "海水煎出来的，有时也解毒。",
+    "Desc": "粗盐一把。回 {heal} 点气，聊胜于无。",
     "BaseId": 231,
     "MinTier": "Gold"
   },
@@ -12354,7 +12354,7 @@
     "Countdown": 5.0,
     "Shield": 46,
     "Icon": "item_talisman_guard",
-    "Desc": "符纸一烧，金光护身。",
+    "Desc": "符纸一烧，金光护体 {shield}。",
     "Tags": "Talisman,Shield,Mid",
     "BaseId": 17,
     "MinTier": "Diamond"
@@ -12366,7 +12366,7 @@
     "Countdown": 4.0,
     "Shield": 46,
     "Icon": "item_armor",
-    "Desc": "荆藤编的甲，轻，挡得住刀。",
+    "Desc": "老藤编的甲。护体 {shield}，笨重但结实。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 18,
     "MinTier": "Diamond"
@@ -12378,7 +12378,7 @@
     "Countdown": 4.0,
     "Shield": 43,
     "Icon": "item_armor2",
-    "Desc": "披于肩臂的铠甲，又称掩膊。",
+    "Desc": "两片铁护着肩头。护体 {shield}。",
     "Tags": "Armor,Shield,Mid",
     "BaseId": 19,
     "MinTier": "Diamond"
@@ -12416,7 +12416,7 @@
     "Countdown": 5.0,
     "Heal": 149,
     "Icon": "item_pill2",
-    "Desc": "把命吊回来。蓄势长，救命用。",
+    "Desc": "把命吊回来，回 {heal} 点。蓄势长，救命用。",
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Mid",
     "BaseId": 22,
@@ -12957,7 +12957,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Heal,Mid",
     "Icon": "item_pill",
-    "Desc": "调一口真气，把气补回来。",
+    "Desc": "调一口真气，回 {heal} 点。",
     "Master": 1,
     "BaseId": 60,
     "MinTier": "Diamond"
@@ -13277,7 +13277,7 @@
     "Poison": 3,
     "Tags": "Serpent,Poison,Mid",
     "Icon": "item_poison2",
-    "Desc": "蛇系第二式。毒性更重。",
+    "Desc": "杯里那影子，越看越像蛇。{dmg} 点伤，{poison} 层毒。",
     "Master": 3,
     "BaseId": 83,
     "MinTier": "Diamond"
@@ -13465,7 +13465,7 @@
     "Keywords": "Exhaust",
     "Tags": "Incantation,Shield,Haste,Mid",
     "Icon": "item_talisman3",
-    "Desc": "脱壳遁走。护住自己，顺带一张牌提速。",
+    "Desc": "脱壳遁走。护体 {shield}，顺带一张牌提速。",
     "Master": 4,
     "BaseId": 96,
     "MinTier": "Diamond"
@@ -13702,7 +13702,7 @@
     "Poison": 32,
     "Tags": "Spirit,Poison,Slow",
     "Icon": "item_amulet2",
-    "Desc": "蛊神的招式。毒入五内，慢性死亡。",
+    "Desc": "蛊神的招式。{poison} 层毒，慢性死亡。",
     "Master": 4,
     "BaseId": 114,
     "MinTier": "Diamond"
@@ -15188,7 +15188,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "黑褐色的毒藤，却也能解毒。",
+    "Desc": "枯藤煎的汤。回 {heal} 点。",
     "BaseId": 229,
     "MinTier": "Diamond"
   },
@@ -15214,7 +15214,7 @@
     "Keywords": "Exhaust",
     "Tags": "Pill,Heal,Fast,Growth",
     "Icon": "item_pill",
-    "Desc": "海水煎出来的，有时也解毒。",
+    "Desc": "粗盐一把。回 {heal} 点气，聊胜于无。",
     "BaseId": 231,
     "MinTier": "Diamond"
   },

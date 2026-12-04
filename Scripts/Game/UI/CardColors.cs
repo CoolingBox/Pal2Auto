@@ -226,6 +226,61 @@ public static class CardColors
         return text.TrimEnd();
     }
 
+    /// <summary>
+    /// 把描述里的占位符替换成**校准后的实际数值**（按阶放大 + 附魔 + 局内差值）。
+    ///
+    /// 为什么用占位符而不是写死数字：数值随阶变化，写死的数字在别的阶上一定是错的。
+    /// 为什么入参是 RunCard 而不是 CardConfig：只有 RunCard 知道「这张是金阶、被百炼台改过 +2、还附了锋锐」。
+    ///
+    /// 支持的位：{dmg} {shield} {heal} {poison} {haste} {multi} {cd}
+    /// </summary>
+    public static string ResolveDesc(RunCard card)
+    {
+        if (card == null || card.Config == null)
+        {
+            return "";
+        }
+
+        string desc = card.Config.Desc;
+        if (string.IsNullOrEmpty(desc) || desc.IndexOf('{') < 0)
+        {
+            return desc;
+        }
+
+        desc = desc.Replace("{dmg}", card.Damage.ToString());
+        desc = desc.Replace("{shield}", card.Shield.ToString());
+        desc = desc.Replace("{heal}", card.Heal.ToString());
+        desc = desc.Replace("{poison}", card.Poison.ToString());
+
+        CardConfig cfg = card.Config;
+        desc = desc.Replace("{haste}", cfg.HasteTime.ToString("0.0"));
+        desc = desc.Replace("{multi}", (cfg.MultiCount > 0 ? cfg.MultiCount : 1).ToString());
+        desc = desc.Replace("{cd}", cfg.Countdown.ToString("0.0"));
+        return desc;
+    }
+
+    /// <summary>战斗内没有 RunCard（只有按阶展开后的 CardConfig），用这个版本。</summary>
+    public static string ResolveDesc(CardConfig card)
+    {
+        if (card == null)
+        {
+            return "";
+        }
+        string desc = card.Desc;
+        if (string.IsNullOrEmpty(desc) || desc.IndexOf('{') < 0)
+        {
+            return desc;
+        }
+        desc = desc.Replace("{dmg}", card.Damage.ToString());
+        desc = desc.Replace("{shield}", card.Shield.ToString());
+        desc = desc.Replace("{heal}", card.Heal.ToString());
+        desc = desc.Replace("{poison}", card.Poison.ToString());
+        desc = desc.Replace("{haste}", card.HasteTime.ToString("0.0"));
+        desc = desc.Replace("{multi}", (card.MultiCount > 0 ? card.MultiCount : 1).ToString());
+        desc = desc.Replace("{cd}", card.Countdown.ToString("0.0"));
+        return desc;
+    }
+
     /// <summary>tooltip 用的完整钩子说明：每条一行「◈ 自己出牌：护体 +3」。</summary>
     public static string HookDetail(CardConfig card)
     {
