@@ -211,6 +211,21 @@ def main():
     for c in out:
         by_tier[c["MinTier"]] = by_tier.get(c["MinTier"], 0) + 1
     print("展开后 %d 条（最大 Id %d）：%s" % (len(out), max_id, by_tier))
+
+    # 自检：各阶数量必须阶梯递增（铜 <= 银 <= 金 <= 钻）。
+    # 因为「起步阶越高、能展开的阶越少」，所以低阶的条数必然不多于高阶。
+    # 如果四个数完全相等，几乎一定是「所有卡的 MinTier 都被抹成了铜」——
+    # 2026-12-05 就是这样丢了 197 张卡的起步阶，而且表看起来特别整齐，三次都没发现。
+    seq = [by_tier.get(t, 0) for t in TIER_NAME]
+    if len(set(seq)) == 1:
+        print("警告：各阶数量完全相等（%s）——极可能所有卡被当成了同一起步阶。" % seq)
+        print("      检查压平脚本是否 pop 掉了 MinTier。")
+    else:
+        for i in range(len(seq) - 1):
+            if seq[i] > seq[i + 1]:
+                print("警告：%s(%d) 多于 %s(%d) ——阶位分布反了，可能有卡的 MinTier 错了。"
+                      % (TIER_NAME[i], seq[i], TIER_NAME[i + 1], seq[i + 1]))
+                break
     return 0
 
 
