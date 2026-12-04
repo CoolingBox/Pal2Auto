@@ -251,6 +251,7 @@ public static class CardColors
         desc = desc.Replace("{shield}", card.Shield.ToString());
         desc = desc.Replace("{heal}", card.Heal.ToString());
         desc = desc.Replace("{poison}", card.Poison.ToString());
+        desc = desc.Replace("{expose}", card.Config.Expose.ToString());
 
         CardConfig cfg = card.Config;
         desc = desc.Replace("{haste}", cfg.HasteTime.ToString("0.0"));
@@ -275,6 +276,7 @@ public static class CardColors
         desc = desc.Replace("{shield}", card.Shield.ToString());
         desc = desc.Replace("{heal}", card.Heal.ToString());
         desc = desc.Replace("{poison}", card.Poison.ToString());
+        desc = desc.Replace("{expose}", card.Expose.ToString());
         desc = desc.Replace("{haste}", card.HasteTime.ToString("0.0"));
         desc = desc.Replace("{multi}", (card.MultiCount > 0 ? card.MultiCount : 1).ToString());
         desc = desc.Replace("{cd}", card.Countdown.ToString("0.0"));

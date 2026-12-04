@@ -203,9 +203,22 @@ public partial class CardView : Control
         _boardMat.SetShaderParameter("bar_color", primary);
         _boardMat.SetShaderParameter("bar", 0f);
 
-        TooltipText = card.Name + "（蓄势 " + card.Countdown.ToString("0.0") + " 秒）\n" +
-                      CardColors.EffectSummary(card) + "\n" + CardColors.ResolveDesc(card) +
-                      CardColors.HookDetail(card);
+        // tooltip 分三层：效果 → 机制细节 → 背景。三者性质不同，不该揉成一段。
+        string tip = card.Name + "（蓄势 " + card.Countdown.ToString("0.0") + " 秒）\n" +
+                     CardColors.EffectSummary(card) + "\n";
+
+        string desc = CardColors.ResolveDesc(card);
+        if (!string.IsNullOrEmpty(desc))
+        {
+            tip += desc + "\n";
+        }
+        tip += CardColors.HookDetail(card);
+
+        if (!string.IsNullOrEmpty(card.Flavor))
+        {
+            tip += "\n—— " + card.Flavor;
+        }
+        TooltipText = tip;
     }
 
     public void SetEmpty()

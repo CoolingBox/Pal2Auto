@@ -197,6 +197,16 @@ public class CardConfig : BaseConfig
     public string Desc = "";
 
     /// <summary>
+    /// 背景故事。和 Desc 分工不同：
+    /// - Desc 是「这张卡干什么」，简洁、带占位符、随数值变
+    /// - Flavor 是「这张卡为什么存在」，是文案，永远不改
+    ///
+    /// 混在一起的后果就是「蛊神的招式。8 层毒，慢性死亡」——
+    /// 前半句不该动，后半句跟着数值动，两种需求拧在一行里。
+    /// </summary>
+    public string Flavor = "";
+
+    /// <summary>
     /// 标签（可多个，逗号分隔）。照《大巴扎》的做法：一张卡同时属于若干类别，
     /// 商店、奇遇、偏好筛选都靠它，不靠卡名 —— 改文案不该影响概率。
     /// 词表见 Docs/装备与技能设计.md ：家族(Palm/SaberArt/SwordArt/Formation/Spirit/Serpent/Fox/Tiger/Incantation/Ultimate)、
