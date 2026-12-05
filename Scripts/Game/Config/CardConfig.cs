@@ -184,6 +184,12 @@ public class CardConfig : BaseConfig
     /// <summary>绝技是否无视护体（雷兽）。</summary>
     public bool UltimatePierce;
 
+    /// <summary>
+    /// 阵法成长：布下这个阵之后，每打出一张攻击牌，**那张牌**永久 +N 伤（本场）。
+    /// 和普通光环的区别：光环是「每张牌都 +N」，成长是「牌越打越强」——后者会滚雪球。
+    /// </summary>
+    public int GrowOnAttack;
+
     /// <summary>概率重放：每次打出后，按这个百分比（0~100）再结算一次。</summary>
     public int ReplayChance;
     /// <summary>最多重放几次（不含本来的那一次）。</summary>

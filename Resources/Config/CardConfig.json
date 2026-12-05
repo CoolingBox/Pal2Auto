@@ -630,7 +630,6 @@
     "Name": "聚灵阵",
     "Type": "Support",
     "Countdown": 4.5,
-    "Damage": 1,
     "Aura": true,
     "Tags": "Formation,Aura,Mid",
     "Master": 2,
@@ -639,7 +638,8 @@
     "BaseId": 145,
     "PriorityDraw": true,
     "Flavor": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
-    "MinTier": "Copper"
+    "MinTier": "Copper",
+    "GrowOnAttack": 1
   },
   {
     "Id": 146,
@@ -3011,7 +3011,6 @@
     "Name": "聚灵阵",
     "Type": "Support",
     "Countdown": 4.5,
-    "Damage": 2,
     "Aura": true,
     "Tags": "Formation,Aura,Mid",
     "Master": 2,
@@ -3020,7 +3019,8 @@
     "BaseId": 145,
     "PriorityDraw": true,
     "Flavor": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "GrowOnAttack": 1
   },
   {
     "Id": 1146,
@@ -6615,7 +6615,6 @@
     "Name": "聚灵阵",
     "Type": "Support",
     "Countdown": 4.5,
-    "Damage": 3,
     "Aura": true,
     "Tags": "Formation,Aura,Mid",
     "Master": 2,
@@ -6624,7 +6623,8 @@
     "BaseId": 145,
     "PriorityDraw": true,
     "Flavor": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "GrowOnAttack": 1
   },
   {
     "Id": 2146,
@@ -10894,7 +10894,6 @@
     "Name": "聚灵阵",
     "Type": "Support",
     "Countdown": 4.5,
-    "Damage": 4,
     "Aura": true,
     "Tags": "Formation,Aura,Mid",
     "Master": 2,
@@ -10903,7 +10902,8 @@
     "BaseId": 145,
     "PriorityDraw": true,
     "Flavor": "仙霞入门阵：把四周灵气收拢过来，此后每一手都重一分。",
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "GrowOnAttack": 1
   },
   {
     "Id": 3146,

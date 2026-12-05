@@ -203,6 +203,9 @@ public sealed class FighterState
     // —— 光环（本场永久加成）——
     /// <summary>所有牌的伤害 +N（光环牌打出来时累加）。</summary>
     public int AuraDamage;
+
+    /// <summary>阵法成长速率：每打出一张攻击牌，那张牌本场 +N 伤。</summary>
+    public int AuraGrowOnAttack;
     /// <summary>所有牌的护体 +N。</summary>
     public int AuraShield;
     /// <summary>自身**常驻破绽**层数（阵法类光环：火阵让阵中人一直露破绽）。</summary>
@@ -222,6 +225,22 @@ public sealed class FighterState
 
     /// <summary>场上的御灵（最多 MaxSummons 只，超了顶掉最老的）。</summary>
     public List<SummonState> Summons = new List<SummonState>();
+
+    /// <summary>
+    /// 阵法的成长加成：卡 id → 本场已经攒到的额外伤害。
+    /// 聚灵阵这类「每打一张攻击牌给那张牌 +1」的阵，把成长记在这里。
+    /// </summary>
+    public Dictionary<int, int> CardGrowth = new Dictionary<int, int>();
+
+    public int GrowthDamageOf(int cardId)
+    {
+        int value;
+        if (CardGrowth.TryGetValue(cardId, out value))
+        {
+            return value;
+        }
+        return 0;
+    }
 
     /// <summary>
     /// 本场每张卡打出了几次（按卡 id 记）。
@@ -1090,6 +1109,14 @@ public sealed class DeckBattle
         int playsSoFar = owner.PlaysOf(card.Id);
         owner.PlayCounts[card.Id] = playsSoFar + 1;
 
+        // 聚灵阵这类成长阵：这张攻击牌本场永久变强
+        if (owner.AuraGrowOnAttack > 0 && card.Type == CardType.Attack)
+        {
+            int grown;
+            owner.CardGrowth.TryGetValue(card.Id, out grown);
+            owner.CardGrowth[card.Id] = grown + owner.AuraGrowOnAttack;
+        }
+
         HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
         HookRunner.Dispatch(foe, owner, HookType.EnemyPlay, 0, events);
 
@@ -1298,6 +1325,8 @@ public sealed class DeckBattle
             Enemy.AuraExpose += formation.Expose;
         }
 
+        Player.AuraGrowOnAttack += formation.GrowOnAttack;
+
         // 阵自带的钩子（雷阵「每出一张牌打 1 点」这类）
         HookRunner.Register(Player, formation);
 
@@ -1313,6 +1342,7 @@ public sealed class DeckBattle
         }
 
         Player.AuraDamage -= _plantedFormation.Damage + _plantedFormation.Spell;
+        Player.AuraGrowOnAttack -= _plantedFormation.GrowOnAttack;
         Player.AuraShield -= _plantedFormation.Shield;
         Player.AuraFreezeBonus -= _plantedFormation.FreezeTime;
         Player.AuraHasteOnPlay -= _plantedFormation.HasteTime;
@@ -1448,13 +1478,14 @@ public sealed class DeckBattle
             // 掌法：本场每打出过一次多 2 点，但**封顶 5 次**（+10）。
             // 不封顶的话，8 张同名掌法共享同一个计数，第 10 次出手就是 +20，
             // 实测 8 张穿云裂石 14.7 秒打穿 400 血 —— 滚得太快，成了「越打越无敌」。
+            int formationGrowth = owner.GrowthDamageOf(card.Id);
             int palmStacks = card.HasTag("Palm") ? owner.PlaysOf(card.Id) : 0;
             if (palmStacks > PalmMaxStacks)
             {
                 palmStacks = PalmMaxStacks;
             }
             int palmGrowth = palmStacks * 2;
-            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage + palmGrowth,
+            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage + formationGrowth + palmGrowth,
                 pierce, out absorbed, events);
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
