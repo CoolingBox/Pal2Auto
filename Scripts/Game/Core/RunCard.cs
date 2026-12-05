@@ -329,23 +329,14 @@ public sealed class RunCard
             return null;
         }
 
-        CardConfig copy = new CardConfig();
-        copy.Id = cfg.Id;
-        copy.Name = cfg.Name;
-        copy.Type = cfg.Type;
-        copy.Tags = cfg.Tags;
-        copy.Icon = cfg.Icon;
-        copy.Desc = cfg.Desc;
-        copy.Keywords = cfg.Keywords;
-        copy.Element = cfg.Element;
-        copy.Scope = cfg.Scope;
-        copy.Master = cfg.Master;
-        copy.MinTier = cfg.MinTier;
-        copy.StarterOnly = cfg.StarterOnly;
+        // 先整份复制配置（新字段自动带上），再覆盖「随阶位/附魔/局内差值变化」的那几个。
+        // 以前是手写白名单，漏了 6 次字段（最近一次漏的是御灵三档，导致灵出手伤害全 0）。
+        CardConfig copy = cfg.ShallowCopy();
+
         copy.PriorityDraw = PriorityDraw;
         copy.BottomOfDeck = BottomOfDeck;
 
-        // 数值走 RunCard 的已缩放属性（阶位 → 附魔），不读 cfg 的原值
+        // 数值走 RunCard 的已缩放属性（阶位 → 附魔 → 局内差值），不读 cfg 的原值
         copy.Countdown = Countdown;
         copy.Damage = Damage;
         copy.Spell = Spell;
@@ -353,61 +344,8 @@ public sealed class RunCard
         copy.Heal = Heal;
         copy.Poison = Poison;
 
-        // 机制类不随阶位涨（见 Docs/卡牌等阶与商店.md），原样抄
+        // 破绽是机制类不随阶涨，但要叠上局内差值
         copy.Expose = System.Math.Max(0, cfg.Expose + Local.Expose);
-        copy.IgnoreShield = cfg.IgnoreShield;
-        copy.HandSelf = cfg.HandSelf;
-        copy.HandFoe = cfg.HandFoe;
-        copy.HandTime = cfg.HandTime;
-        copy.HasteCount = cfg.HasteCount;
-        copy.HasteTime = cfg.HasteTime;
-        copy.SlowCount = cfg.SlowCount;
-        copy.SlowTime = cfg.SlowTime;
-        copy.FreezeCount = cfg.FreezeCount;
-        copy.FreezeTime = cfg.FreezeTime;
-        copy.ChargeCount = cfg.ChargeCount;
-        copy.BaseId = cfg.BaseId;
-
-        // 御灵三档（2026-12-06 补）：漏了这三个，灵召唤出来普攻/技能/绝技全是 0 ——
-        // 机制在跑、蓄能在走、灵在出手，但每次伤害是 0。这是最难发现的一类 bug：
-        // 界面上什么都对（灵在场、蓄能条在动），只有数字是 0。
-        copy.NormalDamage = cfg.NormalDamage;
-        copy.SkillDamage = cfg.SkillDamage;
-        copy.UltimateDamage = cfg.UltimateDamage;
-        copy.SkillPoison = cfg.SkillPoison;
-        copy.UltimatePoison = cfg.UltimatePoison;
-        copy.SkillFreeze = cfg.SkillFreeze;
-        copy.SkillShield = cfg.SkillShield;
-        copy.SkillMulti = cfg.SkillMulti;
-        copy.UltimatePierce = cfg.UltimatePierce;
-
-        // 概率重放（五雷咒这类）：漏了就是「机制写了但永远不触发」
-        copy.ReplayChance = cfg.ReplayChance;
-        copy.ReplayMax = cfg.ReplayMax;
-
-        // 文案与钩子：漏了钩子，整张卡的机制直接失效
-        copy.Flavor = cfg.Flavor;
-        copy.Hooks = cfg.Hooks;
-        copy.Aura = cfg.Aura;
-        copy.Retain = cfg.Retain;
-        // 下面两个是「后加的机制字段」，曾经漏在这里 ——
-        // 漏了的表现是：面板上写得清清楚楚，进战斗一点效果没有（野球拳不塞牌、催命符不催命）。
-        // 以后往 CardConfig 加机制字段，先来这里补一行。
-        copy.SpawnCardId = cfg.SpawnCardId;
-        copy.FatigueShift = cfg.FatigueShift;
-        copy.Retain = cfg.Retain;
-        copy.Aura = cfg.Aura;
-        copy.Hooks = cfg.Hooks;
-        // 战斗临时差值：本场 buff 记在这里，战斗结束跟着副本一起丢，不进存档
-        copy.BattleDelta = new CardDelta();
-        // MultiCount 的语义是「打几次」：配置里 0 和 1 都表示单次，
-        // 所以「多动 +1」要先把它归一到 1 再加，否则对单次卡 +1 还是 1（等于没加）。
-        int baseMulti = cfg.MultiCount <= 1 ? 1 : cfg.MultiCount;
-        copy.MultiCount = baseMulti + BonusMulti;
-        if (copy.MultiCount < 1)
-        {
-            copy.MultiCount = 1;
-        }
 
         return copy;
     }

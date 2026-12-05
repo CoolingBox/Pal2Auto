@@ -65,6 +65,19 @@ public enum SpellElement
 
 public class CardConfig : BaseConfig
 {
+    /// <summary>
+    /// 全字段浅拷贝。给「配置表 → 战斗副本」用。
+    ///
+    /// 为什么不用手写白名单：这张卡有 60+ 个字段，手写拷贝漏过 6 次
+    /// （SpawnCardId / FatigueShift / Retain / Aura / PriorityDraw / 御灵三档），
+    /// 每次都是「机制在跑但数值是 0」这种最难查的形态。
+    /// 改成整份复制、再把「随阶位变化」的字段覆盖掉 —— 以后新加字段自动生效，漏不掉。
+    /// </summary>
+    public CardConfig ShallowCopy()
+    {
+        return (CardConfig)MemberwiseClone();
+    }
+
     public string Name = "";
     public CardType Type = CardType.Attack;
 
