@@ -163,8 +163,11 @@ public sealed class SummonState
     public CardConfig Config;
     /// <summary>蓄能进度（秒），满 ChargeMax 就转一次盘。</summary>
     public float Charge;
-    /// <summary>满蓄能需要的秒数。</summary>
-    public float ChargeMax = 3.0f;
+    /// <summary>
+    /// 满蓄能需要的秒数。
+    /// 2026-12-06：3.0 → 2.2。原因：李忆如起手要靠灵铺开，3 秒蓄能在前期战斗里等于「灵还没出手就结束了」。
+    /// </summary>
+    public float ChargeMax = 2.2f;
     /// <summary>本场已经出手几次（含普攻与技能，绝技不计）。</summary>
     public int Used;
     /// <summary>放绝技所需的出手次数（4~6）。</summary>
