@@ -367,6 +367,29 @@ public sealed class RunCard
         copy.FreezeTime = cfg.FreezeTime;
         copy.ChargeCount = cfg.ChargeCount;
         copy.BaseId = cfg.BaseId;
+
+        // 御灵三档（2026-12-06 补）：漏了这三个，灵召唤出来普攻/技能/绝技全是 0 ——
+        // 机制在跑、蓄能在走、灵在出手，但每次伤害是 0。这是最难发现的一类 bug：
+        // 界面上什么都对（灵在场、蓄能条在动），只有数字是 0。
+        copy.NormalDamage = cfg.NormalDamage;
+        copy.SkillDamage = cfg.SkillDamage;
+        copy.UltimateDamage = cfg.UltimateDamage;
+        copy.SkillPoison = cfg.SkillPoison;
+        copy.UltimatePoison = cfg.UltimatePoison;
+        copy.SkillFreeze = cfg.SkillFreeze;
+        copy.SkillShield = cfg.SkillShield;
+        copy.SkillMulti = cfg.SkillMulti;
+        copy.UltimatePierce = cfg.UltimatePierce;
+
+        // 概率重放（五雷咒这类）：漏了就是「机制写了但永远不触发」
+        copy.ReplayChance = cfg.ReplayChance;
+        copy.ReplayMax = cfg.ReplayMax;
+
+        // 文案与钩子：漏了钩子，整张卡的机制直接失效
+        copy.Flavor = cfg.Flavor;
+        copy.Hooks = cfg.Hooks;
+        copy.Aura = cfg.Aura;
+        copy.Retain = cfg.Retain;
         // 下面两个是「后加的机制字段」，曾经漏在这里 ——
         // 漏了的表现是：面板上写得清清楚楚，进战斗一点效果没有（野球拳不塞牌、催命符不催命）。
         // 以后往 CardConfig 加机制字段，先来这里补一行。
