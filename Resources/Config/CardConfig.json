@@ -2385,7 +2385,6 @@
     "Name": "雷之阵术",
     "Type": "Support",
     "Countdown": 5.0,
-    "Spell": 2,
     "Element": "Thunder",
     "Aura": true,
     "Tags": "Formation,Thunder,Aura,Mid",
@@ -2395,7 +2394,8 @@
     "BaseId": 74,
     "PriorityDraw": true,
     "Flavor": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 1075,
@@ -5656,7 +5656,6 @@
     "Name": "雷之阵术",
     "Type": "Support",
     "Countdown": 5.0,
-    "Spell": 3,
     "Element": "Thunder",
     "Aura": true,
     "Tags": "Formation,Thunder,Aura,Mid",
@@ -5666,7 +5665,8 @@
     "BaseId": 74,
     "PriorityDraw": true,
     "Flavor": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 2075,
@@ -9861,7 +9861,6 @@
     "Name": "雷之阵术",
     "Type": "Support",
     "Countdown": 5.0,
-    "Spell": 4,
     "Element": "Thunder",
     "Aura": true,
     "Tags": "Formation,Thunder,Aura,Mid",
@@ -9871,7 +9870,8 @@
     "BaseId": 74,
     "PriorityDraw": true,
     "Flavor": "布下雷阵，整场轰鸣：此后所有牌伤害 +2（雷性最烈的一门）。",
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "Hooks": "SelfPlay|Damage,1"
   },
   {
     "Id": 3075,

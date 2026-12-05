@@ -307,8 +307,16 @@ public static class DevShot
 
         for (int round = 0; round < rounds; round++)
         {
+            // --formation=N 指定布哪一门阵（默认布 145 聚灵阵，测阵法师时要用强的阵）
+            int formationArg = ReadIntArg("--formation=", 0);
+
             DeckBattle battle = DeckBattle.CreateWithCards(character.Name, character.Portrait, playerHp,
                 new List<CardConfig>(battleCards), enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
+
+            if (formationArg > 0)
+            {
+                battle.SelectedFormationId = formationArg;
+            }
 
             // --simpoison=N 开局给玩家叠 N 层毒（验「治疗带解毒」）
             int startPoison = ReadIntArg("--simpoison=", 0);

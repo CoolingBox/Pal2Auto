@@ -1275,8 +1275,9 @@ public sealed class DeckBattle
     /// <summary>
     /// 布阵。阵法卡打出时走这里 —— 先把上一个阵的贡献全部减掉，再加新的。
     ///
-    /// 注意：这里不加 `Hooks`（钩子登记在 PlayCard 的 Aura 分支统一做），
-    /// 否则换阵时旧阵的钩子会一直留在 ActiveHooks 里，永远撤不掉。
+    /// 钩子在**这里**登记（阵自己带来的钩子），不在 PlayCard 的 Aura 分支 ——
+    /// 因为阵图打出时，PlayCard 拿到的是「阵图」这张卡（Hooks 为空），
+    /// 真正要登记的是「布下的那个阵」的钩子。RevertFormation 会按 SourceName 摘掉。
     /// </summary>
     public void PlantFormation(CardConfig formation)
     {
@@ -1296,6 +1297,9 @@ public sealed class DeckBattle
         {
             Enemy.AuraExpose += formation.Expose;
         }
+
+        // 阵自带的钩子（雷阵「每出一张牌打 1 点」这类）
+        HookRunner.Register(Player, formation);
 
         _plantedFormation = formation;
     }
