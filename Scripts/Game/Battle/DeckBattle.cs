@@ -227,15 +227,24 @@ public sealed class FighterState
     public List<SummonState> Summons = new List<SummonState>();
 
     /// <summary>
-    /// 阵法的成长加成：卡 id → 本场已经攒到的额外伤害。
-    /// 聚灵阵这类「每打一张攻击牌给那张牌 +1」的阵，把成长记在这里。
+    /// 阵法的成长加成：**按卡实例**记（对象引用），不是按 card.Id。
+    ///
+    /// 同名卡是各自独立的牌 —— 两张霜刃，一张打了三次，另一张只打了一次，
+    /// 它们的成长必须不同。按 id 记会让它们共享，等于「5 张同名卡一起变强」，
+    /// 那不是成长，是复制。
+    ///
+    /// 洗回抽牌堆再抽回来，还是同一个 CardConfig 对象，成长自然跟着走。
     /// </summary>
-    public Dictionary<int, int> CardGrowth = new Dictionary<int, int>();
+    public Dictionary<CardConfig, int> CardGrowth = new Dictionary<CardConfig, int>();
 
-    public int GrowthDamageOf(int cardId)
+    public int GrowthDamageOf(CardConfig card)
     {
+        if (card == null)
+        {
+            return 0;
+        }
         int value;
-        if (CardGrowth.TryGetValue(cardId, out value))
+        if (CardGrowth.TryGetValue(card, out value))
         {
             return value;
         }
@@ -1113,8 +1122,8 @@ public sealed class DeckBattle
         if (owner.AuraGrowOnAttack > 0 && card.Type == CardType.Attack)
         {
             int grown;
-            owner.CardGrowth.TryGetValue(card.Id, out grown);
-            owner.CardGrowth[card.Id] = grown + owner.AuraGrowOnAttack;
+            owner.CardGrowth.TryGetValue(card, out grown);
+            owner.CardGrowth[card] = grown + owner.AuraGrowOnAttack;
         }
 
         HookRunner.Dispatch(owner, foe, HookType.SelfPlay, 0, events);
@@ -1478,7 +1487,7 @@ public sealed class DeckBattle
             // 掌法：本场每打出过一次多 2 点，但**封顶 5 次**（+10）。
             // 不封顶的话，8 张同名掌法共享同一个计数，第 10 次出手就是 +20，
             // 实测 8 张穿云裂石 14.7 秒打穿 400 血 —— 滚得太快，成了「越打越无敌」。
-            int formationGrowth = owner.GrowthDamageOf(card.Id);
+            int formationGrowth = owner.GrowthDamageOf(card);
             int palmStacks = card.HasTag("Palm") ? owner.PlaysOf(card.Id) : 0;
             if (palmStacks > PalmMaxStacks)
             {
