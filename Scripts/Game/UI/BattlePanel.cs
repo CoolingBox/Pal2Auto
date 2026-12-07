@@ -845,8 +845,17 @@ public class BattlePanel : BasePanel
             enemyHp = GameFlow.PendingEnemyHp;
         }
 
+        // 敌人梯队：牌组也随天数升级（任务书 §8-1）。
+        // 以前只有血涨、牌组不动，后期敌人是「血厚但只会铜卡」的沙袋。
+        int[] enemyDeck = enemy.Deck;
+        RunState runNow = RunManager.Instance != null ? RunManager.Instance.Current : null;
+        if (runNow != null)
+        {
+            enemyDeck = CardPool.EnemyDeckForDay(enemy.Deck, runNow.Day, new System.Random(9000 + runNow.Day));
+        }
+
         _battle = DeckBattle.CreateWithCards(charName, portraitKey, playerHp, deck,
-            enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
+            enemy.Name, enemy.Portrait, enemyHp, enemyDeck, playerSlots);
 
 
         // 调试：直接把两只灵放上场（--forcesummon=1），用来验证御灵槽 UI

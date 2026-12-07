@@ -93,6 +93,90 @@ public static class CardPool
     }
 
     /// <summary>能不能进商店/奖励池。起始牌组专用卡（劈砍、招架）永远不进。</summary>
+    /// <summary>
+    /// 第 day 天的敌人该拿什么牌组。
+    ///
+    /// 任务书（Docs/卡组战斗设计.md §8）第 1 条「敌人梯队」：
+    /// 以前敌人牌组是固定的（武僧永远劈砍×3 + 招架×2），只有血随天数涨 ——
+    /// 于是后期敌人是「血厚但只会用铜卡」的沙袋，玩家 100% 胜率。
+    ///
+    /// 规则：
+    ///   张数 = 原牌组 + (day-1) 张（每天多一张）
+    ///   阶位 = 按 CardTierRules.DayWeights(day) 抽，和玩家牌组同一套权重
+    /// 这样第 8 天的敌人会有 15 张牌含银卡，第 12 天有 20 张含金卡。
+    /// </summary>
+    public static int[] EnemyDeckForDay(int[] baseDeck, int day, System.Random rng)
+    {
+        List<int> deck = new List<int>(baseDeck);
+        if (day <= 1)
+        {
+            return deck.ToArray();
+        }
+
+        List<CardConfig> pool = All();
+        if (pool == null || pool.Count == 0)
+        {
+            return deck.ToArray();
+        }
+
+        int[] weights = CardTierRules.DayWeights(day);
+        int total = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            total += weights[i];
+        }
+        if (total <= 0)
+        {
+            return deck.ToArray();
+        }
+
+        // 每天多一张，最多加到原牌组的两倍（避免后期敌人牌组无限膨胀）
+        int extra = day - 1;
+        int cap = baseDeck.Length;
+        if (extra > cap)
+        {
+            extra = cap;
+        }
+
+        for (int n = 0; n < extra; n++)
+        {
+            int roll = rng.Next(total);
+            int tier = 0;
+            int acc = 0;
+            for (int i = 0; i < weights.Length; i++)
+            {
+                acc += weights[i];
+                if (roll < acc)
+                {
+                    tier = i;
+                    break;
+                }
+            }
+
+            List<CardConfig> bucket = new List<CardConfig>();
+            for (int i = 0; i < pool.Count; i++)
+            {
+                CardConfig c = pool[i];
+                if (c == null || c.StarterOnly)
+                {
+                    continue;
+                }
+                if ((int)c.MinTier != tier)
+                {
+                    continue;
+                }
+                bucket.Add(c);
+            }
+            if (bucket.Count == 0)
+            {
+                continue;
+            }
+            deck.Add(bucket[rng.Next(bucket.Count)].Id);
+        }
+
+        return deck.ToArray();
+    }
+
     public static bool ShopEligible(CardConfig card)
     {
         if (card == null)

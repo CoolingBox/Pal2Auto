@@ -2,165 +2,165 @@
   {
     "Id": 1,
     "Encounter": [
-      137,
-      161,
-      185
+      99,
+      117,
+      135
     ],
-    "Nemesis": 193,
+    "Nemesis": 140,
     "Level": 1,
     "PlayerHp": 260
   },
   {
     "Id": 2,
     "Encounter": [
-      153,
-      180,
-      207
+      111,
+      130,
+      150
     ],
-    "Nemesis": 216,
+    "Nemesis": 157,
     "Level": 2,
     "PlayerHp": 290
   },
   {
     "Id": 3,
     "Encounter": [
-      184,
-      217,
-      250
+      134,
+      158,
+      181
     ],
-    "Nemesis": 260,
+    "Nemesis": 189,
     "Level": 3,
     "PlayerHp": 350
   },
   {
     "Id": 4,
     "Encounter": [
-      232,
-      273,
-      314
+      168,
+      198,
+      228
     ],
-    "Nemesis": 327,
+    "Nemesis": 238,
     "Level": 4,
     "PlayerHp": 440
   },
   {
     "Id": 5,
     "Encounter": [
-      295,
-      347,
-      399
+      214,
+      252,
+      290
     ],
-    "Nemesis": 417,
+    "Nemesis": 302,
     "Level": 5,
     "PlayerHp": 560
   },
   {
     "Id": 6,
     "Encounter": [
-      374,
-      440,
-      506
+      272,
+      320,
+      367
     ],
-    "Nemesis": 528,
+    "Nemesis": 383,
     "Level": 6,
     "PlayerHp": 710
   },
   {
     "Id": 7,
     "Encounter": [
-      469,
-      552,
-      635
+      340,
+      400,
+      461
     ],
-    "Nemesis": 662,
+    "Nemesis": 481,
     "Level": 7,
     "PlayerHp": 890
   },
   {
     "Id": 8,
     "Encounter": [
-      580,
-      682,
-      784
+      421,
+      495,
+      569
     ],
-    "Nemesis": 818,
+    "Nemesis": 594,
     "Level": 8,
     "PlayerHp": 1100
   },
   {
     "Id": 9,
     "Encounter": [
-      706,
-      831,
-      955
+      513,
+      603,
+      693
     ],
-    "Nemesis": 997,
+    "Nemesis": 724,
     "Level": 9,
     "PlayerHp": 1340
   },
   {
     "Id": 10,
     "Encounter": [
-      848,
-      998,
-      1148
+      616,
+      724,
+      833
     ],
-    "Nemesis": 1198,
+    "Nemesis": 869,
     "Level": 10,
     "PlayerHp": 1610
   },
   {
     "Id": 11,
     "Encounter": [
-      1007,
-      1184,
-      1362
+      731,
+      860,
+      988
     ],
-    "Nemesis": 1421,
+    "Nemesis": 1031,
     "Level": 11,
     "PlayerHp": 1910
   },
   {
     "Id": 12,
     "Encounter": [
-      1180,
-      1389,
-      1597
+      857,
+      1008,
+      1159
     ],
-    "Nemesis": 1667,
+    "Nemesis": 1210,
     "Level": 12,
     "PlayerHp": 2240
   },
   {
     "Id": 13,
     "Encounter": [
-      1370,
-      1612,
-      1854
+      994,
+      1170,
+      1346
     ],
-    "Nemesis": 1934,
+    "Nemesis": 1404,
     "Level": 13,
     "PlayerHp": 2600
   },
   {
     "Id": 14,
     "Encounter": [
-      1370,
-      1612,
-      1854
+      994,
+      1170,
+      1346
     ],
-    "Nemesis": 1934,
+    "Nemesis": 1404,
     "Level": 13,
     "PlayerHp": 2600
   },
   {
     "Id": 15,
     "Encounter": [
-      1370,
-      1612,
-      1854
+      994,
+      1170,
+      1346
     ],
-    "Nemesis": 1934,
+    "Nemesis": 1404,
     "Level": 13,
     "PlayerHp": 2600
   }

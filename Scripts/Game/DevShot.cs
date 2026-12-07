@@ -395,8 +395,15 @@ public static class DevShot
         // --formation=N 指定布哪一门阵（默认布 145 聚灵阵，测阵法师时要用强的阵）
             int formationArg = ReadIntArg("--formation=", 0);
 
+            // 敌人牌组也按天数升级（--simday 时）
+            int[] simEnemyDeck = enemy.Deck;
+            if (simDay > 0)
+            {
+                simEnemyDeck = CardPool.EnemyDeckForDay(enemy.Deck, simDay, new System.Random(9000 + simDay));
+            }
+
             DeckBattle battle = DeckBattle.CreateWithCards(character.Name, character.Portrait, playerHp,
-                new List<CardConfig>(battleCards), enemy.Name, enemy.Portrait, enemyHp, enemy.Deck, playerSlots);
+                new List<CardConfig>(battleCards), enemy.Name, enemy.Portrait, enemyHp, simEnemyDeck, playerSlots);
 
             if (formationArg > 0)
             {
