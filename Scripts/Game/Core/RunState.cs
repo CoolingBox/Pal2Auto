@@ -60,8 +60,11 @@ public sealed class RunState
     /// 我们缩到本作的量级：升到 2 级 +8，之后每级比上一级多 +2（2 级 +8、3 级 +10、4 级 +12…）。
     /// 15 级累计 +294，基础 260 → 554。
     /// </summary>
-    public const int HpGainFirst = 8;
-    public const int HpGainStep = 2;
+    // 升级加血：每级增量按 30 / 60 / 90 / 120…（等差，步长 30）涨。
+    // 旧值 8 / 10 / 12（步长 2）太缓 —— 12 级才 +198 血，而敌人从 100 涨到 500，
+    // 玩家的血条在中后期等于没有成长。这一版让「升级」在血条上看得见。
+    public const int HpGainFirst = 30;
+    public const int HpGainStep = 30;
 
     /// <summary>这一级本身给多少气血（2 级起算）。</summary>
     public static int HpGainOfLevel(int level)
