@@ -76,6 +76,20 @@ public sealed class RunState
         return HpGainFirst + HpGainStep * (level - 2);
     }
 
+    /// <summary>指定等级的气血上限（不含「铁骨」这类局内奖励）。模拟与 UI 预览共用。</summary>
+    public static int BaseHpOfLevel(int level)
+    {
+        if (level < 1)
+        {
+            level = 1;
+        }
+        if (level > MaxLevel)
+        {
+            level = MaxLevel;
+        }
+        return 260 + HpGainTotal(level);
+    }
+
     /// <summary>从 1 级升到 level 累计加了多少气血。</summary>
     public static int HpGainTotal(int level)
     {

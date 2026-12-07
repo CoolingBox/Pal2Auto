@@ -229,6 +229,76 @@ public static class DevShot
     /// 无头批量对局：--sim=20 打 20 场，只打印胜负与用时。
     /// 用来在没人陪玩时量一下改动对胜率的影响，别靠感觉调数值。
     /// </summary>
+    /// <summary>
+    /// 「第 day 天该有什么牌组」—— 敌血校准用的模拟工具。
+    ///
+    /// 以前模拟只能用起手 8 张打任意敌人，等于「最弱的矛 vs 最强的盾」，测出来的战斗时长不可信。
+    /// 这里按天数和阅历推进模拟典型构筑：
+    ///   张数：起手 8 张 + 每天约 1.5 张（含合成/删卡，取净值）
+    ///   阶位：按 CardTierRules.DayWeights 抽（和敌人牌组同一套权重）
+    /// 抽卡从真实卡池随机（排除起始卡）。
+    /// </summary>
+    private static List<int> BuildTypicalDeck(CharacterConfig character, int day, System.Random rng)
+    {
+        List<int> deck = new List<int>(character.Deck);
+        int extra = (int)System.Math.Round((day - 1) * 1.5);
+
+        List<CardConfig> pool = CardPool.All();
+        if (pool == null || pool.Count == 0)
+        {
+            return deck;
+        }
+
+        int[] weights = CardTierRules.DayWeights(day);
+        int total = 0;
+        for (int i = 0; i < weights.Length; i++)
+        {
+            total += weights[i];
+        }
+        if (total <= 0)
+        {
+            return deck;
+        }
+
+        for (int n = 0; n < extra; n++)
+        {
+            int roll = rng.Next(total);
+            int tier = 0;
+            int acc = 0;
+            for (int i = 0; i < weights.Length; i++)
+            {
+                acc += weights[i];
+                if (roll < acc)
+                {
+                    tier = i;
+                    break;
+                }
+            }
+
+            List<CardConfig> bucket = new List<CardConfig>();
+            for (int i = 0; i < pool.Count; i++)
+            {
+                CardConfig c = pool[i];
+                if (c == null || c.StarterOnly)
+                {
+                    continue;
+                }
+                if ((int)c.MinTier != tier)
+                {
+                    continue;
+                }
+                bucket.Add(c);
+            }
+            if (bucket.Count == 0)
+            {
+                continue;
+            }
+            deck.Add(bucket[rng.Next(bucket.Count)].Id);
+        }
+
+        return deck;
+    }
+
     private static void RunSim(string raw, Node host)
     {
         int rounds;
@@ -307,7 +377,22 @@ public static class DevShot
 
         for (int round = 0; round < rounds; round++)
         {
-            // --formation=N 指定布哪一门阵（默认布 145 聚灵阵，测阵法师时要用强的阵）
+            // --simday=N 用「第 N 天该有的牌组 + 该天敌血 + 该级玩家血」跑一场。
+        // 没有这个参数时，模拟只能用起手 8 张打任意敌人 —— 那是「最强的矛 vs 最弱的盾」的错配。
+        int simDay = ReadIntArg("--simday=", 0);
+        if (simDay > 0)
+        {
+            int lv = System.Math.Max(1, System.Math.Min(13, simDay));
+            playerHp = RunState.BaseHpOfLevel(lv);
+            playerDeck = BuildTypicalDeck(character, simDay, new System.Random(20261207 + simDay));
+            playerSlots = lv >= 6 ? 7 : (lv >= 4 ? 6 : 5);
+            int dayHp = RunState.EncounterHp(simDay, 1);
+            enemyHp = dayHp;
+            GD.Print("SIMDAY 第 " + simDay + " 天：玩家 Lv" + lv + " " + playerHp + " 血 / " +
+                     playerDeck.Count + " 张牌 / " + playerSlots + " 槽，敌人 " + enemyHp + " 血");
+        }
+
+        // --formation=N 指定布哪一门阵（默认布 145 聚灵阵，测阵法师时要用强的阵）
             int formationArg = ReadIntArg("--formation=", 0);
 
             DeckBattle battle = DeckBattle.CreateWithCards(character.Name, character.Portrait, playerHp,
