@@ -238,6 +238,17 @@ public static class DevShot
     ///   阶位：按 CardTierRules.DayWeights 抽（和敌人牌组同一套权重）
     /// 抽卡从真实卡池随机（排除起始卡）。
     /// </summary>
+    /// <summary>
+    /// 「第 day 天该有什么牌组」—— 敌血校准用的模拟工具。
+    ///
+    /// 2026-12-09 重写：原来是无脑随机抽卡，抽出来的牌组没有协同（剑卡配毒卡、器物配刀法），
+    /// 胜率被严重低估。真实玩家会「围绕自己的主系构筑」——这里按协同度加权：
+    ///   1. 先看角色起手牌组的标签，找出他的「主系」（出现次数最多的体系标签）
+    ///   2. 抽卡时，和主系同标签的牌权重 ×4，同 Type 的 ×2，其它 ×1
+    ///   3. Type 配比上偏向攻击（玩家不会拿一半护体卡去打人）
+    ///
+    /// 这仍然不是「最优构筑」，但至少是「像人打出来的构筑」。
+    /// </summary>
     private static List<int> BuildTypicalDeck(CharacterConfig character, int day, System.Random rng)
     {
         List<int> deck = new List<int>(character.Deck);
@@ -260,6 +271,38 @@ public static class DevShot
             return deck;
         }
 
+        // 找主系：起手牌组里出现最多的「体系标签」
+        string[] systemTags = { "Sword", "SwordArt", "Palm", "Tiger", "SaberArt", "Poison", "Spell", "Formation", "Summon", "Gu" };
+        Dictionary<string, int> systemHits = new Dictionary<string, int>();
+        for (int i = 0; i < character.Deck.Length; i++)
+        {
+            CardConfig starter = ConfigManager.GetOne<CardConfig>(character.Deck[i]);
+            if (starter == null)
+            {
+                continue;
+            }
+            string tags = starter.Tags ?? "";
+            for (int t = 0; t < systemTags.Length; t++)
+            {
+                if (tags.Contains(systemTags[t]))
+                {
+                    int hit;
+                    systemHits.TryGetValue(systemTags[t], out hit);
+                    systemHits[systemTags[t]] = hit + 1;
+                }
+            }
+        }
+        string mainSystem = "";
+        int bestHits = 0;
+        foreach (KeyValuePair<string, int> pair in systemHits)
+        {
+            if (pair.Value > bestHits)
+            {
+                bestHits = pair.Value;
+                mainSystem = pair.Key;
+            }
+        }
+
         for (int n = 0; n < extra; n++)
         {
             int roll = rng.Next(total);
@@ -275,25 +318,54 @@ public static class DevShot
                 }
             }
 
+            // 加权抽：主系 ×4，攻击类 ×2，其余 ×1
             List<CardConfig> bucket = new List<CardConfig>();
+            List<int> bucketWeights = new List<int>();
             for (int i = 0; i < pool.Count; i++)
             {
                 CardConfig c = pool[i];
-                if (c == null || c.StarterOnly)
+                if (c == null || c.StarterOnly || (int)c.MinTier != tier)
                 {
                     continue;
                 }
-                if ((int)c.MinTier != tier)
+                string tags = c.Tags ?? "";
+                int w = 1;
+                if (mainSystem.Length > 0 && tags.Contains(mainSystem))
                 {
-                    continue;
+                    w = 4;
+                }
+                if (c.Type == CardType.Attack || c.Type == CardType.Spell)
+                {
+                    w *= 2;
+                }
+                else if (c.Type == CardType.Guard || c.Type == CardType.Heal)
+                {
+                    w = 1;
                 }
                 bucket.Add(c);
+                bucketWeights.Add(w);
             }
             if (bucket.Count == 0)
             {
                 continue;
             }
-            deck.Add(bucket[rng.Next(bucket.Count)].Id);
+
+            int wsum = 0;
+            for (int i = 0; i < bucketWeights.Count; i++)
+            {
+                wsum += bucketWeights[i];
+            }
+            int pick = rng.Next(wsum);
+            int run = 0;
+            for (int i = 0; i < bucket.Count; i++)
+            {
+                run += bucketWeights[i];
+                if (pick < run)
+                {
+                    deck.Add(bucket[i].Id);
+                    break;
+                }
+            }
         }
 
         return deck;
