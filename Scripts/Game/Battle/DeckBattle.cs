@@ -207,6 +207,9 @@ public sealed class FighterState
     /// <summary>阵法成长速率：每打出一张攻击牌，那张牌本场 +N 伤。</summary>
     public int AuraGrowOnAttack;
 
+    /// <summary>反伤：护体吸收的伤害按这个百分比反弹（%）。</summary>
+    public int ReflectPercent;
+
     /// <summary>御剑：还剩几次剑系加成。</summary>
     public int SwordCharges;
     /// <summary>御剑：加成百分比（50 = +50%）。</summary>
@@ -1122,6 +1125,19 @@ public sealed class DeckBattle
         // 钩子：自己出牌 / 敌方出牌
         int playsSoFar = owner.PlaysOf(card.Id);
         owner.PlayCounts[card.Id] = playsSoFar + 1;
+
+        // 反伤：这张牌让本场的护体带刺
+        if (card.ReflectPercent > 0)
+        {
+            owner.ReflectPercent += card.ReflectPercent;
+            BattleEvent reflectEv = new BattleEvent();
+            reflectEv.Kind = BattleEventType.Shield;
+            reflectEv.Side = SideOf(owner);
+            reflectEv.Slot = slot;
+            reflectEv.Value = owner.ReflectPercent;
+            reflectEv.Text = "反伤 " + owner.ReflectPercent + "%";
+            events.Add(reflectEv);
+        }
 
         // 御剑：这张牌给剑系预充能（可以叠次数，加成取最高的那次）
         if (card.SwordChargeCount > 0)
@@ -2054,6 +2070,27 @@ public sealed class DeckBattle
             absorbed = Math.Min(target.Shield, remaining);
             target.Shield -= absorbed;
             remaining -= absorbed;
+
+            // 反伤：护体吸收的那部分打回去（attack 为 null 时是毒/环境伤害，不反）
+            if (absorbed > 0 && target.ReflectPercent > 0 && attacker != null)
+            {
+                int reflect = absorbed * target.ReflectPercent / 100;
+                if (reflect > 0)
+                {
+                    int dummy;
+                    // 反伤本身不再触发反伤（attacker 传 null）
+                    ApplyDamage(null, attacker, reflect, true, out dummy, events);
+                    if (events != null)
+                    {
+                        BattleEvent ev = new BattleEvent();
+                        ev.Kind = BattleEventType.Damage;
+                        ev.Side = attacker == null ? BattleSide.Player : (attacker == target ? BattleSide.Player : BattleSide.Enemy);
+                        ev.Value = reflect;
+                        ev.Text = "反伤 " + reflect;
+                        events.Add(ev);
+                    }
+                }
+            }
         }
 
         if (remaining > 0)

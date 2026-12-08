@@ -2443,7 +2443,8 @@
     "Master": 2,
     "BaseId": 78,
     "Flavor": "心中持诀，心神不乱，护体兼回血。（护体 几）",
-    "MinTier": "Silver"
+    "MinTier": "Silver",
+    "ReflectPercent": 50
   },
   {
     "Id": 1079,
@@ -5732,7 +5733,8 @@
     "Master": 2,
     "BaseId": 78,
     "Flavor": "心中持诀，心神不乱，护体兼回血。（护体 几）",
-    "MinTier": "Gold"
+    "MinTier": "Gold",
+    "ReflectPercent": 50
   },
   {
     "Id": 2079,
@@ -9939,7 +9941,8 @@
     "Master": 2,
     "BaseId": 78,
     "Flavor": "心中持诀，心神不乱，护体兼回血。（护体 几）",
-    "MinTier": "Diamond"
+    "MinTier": "Diamond",
+    "ReflectPercent": 50
   },
   {
     "Id": 3079,
