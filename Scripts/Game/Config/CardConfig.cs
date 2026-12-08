@@ -138,6 +138,13 @@ public class CardConfig : BaseConfig
     /// </summary>
     public int SpawnCardId;
 
+    /// <summary>
+    /// 塞牌方向：true = 只塞给对手（干扰用得），false = 双方都塞（野球拳那种「一起挨」）。
+    /// 「塞牌」的真正价值不是伤害，而**稀释对方的牌组** —— 让对手想抽的牌抽不到。
+    /// 所以它天然克制「牌组精炼」的构筑，也正是「牌多」这个属性的意义所在。
+    /// </summary>
+    public bool SpawnToFoe;
+
     /// <summary>先发：战斗开始时优先进入起手手牌（百炼台给的）。</summary>
     public bool PriorityDraw;
 

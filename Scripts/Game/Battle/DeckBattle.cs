@@ -1515,7 +1515,14 @@ public sealed class DeckBattle
         // 野球拳式：往后两边牌组各塞一张。只动本场的抽牌堆，不动玩家真正的牌组。
         if (card.SpawnCardId > 0)
         {
-            SpawnIntoBothDecks(owner, foe, card.SpawnCardId, slot, events);
+            if (card.SpawnToFoe)
+            {
+                SpawnIntoDeck(foe, card.SpawnCardId, slot, events, "对手牌组入一张「");
+            }
+            else
+            {
+                SpawnIntoBothDecks(owner, foe, card.SpawnCardId, slot, events);
+            }
         }
 
         if (card.Damage > 0)
@@ -1821,6 +1828,28 @@ public sealed class DeckBattle
     }
 
     /// <summary>把一张卡塞进双方的抽牌堆（本场有效）。</summary>
+    /// <summary>只往一方的牌组塞一张（干扰用）。</summary>
+    private void SpawnIntoDeck(FighterState target, int cardId, int slot, List<BattleEvent> events,
+        string label)
+    {
+        CardConfig spawn = ConfigManager.GetOne<CardConfig>(cardId);
+        if (spawn == null)
+        {
+            return;
+        }
+
+        target.DrawPile.Add(spawn);
+        Shuffle(target.DrawPile, new Random());
+
+        BattleEvent ev = new BattleEvent();
+        ev.Kind = BattleEventType.Poison;
+        ev.Side = SideOf(target);
+        ev.Slot = slot;
+        ev.Value = 1;
+        ev.Text = label + spawn.Name + "」";
+        events.Add(ev);
+    }
+
     private void SpawnIntoBothDecks(FighterState owner, FighterState foe, int cardId, int slot,
         List<BattleEvent> events)
     {

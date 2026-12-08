@@ -615,6 +615,14 @@ NEW = [
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
     (144, "招架", 0, "Guard", 2.0, {"Shield": 6}, "",
      "Armor,Shield", "item_armor2", "最基础的守势。挡得住，但挡不久。"),
+
+    # ===== 塞给对手的「垃圾牌」（不进商店/奖励，只能被塞）=====
+    (316, "锈镖", 0, "Attack", 4.0, {"Damage": 1}, "",
+     "Dart,Junk", "item_dart3", "捡来的锈镖。扎一下不疼，但占地方。"),
+    (317, "腐肉", 0, "Heal", 5.0, {"Heal": 1}, "",
+     "Pill,Junk", "item_pill3", "一块腐肉。吃了不顶用，还占一手。"),
+    (318, "幻影", 0, "Attack", 5.0, {"Damage": 0}, "",
+     "Spell,Junk", "item_talisman4", "杯弓蛇影。打出去什么都没有——它本来就不存在。"),
 ]
 
 # 新卡的起步阶。1~146 的阶位写在 JSON 里、生成器不动；147 之后必须在这张表登记，
@@ -741,11 +749,12 @@ NEW_TIERS = {
     294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold",
     298: "Gold", 299: "Gold", 300: "Copper", 301: "Copper",
     302: "Copper", 303: "Copper", 305: "Copper", 306: "Copper",
-    308: "Copper", 309: "Copper", 311: "Copper", 312: "Copper"
+    308: "Copper", 309: "Copper", 311: "Copper", 312: "Copper",
+    316: "Copper", 317: "Copper", 318: "Copper"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。
-STARTER_ONLY = {143, 144}
+STARTER_ONLY = {143, 144, 316, 317, 318}
 
 # 已合并掉的重复条目（元灵归心术/真元护体/赎魂 原本四主角各一张，现合并为通用卡）。
 # 生成器如果重建它们，会和 61/62/81 撞名，所以显式丢弃。
