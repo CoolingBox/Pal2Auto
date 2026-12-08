@@ -615,6 +615,12 @@ NEW = [
      "Blade,Physical", "item_saber", "最基础的刀招。砍得动，但砍不快。"),
     (144, "招架", 0, "Guard", 2.0, {"Shield": 6}, "",
      "Armor,Shield", "item_armor2", "最基础的守势。挡得住，但挡不久。"),
+
+    # 沈欺霜的御剑流：给接下来的剑系卡预充能（先上剑意，再出招）
+    (314, "御剑诀", 2, "Support", 3.0, {"SwordChargeCount": 3, "SwordBonusPercent": 50}, "",
+     "Sword,Support,Buff", "item_sword3", "掐一道剑诀。接下来三剑，都比平时重一半。"),
+    (315, "剑意通神", 2, "Support", 4.0, {"SwordChargeCount": 4, "SwordBonusPercent": 80}, "",
+     "Sword,Support,Buff,Slow", "item_sword", "剑意冲顶。接下来四剑，几乎翻倍。"),
 ]
 
 # 新卡的起步阶。1~146 的阶位写在 JSON 里、生成器不动；147 之后必须在这张表登记，
@@ -741,7 +747,8 @@ NEW_TIERS = {
     294: "Gold", 295: "Silver", 296: "Gold", 297: "Gold",
     298: "Gold", 299: "Gold", 300: "Copper", 301: "Copper",
     302: "Copper", 303: "Copper", 305: "Copper", 306: "Copper",
-    308: "Copper", 309: "Copper", 311: "Copper", 312: "Copper"
+    308: "Copper", 309: "Copper", 311: "Copper", 312: "Copper",
+    314: "Copper", 315: "Silver"
 }
 
 # 起始牌组专用卡：不进任何商店、不出现在遭遇奖励里，只能靠删牌去掉。

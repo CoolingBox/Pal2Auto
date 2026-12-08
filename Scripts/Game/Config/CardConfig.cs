@@ -185,6 +185,15 @@ public class CardConfig : BaseConfig
     public bool UltimatePierce;
 
     /// <summary>
+    /// 御剑：打出这张牌后，接下来 N 张**剑系**卡获得加成。
+    /// 和光环的区别：光环是「一直生效」，御剑是「预充能，攒着用」——
+    /// 玩家要在「先上剑意还是先出招」之间做取舍，这是御剑流的决策点。
+    /// </summary>
+    public int SwordChargeCount;
+    /// <summary>御剑加成（百分比，50 = +50% 伤害）。</summary>
+    public int SwordBonusPercent;
+
+    /// <summary>
     /// 阵法成长：布下这个阵之后，每打出一张攻击牌，**那张牌**永久 +N 伤（本场）。
     /// 和普通光环的区别：光环是「每张牌都 +N」，成长是「牌越打越强」——后者会滚雪球。
     /// </summary>

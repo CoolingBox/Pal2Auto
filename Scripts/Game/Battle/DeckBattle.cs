@@ -206,6 +206,11 @@ public sealed class FighterState
 
     /// <summary>阵法成长速率：每打出一张攻击牌，那张牌本场 +N 伤。</summary>
     public int AuraGrowOnAttack;
+
+    /// <summary>御剑：还剩几次剑系加成。</summary>
+    public int SwordCharges;
+    /// <summary>御剑：加成百分比（50 = +50%）。</summary>
+    public int SwordBonusPercent;
     /// <summary>所有牌的护体 +N。</summary>
     public int AuraShield;
     /// <summary>自身**常驻破绽**层数（阵法类光环：火阵让阵中人一直露破绽）。</summary>
@@ -1118,6 +1123,23 @@ public sealed class DeckBattle
         int playsSoFar = owner.PlaysOf(card.Id);
         owner.PlayCounts[card.Id] = playsSoFar + 1;
 
+        // 御剑：这张牌给剑系预充能（可以叠次数，加成取最高的那次）
+        if (card.SwordChargeCount > 0)
+        {
+            owner.SwordCharges += card.SwordChargeCount;
+            if (card.SwordBonusPercent > owner.SwordBonusPercent)
+            {
+                owner.SwordBonusPercent = card.SwordBonusPercent;
+            }
+            BattleEvent swordEv = new BattleEvent();
+            swordEv.Kind = BattleEventType.Charge;
+            swordEv.Side = SideOf(owner);
+            swordEv.Slot = slot;
+            swordEv.Value = owner.SwordCharges;
+            swordEv.Text = "剑意 " + owner.SwordCharges + " 层（剑系 +" + owner.SwordBonusPercent + "%）";
+            events.Add(swordEv);
+        }
+
         // 聚灵阵这类成长阵：这张攻击牌本场永久变强
         if (owner.AuraGrowOnAttack > 0 && card.Type == CardType.Attack)
         {
@@ -1487,6 +1509,21 @@ public sealed class DeckBattle
             // 掌法：本场每打出过一次多 2 点，但**封顶 5 次**（+10）。
             // 不封顶的话，8 张同名掌法共享同一个计数，第 10 次出手就是 +20，
             // 实测 8 张穿云裂石 14.7 秒打穿 400 血 —— 滚得太快，成了「越打越无敌」。
+            // 御剑：剑系卡吃一次加成，然后消耗一层
+            int swordBonus = 0;
+            if (owner.SwordCharges > 0 && card.HasTag("Sword") && owner.SwordBonusPercent > 0)
+            {
+                swordBonus = (card.Damage + owner.AuraDamage) * owner.SwordBonusPercent / 100;
+                owner.SwordCharges -= 1;
+                BattleEvent swordHit = new BattleEvent();
+                swordHit.Kind = BattleEventType.Charge;
+                swordHit.Side = SideOf(owner);
+                swordHit.Slot = slot;
+                swordHit.Value = swordBonus;
+                swordHit.Text = "御剑 +" + swordBonus;
+                events.Add(swordHit);
+            }
+
             int formationGrowth = owner.GrowthDamageOf(card);
             int palmStacks = card.HasTag("Palm") ? owner.PlaysOf(card.Id) : 0;
             if (palmStacks > PalmMaxStacks)
@@ -1494,7 +1531,7 @@ public sealed class DeckBattle
                 palmStacks = PalmMaxStacks;
             }
             int palmGrowth = palmStacks * 2;
-            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage + formationGrowth + palmGrowth,
+            int dealt = ApplyDamage(owner, foe, card.Damage + owner.AuraDamage + formationGrowth + palmGrowth + swordBonus,
                 pierce, out absorbed, events);
             AddDamageEvent(owner, foe, slot, card, dealt, absorbed, SpellElement.None, events);
         }
