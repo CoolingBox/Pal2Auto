@@ -136,6 +136,12 @@ public class CardConfig : BaseConfig
     /// 只在本场战斗内生效，不改玩家牌组 —— 野球拳用的就是这个：
     /// 一人一拳，两边牌组都变厚，谁抽到谁再打一拳。
     /// </summary>
+    /// <summary>
+    /// 自毒：打出这张牌时，**自己**叠 N 层毒。
+    /// 塞给对手的垃圾牌靠这个变成真正的负资产 —— 不打占手牌，打了掉血。
+    /// </summary>
+    public int PoisonSelf;
+
     public int SpawnCardId;
 
     /// <summary>

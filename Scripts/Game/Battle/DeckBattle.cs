@@ -1513,6 +1513,24 @@ public sealed class DeckBattle
         }
 
         // 野球拳式：往后两边牌组各塞一张。只动本场的抽牌堆，不动玩家真正的牌组。
+        // 自毒：这张牌打进自己身体里（塞来的垃圾牌用）
+        if (card.PoisonSelf > 0)
+        {
+            int before = owner.PoisonStacks;
+            owner.PoisonStacks = System.Math.Min(PoisonMaxStacks, owner.PoisonStacks + card.PoisonSelf);
+            int gained = owner.PoisonStacks - before;
+            if (gained > 0)
+            {
+                BattleEvent selfEv = new BattleEvent();
+                selfEv.Kind = BattleEventType.Poison;
+                selfEv.Side = SideOf(owner);
+                selfEv.Slot = slot;
+                selfEv.Value = gained;
+                selfEv.Text = "中毒 +" + gained;
+                events.Add(selfEv);
+            }
+        }
+
         if (card.SpawnCardId > 0)
         {
             if (card.SpawnToFoe)
