@@ -1534,7 +1534,8 @@
     "StarterOnly": true,
     "MinTier": "Copper",
     "BaseId": 317,
-    "PoisonSelf": 2
+    "PoisonSelf": 2,
+    "Keywords": "Exhaust"
   },
   {
     "Id": 318,
@@ -4683,7 +4684,8 @@
     "StarterOnly": true,
     "MinTier": "Silver",
     "BaseId": 317,
-    "PoisonSelf": 2
+    "PoisonSelf": 2,
+    "Keywords": "Exhaust"
   },
   {
     "Id": 1318,
@@ -8889,7 +8891,8 @@
     "StarterOnly": true,
     "MinTier": "Gold",
     "BaseId": 317,
-    "PoisonSelf": 2
+    "PoisonSelf": 2,
+    "Keywords": "Exhaust"
   },
   {
     "Id": 2318,
@@ -13324,7 +13327,8 @@
     "StarterOnly": true,
     "MinTier": "Diamond",
     "BaseId": 317,
-    "PoisonSelf": 2
+    "PoisonSelf": 2,
+    "Keywords": "Exhaust"
   },
   {
     "Id": 3318,
