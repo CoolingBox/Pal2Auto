@@ -941,6 +941,11 @@ public sealed class DeckBattle
             // 空位：等补抽冷却走完再抽，这就是"用完一张要喘 0.25 秒"
             if (!handSlot.Occupied)
             {
+                // 负数 = 死位（被「永久占位」的牌偷走了），永不补抽
+                if (handSlot.RefillCooldown < 0f)
+                {
+                    continue;
+                }
                 if (handSlot.RefillCooldown <= 0f)
                 {
                     continue;
@@ -1187,7 +1192,16 @@ public sealed class DeckBattle
         //
         // 2026-12-02 曾试过给这两类卡「立刻补抽」（0.01 秒），那是错的：
         // 位置刚空就被新牌填上，看起来手牌从来没少过，玩家感知不到「这张牌离开了手牌」。
-        handSlot.RefillCooldown = RefillPerPlay * times;
+        if (card.PermanentlyOccupy)
+        {
+            // 永久占位：这一格从此不补抽（死位）。
+            // 用 -1 标记，Refill() 里看到负数就跳过。
+            handSlot.RefillCooldown = -1f;
+        }
+        else
+        {
+            handSlot.RefillCooldown = RefillPerPlay * times;
+        }
     }
 
     /// <summary>
