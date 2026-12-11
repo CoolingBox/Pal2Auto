@@ -182,8 +182,22 @@ public sealed class ShopStock
         {
             CardTier tier = RollTier(day, Grade, rng);
             CardTier actualTier = tier;
-            CardConfig config = CardPool.PickForShop(tier, Kind, characterId, rng, usedIds,
-                out actualTier, MaxTierToday());
+            CardConfig config = null;
+            // 抽到「当天还不该出现」的卡就重抽（器物前 3 天不进池）。
+            for (int attempt = 0; attempt < 6; attempt++)
+            {
+                config = CardPool.PickForShop(tier, Kind, characterId, rng, usedIds,
+                    out actualTier, MaxTierToday());
+                if (config == null)
+                {
+                    break;
+                }
+                if (CardPool.AllowedOnDay(config, day))
+                {
+                    break;
+                }
+                config = null;
+            }
             if (config == null)
             {
                 continue;

@@ -204,6 +204,27 @@ public static class CardPool
         return (int)card.MinTier <= (int)tier;
     }
 
+    /// <summary>
+    /// 这张卡在第 day 天的货架上**允不允许出现**。
+    ///
+    /// 规则（任务书 §8-3）：前 3 天不出器物牌。
+    /// 器物（Support：布袋、符咒、金石这类改上场数/改节奏的）在开局阶段太抽象 ——
+    /// 玩家还没建立「一手打几张」的概念，看到「上场数 +1」不会觉得强，只会觉得贵。
+    /// 第 4 天起（已经打过几场、手牌数开始有意义了）再进池。
+    /// </summary>
+    public static bool AllowedOnDay(CardConfig card, int day)
+    {
+        if (card == null)
+        {
+            return false;
+        }
+        if (day > 0 && day < 4 && card.Type == CardType.Support)
+        {
+            return false;
+        }
+        return true;
+    }
+
     /// <summary>该阶 + 该倾向的候选池。</summary>
     public static List<CardConfig> Candidates(CardTier tier, int characterId, Affinity affinity)
     {
