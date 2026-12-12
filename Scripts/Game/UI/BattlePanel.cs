@@ -845,14 +845,10 @@ public class BattlePanel : BasePanel
             enemyHp = GameFlow.PendingEnemyHp;
         }
 
-        // 敌人梯队：牌组也随天数升级（任务书 §8-1）。
-        // 以前只有血涨、牌组不动，后期敌人是「血厚但只会铜卡」的沙袋。
+        // 2026-12-13：敌人暂时用**固定牌组**（EnemyConfig 里的那一套）。
+        // 敌牌组随天数升级（EnemyDeckForDay）让后期直接 0% 胜，但那到底是「敌人太强」
+        // 还是「模拟牌组太烂」分不清。先用固定牌组把变量减到一个，再单独调敌血。
         int[] enemyDeck = enemy.Deck;
-        RunState runNow = RunManager.Instance != null ? RunManager.Instance.Current : null;
-        if (runNow != null)
-        {
-            enemyDeck = CardPool.EnemyDeckForDay(enemy.Deck, runNow.Day, new System.Random(9000 + runNow.Day));
-        }
 
         _battle = DeckBattle.CreateWithCards(charName, portraitKey, playerHp, deck,
             enemy.Name, enemy.Portrait, enemyHp, enemyDeck, playerSlots);
