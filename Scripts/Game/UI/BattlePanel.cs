@@ -845,10 +845,14 @@ public class BattlePanel : BasePanel
             enemyHp = GameFlow.PendingEnemyHp;
         }
 
-        // 2026-12-13：敌人暂时用**固定牌组**（EnemyConfig 里的那一套）。
-        // 敌牌组随天数升级（EnemyDeckForDay）让后期直接 0% 胜，但那到底是「敌人太强」
-        // 还是「模拟牌组太烂」分不清。先用固定牌组把变量减到一个，再单独调敌血。
+        // 2026-12-16：敌人牌组「温和升级」——阶位封顶银、最多 +2 张（任务书 §8-5）。
+        // 第一版同权重升级太强（0% 胜），固定牌组又太弱（100% 胜）；这版取中间。
         int[] enemyDeck = enemy.Deck;
+        RunState runNow = RunManager.Instance != null ? RunManager.Instance.Current : null;
+        if (runNow != null)
+        {
+            enemyDeck = CardPool.EnemyDeckForDay(enemy.Deck, runNow.Day, new System.Random(9000 + runNow.Day));
+        }
 
         _battle = DeckBattle.CreateWithCards(charName, portraitKey, playerHp, deck,
             enemy.Name, enemy.Portrait, enemyHp, enemyDeck, playerSlots);

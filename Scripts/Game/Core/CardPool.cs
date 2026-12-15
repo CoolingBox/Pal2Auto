@@ -113,13 +113,28 @@ public static class CardPool
             return deck.ToArray();
         }
 
+        // 2026-12-16 温和升级（任务书 §8-5）：
+        // 第一版是和玩家同权重「每天 +1 张」→ 敌人和玩家一样强 → Day8+ 0% 胜。
+        // 改成：阶位封顶**银**（金/钻留给玩家）、张数每天 +0.5 且最多 +2 张。
+        int cappedDay = day > 4 ? 4 : day;                 // DayWeights 4 天以后基本是银/金
+        int extraCap = 2;                                  // 最多加 2 张（稀释而非堆砌）
+
         List<CardConfig> pool = All();
         if (pool == null || pool.Count == 0)
         {
             return deck.ToArray();
         }
 
-        int[] weights = CardTierRules.DayWeights(day);
+        int[] weights = CardTierRules.DayWeights(cappedDay);
+        // 银阶封顶：把 gold/diamond 权重归零
+        if (weights.Length > 2)
+        {
+            weights[2] = 0;
+        }
+        if (weights.Length > 3)
+        {
+            weights[3] = 0;
+        }
         int total = 0;
         for (int i = 0; i < weights.Length; i++)
         {
@@ -130,12 +145,10 @@ public static class CardPool
             return deck.ToArray();
         }
 
-        // 每天多一张，最多加到原牌组的两倍（避免后期敌人牌组无限膨胀）
-        int extra = day - 1;
-        int cap = baseDeck.Length;
-        if (extra > cap)
+        int extra = day / 2;
+        if (extra > extraCap)
         {
-            extra = cap;
+            extra = extraCap;
         }
 
         for (int n = 0; n < extra; n++)
